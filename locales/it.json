@@ -443,7 +443,21 @@
     "forceLandscape": "Forza orientamento orizzontale",
     "forceLandscapeDescription": "Sui telefoni, mantieni l'app in modalità orizzontale anche quando la rotazione automatica è disattivata. Su tablet e dispositivi pieghevoli aperti, Android potrebbe ignorare questa impostazione.",
     "feedPosts": "Post della community nel feed",
-    "feedPostsDescription": "Controlla anche la scheda Post di ciascun canale salvato. L'aggiornamento dei feed consuma più dati."
+    "feedPostsDescription": "Controlla anche la scheda Post di ciascun canale salvato. L'aggiornamento dei feed consuma più dati.",
+    "toolbarButton": {
+      "library": "Libreria",
+      "back": "Indietro",
+      "forward": "Inoltra",
+      "home": "Home",
+      "switchHome": "YouTube / YouTube Music",
+      "speed": "Velocità di riproduzione",
+      "quality": "Qualità video",
+      "sleepTimer": "Timer di spegnimento",
+      "queue": "Coda",
+      "scripts": "Script appuntati",
+      "moveUp": "Sposta su",
+      "moveDown": "Sposta giù"
+    }
   },
   "native": {
     "format_bestQuality": "Migliore qualità",
@@ -504,7 +518,7 @@
     "applyHint": "Alcune opzioni hanno effetto solo al prossimo caricamento della pagina.",
     "userScriptsUnavailable": "Gli script utente richiedono l’autorizzazione del browser per gli script utente. Su Chrome, apri la pagina dei dettagli dell’estensione e consenti gli script utente.",
     "feeds": "Feed",
-    "library": "Raccolta",
+    "library": "Libreria",
     "signIn": "Accedi",
     "signedOut": "Non connesso",
     "syncNow": "Sincronizza ora",
@@ -534,5 +548,11 @@
     "settings": "Impostazioni",
     "shortcuts": "Scorciatoie da tastiera",
     "closeModal": "Chiudi finestra di dialogo o pannello"
+  },
+  "taskbar": {
+    "previous": "Precedente",
+    "play": "Riproduci",
+    "pause": "Pausa",
+    "next": "Successivo"
   }
 }

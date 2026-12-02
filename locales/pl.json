@@ -449,7 +449,21 @@
     "forceLandscape": "Wymuś tryb poziomy",
     "forceLandscapeDescription": "Utrzymuj aplikację w orientacji poziomej na telefonach, nawet gdy automatyczne obracanie jest wyłączone. System Android może zignorować to ustawienie na tabletach i rozłożonych urządzeniach składanych.",
     "feedPosts": "Posty społeczności na kanale",
-    "feedPostsDescription": "Sprawdzaj także zakładkę Posty każdego zapisanego kanału. Odświeżanie kanałów zużywa więcej danych."
+    "feedPostsDescription": "Sprawdzaj także zakładkę Posty każdego zapisanego kanału. Odświeżanie kanałów zużywa więcej danych.",
+    "toolbarButton": {
+      "library": "Biblioteka",
+      "back": "Wstecz",
+      "forward": "Dalej",
+      "home": "Ekran główny",
+      "switchHome": "YouTube / YouTube Music",
+      "speed": "Prędkość odtwarzania",
+      "quality": "Jakość wideo",
+      "sleepTimer": "Wyłącznik czasowy",
+      "queue": "Kolejka",
+      "scripts": "Przypięte skrypty",
+      "moveUp": "Przenieś w górę",
+      "moveDown": "Przenieś w dół"
+    }
   },
   "native": {
     "format_bestQuality": "Najlepsza jakość",
@@ -548,5 +562,11 @@
     "settings": "Ustawienia",
     "shortcuts": "Skróty klawiszowe",
     "closeModal": "Zamknij okno dialogowe lub panel"
+  },
+  "taskbar": {
+    "previous": "Poprzedni",
+    "play": "Odtwórz",
+    "pause": "Wstrzymaj",
+    "next": "Następny"
   }
 }

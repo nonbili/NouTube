@@ -92,7 +92,13 @@
     "showFewerFormats": "Afficher moins de formats",
     "pinnedFormat": "Épinglé",
     "pinFormat": "Définir comme format par défaut",
-    "unpinFormat": "Désélectionner le format par défaut"
+    "unpinFormat": "Désélectionner le format par défaut",
+    "useDownloadsFolder": "Utiliser le dossier « Téléchargements »",
+    "failedToSelectFolder": "Impossible de sélectionner un dossier. Veuillez réessayer.",
+    "downloadIosHint": "Télécharge un seul fichier MP4 lorsqu'il est disponible. Ne téléchargez que les vidéos que vous êtes autorisé à enregistrer.",
+    "exportDownload": "Exporter",
+    "downloadErrorSignInIos": "YouTube exige que l'utilisateur soit connecté pour visionner cette vidéo, ce qui n'est pas pris en charge sur iOS.",
+    "downloadErrorFormatIos": "Aucun format MP4 progressif compatible n'est disponible pour cette vidéo."
   },
   "settings": {
     "label": "Paramètres",
@@ -165,6 +171,9 @@
         },
         "hideEndScreens": {
           "label": "Masquer les écrans de fin"
+        },
+        "hideComments": {
+          "label": "Masquer les commentaires"
         }
       },
       "custom": {
@@ -360,7 +369,21 @@
     "forceLandscape": "Forcer l'orientation paysage",
     "forceLandscapeDescription": "Veillez à ce que l'application reste en mode paysage sur les téléphones, même lorsque la rotation automatique est désactivée. Android peut ne pas tenir compte de ce paramètre sur les tablettes et les appareils pliables dépliés.",
     "feedPosts": "Publications de la communauté dans le fil d'actualité",
-    "feedPostsDescription": "Pensez également à consulter l'onglet « Publications » de chaque chaîne enregistrée. L'actualisation des flux consomme davantage de données."
+    "feedPostsDescription": "Pensez également à consulter l'onglet « Publications » de chaque chaîne enregistrée. L'actualisation des flux consomme davantage de données.",
+    "toolbarButton": {
+      "library": "Bibliothèque",
+      "back": "Retour",
+      "forward": "Suivant",
+      "home": "Accueil",
+      "switchHome": "YouTube / YouTube Music",
+      "speed": "Vitesse de lecture",
+      "quality": "Qualité vidéo",
+      "sleepTimer": "Minuterie de mise en veille",
+      "queue": "File d'attente",
+      "scripts": "Scripts épinglés",
+      "moveUp": "Remonter",
+      "moveDown": "Descendre"
+    }
   },
   "sync": {
     "label": "Synchronisation",
@@ -524,5 +547,26 @@
   },
   "history": {
     "cleared": "Historique effacé"
+  },
+  "shortcuts": {
+    "title": "Raccourcis clavier",
+    "hint": "Les raccourcis clavier sont ignorés lors de la saisie dans un champ de texte.",
+    "newTab": "Nouvel onglet",
+    "reopenClosedTab": "Rouvrir l'onglet fermé",
+    "closeTab": "Fermer l'onglet",
+    "selectTab": "Passer à l'onglet 1 à 9",
+    "library": "Bibliothèque",
+    "history": "Historique",
+    "openUrl": "Ouvrir l'URL",
+    "download": "Télécharger",
+    "settings": "Paramètres",
+    "shortcuts": "Raccourcis clavier",
+    "closeModal": "Fermer la boîte de dialogue ou le panneau"
+  },
+  "taskbar": {
+    "previous": "Précédent",
+    "play": "Lecture",
+    "pause": "Pause",
+    "next": "Suivant"
   }
 }
