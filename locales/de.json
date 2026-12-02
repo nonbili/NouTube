@@ -48,7 +48,9 @@
     "off": "Aus",
     "openInNewTab": "In neuem Tab öffnen",
     "unsubscribe": "Deabonnieren",
-    "moveTo": "Verschieben nach …"
+    "moveTo": "Verschieben nach …",
+    "download": "Download",
+    "desktop": "Desktopversion"
   },
   "modals": {
     "editBookmark": "Lesezeichen bearbeiten",
@@ -78,7 +80,12 @@
     "downloadErrorSignIn": "YouTube verlangt für dieses Video, dass du angemeldet bist. Aktiviere die Option „Meine Cookies verwenden“ und versuche es erneut.",
     "downloadErrorFormat": "Dieses Format ist nicht mehr verfügbar. Lade die Formate erneut und wähle ein anderes aus.",
     "downloadErrorNetwork": "YouTube konnte nicht erreicht werden. Überprüfe deine Verbindung und versuche es erneut.",
-    "failedToLoadFormats": "Das Laden der Formate ist fehlgeschlagen"
+    "failedToLoadFormats": "Das Laden der Formate ist fehlgeschlagen",
+    "failedToSelectFolder": "Kein Ordner ausgewählt.\nBitte erneut versuchen.",
+    "activeDownloads": "Laufende Downloads",
+    "downloadIosHint": "Lädt, soweit verfügbar, eine ein einzelne MP4 herunter. Lade nur Videos herunter, für die du die Erlaubnis zum Speichern hast.",
+    "pinFormat": "Als Standardformat anheften",
+    "unpinFormat": "Als Standardformat entfernen"
   },
   "settings": {
     "label": "Einstellungen",
@@ -224,7 +231,12 @@
     "endsIn": "Endet in {{value}}",
     "preset": "{{value}} min",
     "customPlaceholder": "Benutzerdefinierte Minuten",
-    "replace": "Ersetzen"
+    "replace": "Ersetzen",
+    "hint": "Wiedergabe nach voreingestellter Zeit oder eigener minütlichen Vorgabe pausieren.",
+    "activeHint": "Wiedergabe wird nach Ende dieses Countdown pausiert.",
+    "setToast": "Sleep Timer auf {{value}} Minuten eingestellt",
+    "cancelToast": "Sleep Timer abgebrochen",
+    "expiredToast": "Sleep Timer abgelaufen"
   },
   "changelog": {
     "label": "Änderungsprotokoll",
@@ -265,7 +277,13 @@
     "emptyActionFetchNow": "Jetzt abrufen",
     "fetchToastRunning": "Auffrischen läuft bereits",
     "emptyActionAllFolders": "Alles anzeigen",
-    "removeTitle": "{{title}} entfernen?"
+    "removeTitle": "{{title}} entfernen?",
+    "notificationTitle": "Neue Videos in deinem Feed",
+    "notificationSummary_one": "{{count}} neue Videos von {{channels}} Kanälen",
+    "notificationSummary_other": "{{count}} neue Videos von {{channels}} Kanälen",
+    "editFeed": "Bearbeite Feed",
+    "filterDropdownEmpty": "Keine Übereinstimmung  mit einem Verzeichnis oder Kanal.",
+    "emptyTitleNoChannels": "Keine favorisierten Kanäle"
   },
   "bookmarks": {
     "removed": "Lesezeichen entfernt",
@@ -284,5 +302,8 @@
     "format_audio": "Audio ({{ext}})",
     "download_complete": "Herunterladen abgeschlossen",
     "download_failed": "Herunterladen fehlgeschlagen"
+  },
+  "history": {
+    "cleared": "Verlauf bereinigt"
   }
 }
