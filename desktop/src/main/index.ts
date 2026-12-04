@@ -9,14 +9,17 @@ import { interceptHttpRequest } from './lib/intercept'
 import { checkForUpdateOnStart } from './lib/auto-update'
 import { initMainChannel } from './ipc/main'
 import contextMenu from 'electron-context-menu'
-import { getUserAgent } from '@/lib/useragent'
 import { isSupportedUrl, normalizeSupportedUrl } from '@/lib/supported-url'
 import { uiClient } from './ipc/ui'
 import { resolveVideoLinkTitle } from './lib/link-title'
 import { watchShortcuts } from './lib/shortcuts'
 import { initThumbar } from './lib/thumbar'
 
-app.userAgentFallback = getUserAgent(process.platform)
+// Keep Chromium's real version and platform in the playback user agent.
+const appUserAgentToken = `${app.getName().replaceAll(' ', '')}/${app.getVersion()}`
+app.userAgentFallback = app.userAgentFallback
+  .replace(` ${appUserAgentToken} `, ' ')
+  .replace(` Electron/${process.versions.electron} `, ` Chromium/${process.versions.chrome} `)
 
 // YouTube wraps external links as /redirect?q=<target>; unwrap to the real target.
 function resolveTargetUrl(rawUrl: string): string {

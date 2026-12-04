@@ -20,7 +20,7 @@ export const EmbedVideoModal: React.FC<{
 }) => {
   const customUserAgent = useValue(settings$.userAgent)
   const userAgent = resolveUserAgent(
-    isIos ? 'ios' : isWeb ? window.electron.process.platform : 'android',
+    isIos ? 'ios' : isWeb ? 'web' : 'android',
     customUserAgent,
   )
   const url = `https://www.youtube.com/embed/${videoId}`

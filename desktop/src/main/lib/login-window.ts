@@ -1,4 +1,5 @@
 import { BrowserWindow } from 'electron'
+import { getUserAgent } from '@/lib/useragent'
 import { toggleInterception } from './intercept'
 
 export async function openLoginWindow() {
@@ -13,6 +14,7 @@ export async function openLoginWindow() {
       partition: 'persist:webview',
     },
   })
+  win.webContents.setUserAgent(getUserAgent(process.platform))
   await win.loadURL('https://www.youtube.com')
   win.setTitle('After login, close this window and reload/restart NouTube')
 }

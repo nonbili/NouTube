@@ -28,5 +28,5 @@ export function getUserAgent(platform = 'android', isDesktop = false) {
 
 export function resolveUserAgent(platform = 'android', customUserAgent = '', isDesktop = false) {
   const override = customUserAgent.trim()
-  return override || getUserAgent(platform, isDesktop)
+  return override || (platform === 'web' ? '' : getUserAgent(platform, isDesktop))
 }

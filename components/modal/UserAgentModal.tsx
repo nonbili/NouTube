@@ -17,7 +17,7 @@ export const UserAgentModal = () => {
   const userAgent = useValue(settings$.userAgent)
   const [mode, setMode] = useState<'default' | 'custom'>('default')
   const [text, setText] = useState('')
-  const defaultUserAgent = getUserAgent(isWeb ? window.electron.process.platform : 'android')
+  const defaultUserAgent = isWeb ? navigator.userAgent : getUserAgent('android')
   const onClose = () => ui$.userAgentModalOpen.set(false)
 
   useEffect(() => {

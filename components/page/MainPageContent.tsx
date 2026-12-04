@@ -195,6 +195,13 @@ const DesktopTabView: React.FC<{
   const preferH264 = useValue(settings$.preferH264)
   const clickbaitThumbnail = useValue(settings$.clickbaitThumbnail)
 
+  const reloadForUserAgent = useCallback(() => {
+    const webview = webviewRef.current
+    if (!webview || !readyRef.current || !isActive || webview.getUserAgent() === userAgent) return
+
+    void webview.loadURL(webview.getURL(), { userAgent }).catch(() => undefined)
+  }, [isActive, userAgent])
+
   const syncUserStylesToWebview = useCallback(() => {
     if (!readyRef.current) return
     const snapshot = getUserStylesSnapshot()
@@ -275,8 +282,12 @@ const DesktopTabView: React.FC<{
         return
       }
     } catch {}
-    webview.src = tab.url
-  }, [tab.url])
+    if (readyRef.current) {
+      void webview.loadURL(tab.url, { userAgent }).catch(() => undefined)
+    } else {
+      webview.src = tab.url
+    }
+  }, [tab.url, userAgent])
 
   useEffect(() => {
     const webview = webviewRef.current
@@ -308,6 +319,7 @@ const DesktopTabView: React.FC<{
       syncBlocklistToWebview()
       syncSettingsToWebview()
       refreshCanGoBack()
+      reloadForUserAgent()
     }
     const onStartLoading = () => tabs$.setTabLoading(true, index)
     const onStopLoading = () => tabs$.setTabLoading(false, index)
@@ -381,12 +393,17 @@ const DesktopTabView: React.FC<{
     isActive,
     onMessage,
     refreshCanGoBack,
+    reloadForUserAgent,
     syncBlocklistToWebview,
     syncSettingsToWebview,
     syncUserStylesToWebview,
     tab.id,
     toggleShorts,
   ])
+
+  useEffect(() => {
+    reloadForUserAgent()
+  }, [reloadForUserAgent])
 
   useObserveEffect(settings$.hideShorts, ({ value }) => toggleShorts(value))
   useObserveEffect(settings$.sponsorBlock, () => syncSettingsToWebview())
@@ -522,7 +539,7 @@ export const MainPageContent: React.FC<{ contentJs: string }> = ({ contentJs }) 
   const { userId, me } = useMe()
   useAccountChoicePrompt()
   const userAgent = resolveUserAgent(
-    isIos ? 'ios' : isWeb ? window.electron.process.platform : 'android',
+    isIos ? 'ios' : isWeb ? 'web' : 'android',
     customUserAgent,
     desktopMode,
   )
@@ -1083,7 +1100,7 @@ export const MainPageContent: React.FC<{ contentJs: string }> = ({ contentJs }) 
   // reload once the prop has been handed over.
   const previousUserAgentRef = useRef(userAgent)
   useEffect(() => {
-    if (previousUserAgentRef.current == userAgent) {
+    if (isWeb || previousUserAgentRef.current == userAgent) {
       return
     }
     previousUserAgentRef.current = userAgent
