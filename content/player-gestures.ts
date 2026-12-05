@@ -1,7 +1,13 @@
-const SWIPE_THRESHOLD_PX = 56
-const PREVENT_SCROLL_THRESHOLD_PX = 4
+// m.youtube enters fullscreen on its own when the video is swiped up, and
+// leaves it when swiped down. Chromium browsers then rotate through
+// screen.orientation.lock, which the WebView lacks, so the native shell would
+// keep portrait. Mark the swipe as an explicit request, like the fullscreen
+// button, so onShowCustomView rotates to landscape. The listeners only observe:
+// triggering fullscreen here as well makes YouTube toggle it twice.
+
+// YouTube's own threshold, in CSS px.
+const SWIPE_THRESHOLD_PX = 100
 const VERTICAL_DOMINANCE_RATIO = 1.2
-const EDGE_MARGIN_PX = 24
 
 const IGNORED_TARGET_SELECTOR = [
   'button',
@@ -35,11 +41,7 @@ const PLAYER_SELECTOR = '#player-container-id, #movie_player, ytm-player'
 interface GestureState {
   startX: number
   startY: number
-  startedFullscreen: boolean
   watchHref: string
-  player: Element
-  innerPlayer: Element | null
-  fullscreenEl: Element | null
   cancelled: boolean
 }
 
@@ -55,48 +57,6 @@ function isGesturesBlocked(doc: Document): boolean {
   return false
 }
 
-function enterFullscreen(doc: Document, win: Window, player: Element) {
-  const intentAt = Date.now()
-  win.NouTubeFsIntent = intentAt
-  const host = (player.closest('#player-container-id') || player.closest('#movie_player') || player) as HTMLElement
-  const fsButton = host.querySelector<HTMLButtonElement>('.fullscreen-icon, .ytp-fullscreen-button')
-  if (fsButton && !fsButton.disabled) {
-    fsButton.click()
-    const stampedAt = win.NouTubeFsIntent
-    setTimeout(() => {
-      if (win.NouTubeFsIntent === stampedAt && !getFullscreenElement(doc)) {
-        win.NouTubeFsIntent = 0
-      }
-    }, 500)
-    return
-  }
-  if (!host.requestFullscreen) {
-    if (win.NouTubeFsIntent === intentAt) {
-      win.NouTubeFsIntent = 0
-    }
-    return
-  }
-  Promise.resolve(host.requestFullscreen()).catch(() => {
-    if (win.NouTubeFsIntent === intentAt) {
-      win.NouTubeFsIntent = 0
-    }
-  })
-}
-
-function exitFullscreen(doc: Document) {
-  if (doc.fullscreenElement) {
-    Promise.resolve(doc.exitFullscreen?.()).catch(() => {})
-    return
-  }
-  const webkitDoc = doc as unknown as {
-    webkitFullscreenElement?: Element | null
-    webkitExitFullscreen?: () => unknown
-  }
-  if (webkitDoc.webkitFullscreenElement) {
-    Promise.resolve(webkitDoc.webkitExitFullscreen?.()).catch(() => {})
-  }
-}
-
 export function attachPlayerGestureListeners(doc: Document, win: Window) {
   let gesture: GestureState | null = null
 
@@ -105,91 +65,22 @@ export function attachPlayerGestureListeners(doc: Document, win: Window) {
       if (gesture) gesture.cancelled = true
       return
     }
-    if (isGesturesBlocked(doc)) {
-      gesture = null
-      return
-    }
+    gesture = null
+    if (isGesturesBlocked(doc) || getFullscreenElement(doc)) return
 
     const touch = event.touches[0]
     const rawTarget = event.target as { closest?: unknown; parentElement?: Element | null } | null
-    const eventTarget =
+    const target =
       rawTarget && typeof rawTarget.closest === 'function'
         ? (rawTarget as Element)
         : (rawTarget?.parentElement ?? null)
-    const target = eventTarget || doc.elementFromPoint?.(touch.clientX, touch.clientY)
-    if (!target || target.closest(IGNORED_TARGET_SELECTOR)) {
-      gesture = null
-      return
-    }
-
-    const player = target.closest(PLAYER_SELECTOR)
-    if (!player) {
-      gesture = null
-      return
-    }
-
-    const watchHref = doc.location?.href ?? ''
-    const host = player.closest('#player-container-id') || player.closest('#movie_player') || player
-    const innerPlayer = host.querySelector('#movie_player') ?? (host.id === 'movie_player' ? host : null)
-    const fsEl = getFullscreenElement(doc)
-    if (fsEl) {
-      if (!fsEl.contains(target)) {
-        gesture = null
-        return
-      }
-      if (touch.clientY < EDGE_MARGIN_PX || touch.clientY > win.innerHeight - EDGE_MARGIN_PX) {
-        gesture = null
-        return
-      }
-      gesture = {
-        startX: touch.clientX,
-        startY: touch.clientY,
-        startedFullscreen: true,
-        watchHref,
-        player,
-        innerPlayer,
-        fullscreenEl: fsEl,
-        cancelled: false,
-      }
-      return
-    }
+    if (!target || target.closest(IGNORED_TARGET_SELECTOR) || !target.closest(PLAYER_SELECTOR)) return
 
     gesture = {
       startX: touch.clientX,
       startY: touch.clientY,
-      startedFullscreen: false,
-      watchHref,
-      player,
-      innerPlayer,
-      fullscreenEl: null,
+      watchHref: doc.location?.href ?? '',
       cancelled: false,
-    }
-  }
-
-  const isGestureContextValid = (state: GestureState) =>
-    !isGesturesBlocked(doc) &&
-    (doc.location?.href ?? '') === state.watchHref &&
-    state.player.isConnected &&
-    (state.innerPlayer === null || state.innerPlayer.isConnected) &&
-    getFullscreenElement(doc) === state.fullscreenEl
-
-  const onTouchMove = (event: TouchEvent) => {
-    if (!gesture || gesture.cancelled) return
-    if (event.touches.length !== 1 || !isGestureContextValid(gesture)) {
-      gesture.cancelled = true
-      return
-    }
-
-    const touch = event.touches[0]
-    const dx = touch.clientX - gesture.startX
-    const dy = touch.clientY - gesture.startY
-
-    const isVerticalUp = !gesture.startedFullscreen && dy < -PREVENT_SCROLL_THRESHOLD_PX
-    const isVerticalDown = gesture.startedFullscreen && dy > PREVENT_SCROLL_THRESHOLD_PX
-    if ((isVerticalUp || isVerticalDown) && Math.abs(dy) > Math.abs(dx) * VERTICAL_DOMINANCE_RATIO) {
-      if (event.cancelable) {
-        event.preventDefault()
-      }
     }
   }
 
@@ -197,21 +88,23 @@ export function attachPlayerGestureListeners(doc: Document, win: Window) {
     const current = gesture
     gesture = null
     if (!current || current.cancelled || event.changedTouches.length !== 1) return
-    if (!isGestureContextValid(current)) return
+    if (isGesturesBlocked(doc) || (doc.location?.href ?? '') !== current.watchHref) return
 
     const touch = event.changedTouches[0]
     const dx = touch.clientX - current.startX
     const dy = touch.clientY - current.startY
-    const absDx = Math.abs(dx)
-    const absDy = Math.abs(dy)
+    if (Math.abs(dy) <= Math.abs(dx) * VERTICAL_DOMINANCE_RATIO) return
+    if (dy > -SWIPE_THRESHOLD_PX) return
 
-    if (absDy <= absDx * VERTICAL_DOMINANCE_RATIO) return
-
-    if (!current.startedFullscreen && dy <= -SWIPE_THRESHOLD_PX) {
-      enterFullscreen(doc, win, current.player)
-    } else if (current.startedFullscreen && dy >= SWIPE_THRESHOLD_PX) {
-      exitFullscreen(doc)
-    }
+    // Capture phase, so this runs before YouTube's handler requests fullscreen.
+    const intentAt = Date.now()
+    win.NouTubeFsIntent = intentAt
+    // YouTube may have ignored the swipe; don't let the mark outlive it.
+    setTimeout(() => {
+      if (win.NouTubeFsIntent === intentAt && !getFullscreenElement(doc)) {
+        win.NouTubeFsIntent = 0
+      }
+    }, 500)
   }
 
   const onTouchCancel = () => {
@@ -219,13 +112,11 @@ export function attachPlayerGestureListeners(doc: Document, win: Window) {
   }
 
   doc.addEventListener('touchstart', onTouchStart, { capture: true, passive: true })
-  doc.addEventListener('touchmove', onTouchMove, { capture: true, passive: false })
   doc.addEventListener('touchend', onTouchEnd, { capture: true, passive: true })
   doc.addEventListener('touchcancel', onTouchCancel, { capture: true, passive: true })
 
   return () => {
     doc.removeEventListener('touchstart', onTouchStart, { capture: true })
-    doc.removeEventListener('touchmove', onTouchMove, { capture: true })
     doc.removeEventListener('touchend', onTouchEnd, { capture: true })
     doc.removeEventListener('touchcancel', onTouchCancel, { capture: true })
   }
