@@ -196,7 +196,38 @@ function itemMatchesBlocklist(item: any, blocklist?: BlocklistSnapshot) {
     return false
   }
 
-  return getDirectRenderers(item).some((renderer) => rendererMatchesBlocklist(renderer, normalized))
+  return (
+    getDirectRenderers(item).some((renderer) => rendererMatchesBlocklist(renderer, normalized)) ||
+    getPostRenderers(item).some((renderer) => postMatchesBlocklist(renderer, normalized))
+  )
+}
+
+// Community posts (including polls) in the home feed and on channel pages.
+function getPostRenderers(item: any): any[] {
+  if (!item || typeof item !== 'object') {
+    return []
+  }
+
+  return [item, item.richItemRenderer?.content].filter(Boolean).flatMap((card) => {
+    const post = card.backstagePostThreadRenderer?.post ?? card
+    return [post.backstagePostRenderer, post.sharedPostRenderer, post.postRenderer].filter(Boolean)
+  })
+}
+
+// Only the author is checked: channels mentioned in the post text or poll
+// choices do not make it theirs. A repost is blocked by either channel.
+// Keywords match titles, which posts do not have.
+function postMatchesBlocklist(renderer: any, blocklist: BlocklistSnapshot): boolean {
+  const author = renderer.authorText ?? renderer.displayName
+  const endpoint = renderer.authorEndpoint ?? renderer.endpoint
+  const { ids, urls, names } = findBrowseEndpoints({ author, endpoint })
+  const channelTexts = [textFromNode(author), ...names, ...urls, ...ids]
+  const original = renderer.originalPost?.backstagePostRenderer
+
+  return (
+    blocklistChannelsMatch(channelTexts, blocklist.channels) ||
+    Boolean(original && postMatchesBlocklist(original, blocklist))
+  )
 }
 
 function getDirectRenderers(item: any): any[] {

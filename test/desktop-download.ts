@@ -32,6 +32,7 @@ mock.module('main/lib/ytdlp.js', () => ({
     return '/missing/noutube-test-yt-dlp'
   },
   updateYtDlp() {},
+  canEmbedOpusThumbnail: () => true,
 }))
 mock.module('../desktop/src/main/ipc/ui', () => ({
   uiClient: { downloadProgress(payload: { done: boolean }) {

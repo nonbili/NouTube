@@ -268,6 +268,76 @@ describe('intercept blocklist filtering', () => {
     expect(itemsId).toHaveLength(1)
     expect(itemsId[0].richItemRenderer.content.lockupViewModel.contentMetadata.runs[0].text).toBe('Keep me')
   })
+
+  it('removes community posts and polls by their author, not by channels they mention', () => {
+    const author = (name: string, handle: string, id: string) => {
+      const browseEndpoint = { browseId: id, canonicalBaseUrl: `/@${handle}` }
+      return {
+        authorText: { runs: [{ text: name, navigationEndpoint: { browseEndpoint } }] },
+        authorEndpoint: { browseEndpoint },
+      }
+    }
+    const post = (renderer: any) => ({
+      richItemRenderer: { content: { backstagePostThreadRenderer: { post: renderer } } },
+    })
+    const response = {
+      contents: {
+        twoColumnBrowseResultsRenderer: {
+          tabs: [{
+            tabRenderer: {
+              content: {
+                richGridRenderer: {
+                  contents: [
+                    post({
+                      backstagePostRenderer: {
+                        ...author('SamShorts', 'samshorts90', 'UC_sam'),
+                        contentText: { runs: [{ text: 'Next Prime Minister?' }] },
+                        backstageAttachment: { pollRenderer: { choices: [] } },
+                      },
+                    }),
+                    post({
+                      sharedPostRenderer: {
+                        displayName: { runs: [{ text: 'Reposter' }] },
+                        endpoint: { browseEndpoint: { browseId: 'UC_re', canonicalBaseUrl: '/@reposter' } },
+                        originalPost: {
+                          backstagePostRenderer: { ...author('SamShorts', 'samshorts90', 'UC_sam') },
+                        },
+                      },
+                    }),
+                    post({
+                      backstagePostRenderer: {
+                        ...author('Other', 'other', 'UC_other'),
+                        contentText: {
+                          runs: [
+                            { text: 'Thanks ' },
+                            {
+                              text: '@samshorts90',
+                              navigationEndpoint: { browseEndpoint: { browseId: 'UC_sam', canonicalBaseUrl: '/@samshorts90' } },
+                            },
+                          ],
+                        },
+                      },
+                    }),
+                  ],
+                },
+              },
+            },
+          }],
+        },
+      },
+    }
+
+    const blocklistByHandle = normalizeBlocklist({
+      channels: [{ id: '1', value: 'samshorts90', enabled: true, createdAt: 1 }],
+      keywords: [],
+    })
+    const transformed = JSON.parse(transformBrowseResponse(JSON.stringify(response), blocklistByHandle))
+    const items = transformed.contents.twoColumnBrowseResultsRenderer.tabs[0].tabRenderer.content.richGridRenderer.contents
+
+    expect(items).toHaveLength(1)
+    expect(items[0].richItemRenderer.content.backstagePostThreadRenderer.post.backstagePostRenderer.authorText.runs[0].text)
+      .toBe('Other')
+  })
 })
 
 describe('intercept original title rewriting', () => {
