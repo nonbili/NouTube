@@ -333,6 +333,9 @@ internal class NouYtDlp(private val context: Context) {
       // yt-dlp copies the existing Opus stream into an Ogg container.
       request.addOption("--extract-audio")
       request.addOption("--audio-format", "opus")
+      // Cover art in Ogg needs mutagen, which the bundled Python ships.
+      request.addOption("--add-metadata")
+      request.addOption("--embed-thumbnail")
     } else if (isCuratedFormat) {
       request.addOption("--merge-output-format", "mp4")
     }

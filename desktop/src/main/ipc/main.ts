@@ -1,6 +1,6 @@
 import { setInterceptionBlockAds, setInterceptionBlocklist, toggleInterception } from 'main/lib/intercept.js'
 import { openLoginWindow } from 'main/lib/login-window.js'
-import { ensureYtDlp, updateYtDlp } from 'main/lib/ytdlp.js'
+import { canEmbedOpusThumbnail, ensureYtDlp, updateYtDlp } from 'main/lib/ytdlp.js'
 import { checkForUpdate, isUpdateSupported, quitAndInstall } from 'main/lib/auto-update.js'
 import { consumePendingDeeplinks } from 'main/lib/deeplink.js'
 import { MAIN_CHANNEL } from './constants.js'
@@ -132,7 +132,13 @@ const interfaces = {
         ...(isMp3
           ? ['--extract-audio', '--audio-format', 'mp3', '--add-metadata', '--embed-thumbnail']
           : isOpus
-            ? ['--extract-audio', '--audio-format', 'opus']
+            ? [
+                '--extract-audio',
+                '--audio-format',
+                'opus',
+                '--add-metadata',
+                ...(canEmbedOpusThumbnail(binary) ? ['--embed-thumbnail'] : []),
+              ]
             : isCuratedFormat
               ? ['--merge-output-format', 'mp4']
               : []),
