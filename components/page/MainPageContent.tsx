@@ -10,8 +10,8 @@ import { createLogger } from '@/lib/log'
 import { EmbedVideoModal } from '@/components/modal/EmbedVideoModal'
 import NouTubeViewModule, { NouTubeView } from '@/modules/nou-tube-view'
 import { AppState, StyleSheet, View } from 'react-native'
-import { setPageUrl } from '@/lib/page'
-import { advanceQueue, trackQueuePlaying } from '@/lib/queue'
+import { setPageUrl, getVideoId } from '@/lib/page'
+import { advanceQueue, trackQueuePlaying, getQueueResumeUrl } from '@/lib/queue'
 import { getLastPlaying } from '@/lib/last-playing'
 import { normalizeUrl } from '@/lib/url'
 import { showToast } from '@/lib/toast'
@@ -657,11 +657,31 @@ export const MainPageContent: React.FC<{ contentJs: string }> = ({ contentJs }) 
     if (isWeb || ui$.url.get()) {
       return
     }
+    const home = isYTMusic ? 'https://music.youtube.com' : 'https://m.youtube.com'
+
+    // Autoplay queue on launch: resume queue where it was left off
+    // fall through if queue empty or fully played
+    const autoplayQueue = settings$.autoplayQueueOnLaunch.get()
+    if (autoplayQueue) {
+      const resume = getQueueResumeUrl()
+      if (resume) {
+        restored = true
+        const url = normalizeUrl(resume.url)
+        if (isSplitWatchEnabled() && isWatchUrl(url)) {
+          skipFirstUrlObserve.current = true
+          ui$.url.set(home)
+          openInPlayer(url)
+          return
+        }
+        ui$.url.set(url)
+        return
+      }
+    }
+
     // Start straight on the last playing video with its position in the url:
     // loading home first and letting the page restore itself loads twice, the
     // first time from 0.
     const lastPlaying = settings$.restoreOnStart.get() ? getLastPlaying() : undefined
-    const home = isYTMusic ? 'https://music.youtube.com' : 'https://m.youtube.com'
     if (lastPlaying) {
       restored = true
       const url = normalizeUrl(lastPlaying.url)

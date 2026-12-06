@@ -2,6 +2,8 @@ import { ui$ } from '@/states/ui'
 import { settings$ } from '@/states/settings'
 import { getVideoId } from './page'
 import { queue$ } from '@/states/queue'
+import { getLastPlaying } from './last-playing'
+import { normalizeUrl } from './url'
 import { useValue } from '@legendapp/state/react'
 
 export function usePlayingQueueIndex() {
@@ -53,6 +55,47 @@ export function getNextQueueUrl(
     return bookmarks[0].url
   }
   return queue$.lastPlayedEnded.get() ? bookmarks[lastPlayedIndex + 1]?.url : bookmarks[lastPlayedIndex].url
+}
+
+/**
+ * Returns the queue URL to resume on app launch, or undefined if the queue
+ * is empty or has been fully played through.
+ *
+ * This mirrors the logic of getNextQueueUrl but for the startup case:
+ * - If a queue video was playing, resume from there (with its timestamp via last-playing)
+ * - If the last queue video ended, move to the next one
+ * - If the queue was fully played through, return undefined to fall through to restoreOnStart/home
+ */
+export function getQueueResumeUrl(): { url: string; fromLastPlaying: boolean } | undefined {
+  const bookmarks = queue$.bookmarks.get()
+  if (!bookmarks.length) return
+
+  const lastPlayedUrl = queue$.lastPlayedUrl.get()
+  const lastPlayedEnded = queue$.lastPlayedEnded.get()
+  const lastPlayedId = getVideoId(lastPlayedUrl)
+  const lastPlayedIndex = lastPlayedId ? bookmarks.findIndex((x) => getVideoId(x.url) == lastPlayedId) : -1
+
+  if (lastPlayedIndex < 0) {
+    // Nothing from the queue was played yet, start at the top.
+    return { url: bookmarks[0].url, fromLastPlaying: false }
+  }
+
+  if (lastPlayedEnded) {
+    const nextIndex = lastPlayedIndex + 1
+    if (nextIndex >= bookmarks.length) {
+      // Queue fully played through, nothing to resume.
+      return
+    }
+    return { url: bookmarks[nextIndex].url, fromLastPlaying: false }
+  }
+
+  // Last played video didn't end, resume from there.
+  // Try to get the timestamp from last-playing if it matches.
+  const lastPlaying = getLastPlaying()
+  if (lastPlaying && getVideoId(lastPlaying.url) === lastPlayedId) {
+    return { url: lastPlaying.url, fromLastPlaying: true }
+  }
+  return { url: bookmarks[lastPlayedIndex].url, fromLastPlaying: false }
 }
 
 /**
