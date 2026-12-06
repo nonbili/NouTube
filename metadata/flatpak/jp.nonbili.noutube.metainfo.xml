@@ -59,6 +59,18 @@
   <content_rating type="oars-1.1" />
 
   <releases>
+    <release version="0.3.6" date="2026-12-06">
+      <description>
+        <ul>
+          <li>Restore YouTube captions with a Chromium user agent</li>
+          <li>Embed metadata and cover art in Opus downloads</li>
+          <li>Apply channel blocklist to community posts and polls</li>
+          <li>Keep like/dislike buttons visible when hiding the Ask button</li>
+          <li>Fix invisible input text in cookie and sleep timer dialogs</li>
+          <li>Add Arabic, Greek, Estonian, Hungarian, Korean, Latvian, Dutch, Swedish, and Thai locales and update translations</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.3.5" date="2026-11-24">
       <description>
         <ul>

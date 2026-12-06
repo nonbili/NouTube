@@ -1,0 +1,6 @@
+- restore YouTube captions with a Chromium user agent
+- embed metadata and cover art in Opus downloads
+- apply channel blocklist to community posts and polls
+- keep like/dislike buttons visible when hiding the Ask button
+- fix invisible input text in cookie and sleep timer dialogs
+- add Arabic, Greek, Estonian, Hungarian, Korean, Latvian, Dutch, Swedish, and Thai locales and update translations
