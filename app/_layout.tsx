@@ -14,13 +14,16 @@ import { nIf } from '@/lib/utils'
 import { applyPalette, getDynamicPalette } from '@/lib/dynamic-palette'
 import { dynamicPalette$ } from '@/lib/theme'
 import { syncFeedNotificationTask } from '@/lib/feed-notifications'
+import { useWindowControlsInsets } from '@/lib/hooks/useWindowControlsInsets'
 
 function RootLayoutContent() {
   const feedsEnabled = useValue(settings$.feedsEnabled)
   const feedNotificationsEnabled = useValue(settings$.feedNotificationsEnabled)
   useEffect(() => {
     const reconcile = () => {
-      void syncFeedNotificationTask().catch((error) => console.error('Feed background task registration failed:', error))
+      void syncFeedNotificationTask().catch((error) =>
+        console.error('Feed background task registration failed:', error),
+      )
     }
     reconcile()
     const subscription = AppState.addEventListener('change', (state) => {
@@ -58,6 +61,11 @@ function RootLayoutContent() {
   const colorScheme = useColorScheme()
   const isDark = colorScheme !== 'light'
   const pictureInPicture = useValue(ui$.pictureInPicture)
+  const headerPosition = useValue(settings$.headerPosition)
+  const windowControls = useWindowControlsInsets()
+  // With the toolbar at the top, NouHeader moves its buttons right of the
+  // iPadOS window controls; otherwise the page itself has to start below them.
+  const topInset = insets.top + (headerPosition === 'top' ? 0 : windowControls.top)
 
   return (
     <View
@@ -70,7 +78,7 @@ function RootLayoutContent() {
       <StatusBar style={isDark ? 'light' : 'dark'} />
       {nIf(
         !pictureInPicture,
-        <View className={isDark ? 'bg-zinc-800' : 'bg-zinc-100'} style={{ height: insets.top, zIndex: 10 }} />,
+        <View className={isDark ? 'bg-zinc-800' : 'bg-zinc-100'} style={{ height: topInset, zIndex: 10 }} />,
       )}
       <Slot />
       {nIf(

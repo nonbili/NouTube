@@ -47,6 +47,7 @@ import {
 import { navigateHistory } from '@/lib/history-navigation'
 import { togglePictureInPicture } from '@/lib/picture-in-picture'
 import { useTwColor } from '@/lib/theme'
+import { useWindowControlsInsets } from '@/lib/hooks/useWindowControlsInsets'
 
 const getTabLabel = (tab: { title?: string; pageUrl?: string; url?: string }) => {
   if (tab.title) {
@@ -205,6 +206,14 @@ export const NouHeader: React.FC<{ getNoutube: () => any }> = ({ getNoutube }) =
       toggleStar(getNoutube(), starred)
     }
   }
+
+  const windowControls = useWindowControlsInsets()
+  // At the top the bar slides right of the iPadOS window controls; at the
+  // bottom the root layout pushes the page below them instead.
+  const windowControlsPadding =
+    headerPosition === 'top' && (windowControls.left > 0 || windowControls.right > 0)
+      ? { paddingLeft: 8 + windowControls.left, paddingRight: 8 + windowControls.right }
+      : null
 
   const { Root, style: animatedStyle } = useHeaderAnimation({
     autoHideHeader,
@@ -403,7 +412,7 @@ export const NouHeader: React.FC<{ getNoutube: () => any }> = ({ getNoutube }) =
 
   return (
     <Root
-      style={animatedStyle}
+      style={[animatedStyle, windowControlsPadding]}
       onLayout={(e) => ui$.headerHeight.set(e.nativeEvent.layout.height)}
       className={clsx(
         'bg-zinc-100 dark:bg-zinc-800 flex-row justify-between px-2 py-1',
@@ -469,7 +478,10 @@ export const NouHeader: React.FC<{ getNoutube: () => any }> = ({ getNoutube }) =
                 disabled={!canGoForward}
                 onPress={goForward}
               />
-              {nIf(showReloadButtonInHeader, <MaterialButton color={headerControlColor} name="refresh" onPress={reloadPage} />)}
+              {nIf(
+                showReloadButtonInHeader,
+                <MaterialButton color={headerControlColor} name="refresh" onPress={reloadPage} />,
+              )}
             </>,
           )}
         </ScrollView>
@@ -514,35 +526,33 @@ export const NouHeader: React.FC<{ getNoutube: () => any }> = ({ getNoutube }) =
                       : []),
                   ]}
                 >
-                <div className="group relative shrink-0" title={getTabLabel(tab)}>
-                  <Pressable
-                    onPress={() => tabs$.setActiveTabIndex(index)}
-                    className={clsx(
-                      'h-9 w-9 items-center justify-center rounded-lg',
-                      active
-                        ? 'bg-white shadow-sm dark:bg-zinc-700'
-                        : 'hover:bg-zinc-200 dark:hover:bg-zinc-700/60',
-                    )}
-                  >
-                    {tab.isLoading ? (
-                      <ActivityIndicator size="small" color={headerControlColor} />
-                    ) : (
-                      <TabFavicon tab={tab} color={headerControlColor} />
-                    )}
-                  </Pressable>
-                  {tabs.length > 1 && (
-                    <div
-                      title={t('menus.close', 'Close')}
-                      className="absolute -right-1 -top-1 hidden h-4 w-4 items-center justify-center rounded-full bg-zinc-300 group-hover:flex dark:bg-zinc-600"
-                      onClick={(event) => {
-                        event.stopPropagation()
-                        tabs$.closeTab(index)
-                      }}
+                  <div className="group relative shrink-0" title={getTabLabel(tab)}>
+                    <Pressable
+                      onPress={() => tabs$.setActiveTabIndex(index)}
+                      className={clsx(
+                        'h-9 w-9 items-center justify-center rounded-lg',
+                        active ? 'bg-white shadow-sm dark:bg-zinc-700' : 'hover:bg-zinc-200 dark:hover:bg-zinc-700/60',
+                      )}
                     >
-                      <MaterialIcons name="close" size={10} color={headerControlColor} />
-                    </div>
-                  )}
-                </div>
+                      {tab.isLoading ? (
+                        <ActivityIndicator size="small" color={headerControlColor} />
+                      ) : (
+                        <TabFavicon tab={tab} color={headerControlColor} />
+                      )}
+                    </Pressable>
+                    {tabs.length > 1 && (
+                      <div
+                        title={t('menus.close', 'Close')}
+                        className="absolute -right-1 -top-1 hidden h-4 w-4 items-center justify-center rounded-full bg-zinc-300 group-hover:flex dark:bg-zinc-600"
+                        onClick={(event) => {
+                          event.stopPropagation()
+                          tabs$.closeTab(index)
+                        }}
+                      >
+                        <MaterialIcons name="close" size={10} color={headerControlColor} />
+                      </div>
+                    )}
+                  </div>
                 </TabContextMenu>
               )
             })}
@@ -592,12 +602,24 @@ export const NouHeader: React.FC<{ getNoutube: () => any }> = ({ getNoutube }) =
         {nIf(trailingPlaybackButtonIds.includes('scripts'), playbackButtons.scripts())}
         <NouMenu
           trigger={
-            isWeb ? <MaterialButton color={headerControlColor} name="more-vert" /> : isIos ? 'ellipsis' : 'filled.MoreVert'
+            isWeb ? (
+              <MaterialButton color={headerControlColor} name="more-vert" />
+            ) : isIos ? (
+              'ellipsis'
+            ) : (
+              'filled.MoreVert'
+            )
           }
           items={[
             {
               label: isYTMusic ? 'YouTube' : 'YouTube Music',
-              icon: <MaterialIcons name={isYTMusic ? 'video-library' : 'library-music'} size={18} color={headerControlColor} />,
+              icon: (
+                <MaterialIcons
+                  name={isYTMusic ? 'video-library' : 'library-music'}
+                  size={18}
+                  color={headerControlColor}
+                />
+              ),
               systemImage: isYTMusic ? 'play.rectangle.stack' : 'music.note.house',
               handler: onToggleHome,
             },
@@ -665,10 +687,7 @@ export const NouHeader: React.FC<{ getNoutube: () => any }> = ({ getNoutube }) =
                         )}
                       >
                         <NouText
-                          className={clsx(
-                            'text-[11px] font-medium',
-                            desktopMode ? 'text-indigo-200' : 'text-zinc-400',
-                          )}
+                          className={clsx('text-[11px] font-medium', desktopMode ? 'text-indigo-200' : 'text-zinc-400')}
                         >
                           {desktopMode ? t('menus.on') : t('menus.off')}
                         </NouText>

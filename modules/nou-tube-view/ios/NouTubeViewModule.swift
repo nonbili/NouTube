@@ -46,11 +46,20 @@ public final class NouTubeViewModule: Module {
   public func definition() -> ModuleDefinition {
     Name("NouTubeView")
 
-    Events("log", "sleepTimer", "downloadProgress", "captionStyle", "desktopMode", "pictureInPicture")
+    Events("log", "sleepTimer", "downloadProgress", "captionStyle", "desktopMode", "pictureInPicture",
+           "windowControls")
 
     OnCreate {
       NouNowPlaying.shared.activateAudioSession()
       self.pruneStagedDownloads()
+      // The probe reads this on the main thread, so it is only touched there.
+      // JS subscribes before asking for the current value, so a change that
+      // lands in between is never lost.
+      DispatchQueue.main.async {
+        NouWindowControls.shared.onChange = { [weak self] insets in
+          self?.sendEvent("windowControls", insets)
+        }
+      }
     }
 
     OnDestroy {
@@ -135,6 +144,12 @@ public final class NouTubeViewModule: Module {
     }
 
     Function("getTranslationSupportedLanguages") { [String]() }
+
+    // Extra insets that keep content clear of the iPadOS window controls.
+    AsyncFunction("getWindowControlsInsets") { () -> [String: Double] in
+      NouWindowControls.shared.install()
+      return NouWindowControls.shared.insets
+    }.runOnQueue(.main)
 
     View(NouTubeView.self) {
       Events("onLoad", "onMessage")
