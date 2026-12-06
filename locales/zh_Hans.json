@@ -1,24 +1,39 @@
 {
   "about": {
+    "help": "帮助",
+    "faq": "常见问题",
+    "faqHint": "常见问题解答",
     "label": "关于",
     "code": "源代码",
     "donate": "捐赠",
-    "hint": "版本信息、更新、源代码和支持链接。",
-    "updates": "更新"
+    "updates": "更新",
+    "hint": "版本信息、更新、源代码和支持链接。"
+  },
+  "changelog": {
+    "label": "更新日志",
+    "hint": "GitHub 上的最新版本和修复。",
+    "loading": "正在加载发行说明…",
+    "error": "无法加载发行说明。",
+    "retry": "重试",
+    "empty": "未找到发行说明。",
+    "current": "当前",
+    "noNotes": "此版本未提供发行说明。"
   },
   "buttons": {
     "clear": "清除",
+    "clearAll": "全部清除",
     "import": "导入",
     "export": "导出",
     "open": "打开",
     "cancel": "取消",
+    "confirm": "确认",
     "openUrl": "打开 URL",
     "move": "移动",
+    "undo": "撤销",
     "save": "保存",
-    "signOut": "退出登录",
     "remove": "移除",
     "unsubscribe": "取消订阅",
-    "clearAll": "全部清除",
+    "signOut": "退出登录",
     "next": "下一个",
     "show": "显示",
     "download": "下载",
@@ -26,8 +41,6 @@
     "updateYtDlp": "更新 yt-dlp",
     "updating": "正在更新…",
     "ytDlpUpdated": "yt-dlp 已是最新版本",
-    "undo": "撤销",
-    "confirm": "确认",
     "retry": "重试"
   },
   "library": {
@@ -38,325 +51,110 @@
     "artists": "音乐人"
   },
   "menus": {
-    "edit": "编辑",
-    "remove": "移除",
-    "reload": "重新加载",
-    "share": "分享",
-    "unsubscribe": "取消订阅",
-    "tools": "工具",
-    "desktop": "桌面版网站",
-    "on": "已开启",
-    "off": "已关闭",
-    "pip": "画中画",
     "openInNewTab": "在新标签页中打开",
-    "duplicateTab": "复制标签页",
-    "close": "关闭",
+    "edit": "编辑",
     "moveTo": "移动到…",
     "star": "收藏",
     "unstar": "取消收藏",
-    "download": "下载"
+    "download": "下载",
+    "remove": "移除",
+    "unsubscribe": "取消订阅",
+    "reload": "重新加载",
+    "share": "分享",
+    "pip": "画中画",
+    "duplicateTab": "复制标签页",
+    "close": "关闭",
+    "tools": "工具",
+    "desktop": "桌面版网站",
+    "on": "已开启",
+    "off": "已关闭"
+  },
+  "bookmarks": {
+    "removed": "书签已移除",
+    "moved": "已移动到 {{folder}}",
+    "movedToRoot": "已移出文件夹"
+  },
+  "folders": {
+    "removed": "文件夹 {{name}} 已移除"
+  },
+  "history": {
+    "cleared": "历史记录已清除"
   },
   "modals": {
     "editBookmark": "编辑书签",
     "title": "标题",
     "folder": "文件夹",
-    "ungrouped": "未分组",
+    "noFolder": "无文件夹",
     "feeds": "订阅源",
     "history": "历史记录",
     "queue": "待播列表",
     "downloadVideo": "下载视频",
     "downloadsFolder": "下载文件夹",
-    "activeDownloads": "正在下载",
-    "starting": "正在启动…",
-    "downloadComplete": "下载完成",
-    "downloadFailed": "下载失败",
-    "failedToLoadFormats": "无法加载格式",
-    "playbackSpeed": "播放速度",
-    "downloadHistory": "下载记录",
-    "playbackQuality": "播放质量",
-    "sharePageUrl": "页面 URL",
-    "shareVideoUrl": "视频 URL",
-    "shareIncludePosition": "包含当前位置",
+    "useDownloadsFolder": "使用下载文件夹",
+    "failedToSelectFolder": "无法选择文件夹。请重试。",
     "downloadUseCookies": "使用我的 Cookie",
     "downloadUseCookiesHint": "观看年龄限制、仅限会员或私密视频需要此功能。可能让您会退出登录 YouTube，并且以这种方式使用账号存在被标记的风险。",
-    "noFolder": "无文件夹",
+    "activeDownloads": "正在下载",
+    "downloadHistory": "下载记录",
+    "starting": "正在启动…",
+    "downloadComplete": "下载完成",
+    "downloadIosHint": "可用时下载单个 MP4。请仅下载您有权限保存的视频。",
+    "exportDownload": "导出",
+    "downloadFailed": "下载失败",
     "downloadErrorBlocked": "YouTube 拒绝了此下载。它需要一个 yt-dlp 尚无法生成的令牌，因此暂时无法下载此视频 — 大多数其他视频仍可正常下载。",
     "downloadErrorSignIn": "YouTube 要求对此视频保持登录状态。请开启“使用我的 Cookie”并重试。",
+    "downloadErrorSignInIos": "YouTube 要求为此视频登录账号，iOS 上暂不支持此操作。",
     "downloadErrorFormat": "该格式已不再可用。请再次加载格式并选择其他格式。",
+    "downloadErrorFormatIos": "此视频没有可用的兼容渐进式 MP4 格式。",
     "downloadErrorUnavailable": "此视频不可用。",
     "downloadErrorNetwork": "无法访问 YouTube。请检查您的连接并重试。",
+    "failedToLoadFormats": "无法加载格式",
     "showAllFormats": "显示所有格式",
     "showFewerFormats": "显示较少格式",
     "pinnedFormat": "已固定",
     "pinFormat": "固定为默认格式",
-    "unpinFormat": "取消固定默认格式"
+    "unpinFormat": "取消固定默认格式",
+    "playbackSpeed": "播放速度",
+    "playbackQuality": "播放质量",
+    "sharePageUrl": "页面 URL",
+    "shareVideoUrl": "视频 URL",
+    "shareIncludePosition": "包含当前位置",
+    "ungrouped": "未分组"
   },
-  "settings": {
-    "label": "设置",
-    "general": "常规",
-    "restoreOnStart": "启动时恢复上次会话",
-    "hideShorts": "在时间线中隐藏 Shorts 短视频",
-    "channelsFeed": "频道订阅源",
-    "watchHistory": "观看记录",
-    "theme": {
-      "label": "主题",
-      "system": "系统",
-      "dark": "深色",
-      "light": "浅色",
-      "hint": "应用于应用和 YouTube。如果更改未在 WebView 中生效，请手动重启。"
-    },
-    "login": {
-      "button": "登录 YouTube",
-      "label": "如果无法通过 WebView 登录，请尝试此操作"
-    },
-    "openUrlLabel": "直接打开支持的 URL",
-    "webview": {
-      "clearLabel": "清除 WebView 数据"
-    },
-    "importList": "导入链接列表",
-    "importTakeout": "从 YouTube 导出数据导入",
-    "exportLabel": "将书签导出为 CSV 文件",
-    "injectCookie": "如果无法从 WebView 登录，则注入 Cookie",
-    "injectCookieTitle": "将认证 Cookie 注入 WebView",
-    "injectCookieHint": "从 PC 浏览器复制 Cookie 标头值。这是当您无法使用邮箱/密码登录时的临时解决办法。",
-    "userAgent": {
-      "title": "自定义用户代理",
-      "default": "默认用户代理"
-    },
-    "hubHint": "播放、同步、导入和 WebView 工具集于一处。",
-    "generalHint": "播放默认设置、外观、工具和数据传输。",
-    "preferences": "偏好设置",
-    "preferencesHint": "播放、订阅源和历史记录的行为设置。",
-    "appearance": "外观",
-    "appearanceHint": "工具栏、语言和主题。",
-    "tools": "工具",
-    "toolsHint": "管理 WebView 环境及其他工具。",
-    "transfer": "导入和导出",
-    "transferHint": "导入书签或导出书签随时使用。",
-    "syncHintShort": "账号、套餐和设备同步。",
-    "autoHideHeader": "随滚动方向隐藏和显示工具栏",
-    "hideShortsInNavbar": "在导航栏中隐藏 Shorts 短视频",
-    "hideMixPlaylist": "隐藏合辑播放列表",
-    "userStyles": {
-      "label": "用户样式和脚本",
-      "hint": "您自己的网站专用 CSS 和用户脚本。",
-      "builtin": {
-        "label": "内置样式",
-        "hideShortsInNavbar": {
-          "label": "在导航栏中隐藏 Shorts 短视频"
-        },
-        "hideMixPlaylist": {
-          "label": "隐藏合辑播放列表"
-        },
-        "hideCommunityPosts": {
-          "label": "隐藏社区帖子"
-        },
-        "hideAskButton": {
-          "label": "隐藏询问 Gemini 按钮"
-        },
-        "hideHomeFeed": {
-          "label": "隐藏首页订阅源"
-        },
-        "hideRelatedVideos": {
-          "label": "隐藏相关视频"
-        },
-        "hideEndScreens": {
-          "label": "隐藏片尾画面"
-        }
-      },
-      "custom": {
-        "label": "自定义样式",
-        "empty": "暂无自定义样式。"
-      },
-      "add": "添加样式",
-      "addTitle": "添加用户样式",
-      "editTitle": "编辑用户样式",
-      "nameLabel": "名称",
-      "namePlaceholder": "我的样式",
-      "validation": {
-        "css": "CSS 不能为空"
-      },
-      "deleteConfirm": "移除此自定义样式？",
-      "copyCss": "复制 CSS",
-      "cssCopied": "CSS 已复制",
-      "copyFailed": "无法复制 CSS",
-      "importFailed": "无法导入 CSS",
-      "scripts": {
-        "label": "自定义脚本",
-        "empty": "尚无自定义脚本。",
-        "add": "添加脚本",
-        "addTitle": "添加用户脚本",
-        "editTitle": "编辑用户脚本",
-        "namePlaceholder": "我的脚本",
-        "run": "运行",
-        "runComplete": "脚本已运行",
-        "runFailed": "脚本运行失败",
-        "import": "导入",
-        "importFailed": "无法导入脚本",
-        "deleteConfirm": "移除此自定义脚本？",
-        "noActiveTab": "无活动 WebView",
-        "validation": {
-          "js": "JavaScript 不能为空"
-        },
-        "pinToHeader": "固定到工具栏",
-        "pinToHeaderHint": "将此脚本显示为工具栏操作。",
-        "pinnedToHeader": "已固定到工具栏",
-        "runAtStart": "文档启动时运行",
-        "runAtStartHint": "在 DOM 构建之前运行，而不是在 DOM 内容加载完成后运行。",
-        "runAtStartDesktopHint": "桌面版尚不可用；脚本会在 DOM 准备就绪后运行。",
-        "runAtStartBadge": "文档启动时运行"
-      },
-      "builtinScripts": {
-        "label": "内置脚本",
-        "fixEncodedAuthorNames": {
-          "label": "修复作者名称中的特殊字符"
-        }
-      }
-    },
-    "hideToolbarWhenScrolled": "页面不在顶部时隐藏工具栏",
-    "language": {
-      "hint": "选择一种语言或使用系统语言。",
-      "label": "语言",
-      "system": "系统"
-    },
-    "miniPlayer": "迷你播放器",
-    "preferH264": "优先使用 H.264（阻止 VP9/AV1）",
-    "clickbaitThumbnail": {
-      "label": "避免使用诱导性缩略图",
-      "hint": "用自动生成的视频帧替换创作者的缩略图",
-      "optionDefault": "默认",
-      "optionFrame": "第 {{n}} 帧"
-    },
-    "headerPosition": {
-      "label": "工具栏位置",
-      "top": "顶部",
-      "bottom": "底部"
-    },
-    "showHomeButtonInHeader": "在工具栏中显示“首页”按钮",
-    "showBackButtonInHeader": "在工具栏中显示“后退”按钮",
-    "showForwardButtonInHeader": "在工具栏中显示“前进”按钮",
-    "blocklist": {
-      "label": "屏蔽列表",
-      "hint": "按频道或标题关键词隐藏 YouTube 视频。",
-      "channels": "频道",
-      "keywords": "关键词",
-      "channelPlaceholder": "频道名称、标识名或 URL",
-      "keywordPlaceholder": "标题关键词",
-      "emptyChannels": "尚无已屏蔽的频道。",
-      "emptyKeywords": "尚无已屏蔽的关键词。",
-      "add": "添加",
-      "channelsNote": "频道需与名称、标识名或频道 ID 完全匹配。",
-      "keywordsNote": "关键词通过包含匹配（在标题中进行子字符串搜索）。"
-    },
-    "autoHideSidebar": "自动隐藏侧边栏，悬停时显示",
-    "showDislikes": "显示“不喜欢”",
-    "showOriginalVideoTitle": "显示原始视频标题",
-    "pullToRefresh": "下拉刷新",
-    "showReloadButtonInHeader": "在工具栏中显示“重新加载”按钮",
-    "preferencesContent": "内容",
-    "preferencesPlayback": "播放和显示",
-    "preferencesGeneral": "常规",
-    "zoom": {
-      "label": "文本缩放",
-      "defaultLabel": "文本缩放",
-      "defaultHint": "调整 YouTube 网页的文本大小。"
-    },
-    "proxy": {
-      "label": "代理",
-      "enabled": "启用代理",
-      "type": "代理类型",
-      "host": "代理主机",
-      "port": "代理端口",
-      "hostPlaceholder": "例如：127.0.0.1 或 proxy.example.com",
-      "portPlaceholder": "例如：1080"
-    },
-    "toolbar": "工具栏",
-    "toolbarButtons": "工具栏按钮",
-    "showHistoryButtonInHeader": "在工具栏中显示“历史记录”按钮",
-    "doubleTapToToggleHeader": "点按两次页面即可隐藏或显示工具栏",
-    "translation": {
-      "enable": "翻译评论",
-      "hint": "在评论上显示翻译按钮，以便在您的设备上翻译评论。",
-      "targetLanguage": "翻译为",
-      "appLanguage": "应用",
-      "systemLanguage": "系统",
-      "notSelected": "选择语言",
-      "chooseLanguage": "请先选择翻译语言",
-      "loading": "正在翻译…",
-      "copy": "复制翻译",
-      "copySource": "复制原文",
-      "pin": "固定翻译",
-      "unpin": "取消固定翻译",
-      "failed": "无法翻译此文本",
-      "unsupported": "此设备上不支持此语言对"
-    },
-    "replaceWatchNavigation": "返回跳过已观看的视频",
-    "importSettings": "导入设置",
-    "importSettingsDescription": "从 NouTube 设置文件恢复设置",
-    "importSettingsConfirm": "这将替换您当前的设置、屏蔽列表、用户样式和自定义脚本。继续？",
-    "importSettingsWithScriptsConfirm": "此文件包含 {{count}} 个已启用的自定义脚本，这些脚本可以在 YouTube 内运行代码。请仅在您信任此文件时继续操作。您当前的设置、屏蔽列表、用户样式和自定义脚本将被替换。",
-    "importSettingsDone": "已导入：{{sections}}",
-    "exportSettings": "导出设置",
-    "exportSettingsDescription": "将设置、屏蔽列表、用户样式和自定义脚本保存为 JSON 文件",
-    "preferencesDistractionFree": "无干扰模式",
-    "systemCaptionStyle": {
-      "label": "使用系统字幕样式",
-      "hint": "将 Android 的字幕颜色、背景和文本大小应用于 YouTube 字幕。",
-      "openSystemSettings": "系统字幕设置"
-    },
-    "groupYouTube": "YouTube",
-    "groupNouTube": "NouTube",
-    "preferencesComments": "评论",
-    "sidebar": "侧边栏",
-    "preferencesYouTubeHint": "YouTube 偏好设置",
-    "preferencesNouTubeHint": "NouTube 偏好设置",
-    "showSleepTimerButtonInHeader": "在工具栏中显示“睡眠定时器”按钮",
-    "showLibraryButtonInHeader": "在工具栏中显示“媒体库”按钮",
-    "showStarButtonInHeader": "在工具栏中显示“收藏”按钮",
-    "mediaNotificationButtons": "媒体通知按钮",
-    "showMediaNotificationPrevButton": "显示“上一首”按钮",
-    "showMediaNotificationNextButton": "显示“下一首”按钮",
-    "showMediaNotificationRewindButton": "显示“快退”按钮",
-    "showMediaNotificationForwardButton": "显示“快进”按钮",
-    "showMediaNotificationSpeedButton": "显示“播放速度”按钮",
-    "showMediaNotificationCloseButton": "显示“关闭”按钮",
-    "mediaNotificationButtonsHint": "Android 系统会在播放按钮旁边最多显示其中四个按钮，顺序按此处所列。您已开启 {{selected}}。",
-    "miniPlayerHint": "离开视频页面时，视频将继续在页面角落播放。",
-    "pictureInPicture": "画中画",
-    "pictureInPictureHint": "离开应用时，视频将继续在浮动窗口中播放。",
-    "blockAds": {
-      "label": "拦截广告",
-      "hint": "关闭此功能以允许显示 YouTube 广告并支持创作者。"
-    },
-    "dynamicColor": {
-      "label": "动态配色",
-      "hint": "使用您的系统调色板。"
-    }
+  "update": {
+    "check": "检查更新",
+    "checkHint": "查看是否有新版本可用",
+    "upToDate": "您当前使用的是最新版本",
+    "downloading": "正在下载更新 v{{version}}…",
+    "error": "无法检查更新",
+    "downloadedTitle": "更新已准备就绪",
+    "downloadedHint": "版本 {{version}} 已下载。立即重启以安装？"
   },
-  "sync": {
-    "label": "同步",
-    "hint": "高级用户可在手机和电脑之间同步书签。",
-    "currentPlan": "当前套餐",
-    "managePlan": "管理套餐",
-    "freePlan": "免费",
-    "deleteAccount": "删除账号",
-    "buy": "通过 App Store 订阅",
-    "restore": "恢复购买",
-    "manageIos": "在 App Store 中管理",
-    "purchaseTitle": "绑定订阅",
-    "purchaseConfirm": "此订阅将与 {{email}} 关联，并在您登录此 NouTube 账号的任何位置解锁同步功能。",
-    "priceLoading": "正在加载 App Store 价格…",
-    "purchasePending": "购买待批准。批准后将解锁同步功能。",
-    "productUnavailable": "该 App Store 商品暂不可用。",
-    "noPurchaseToRestore": "未找到可恢复的 NouTube Sync 购买记录。",
-    "activeViaIos": "通过 App Store 激活",
-    "signOutSwitch": "退出登录并切换账号",
-    "expiresAt": "续订或到期时间：{{value}}",
-    "legalNotice": "除非取消，否则订阅将自动续订。订阅即表示您同意《使用条款》（最终用户许可协议）和《隐私政策》。",
-    "termsOfUse": "使用条款（最终用户许可协议）",
-    "privacyPolicy": "隐私政策"
+  "sleepTimer": {
+    "label": "睡眠定时器",
+    "hint": "在预设时长或您自定义的分钟数后暂停播放。",
+    "activeHint": "倒计时结束后将暂停播放。",
+    "off": "已关闭",
+    "endsIn": "{{value}} 后结束",
+    "preset": "{{value}} 分钟",
+    "customPlaceholder": "自定义分钟数",
+    "set": "设置定时器",
+    "cancel": "取消定时器",
+    "replace": "替换",
+    "validation": {
+      "minutes": "请输入 1 到 1440 之间的整数分钟数"
+    },
+    "setToast": "睡眠定时器已设置为 {{value}} 分钟",
+    "cancelToast": "睡眠定时器已取消",
+    "expiredToast": "睡眠定时器已到期"
   },
   "feeds": {
+    "notificationTitle": "订阅源中有新视频",
+    "communityPost": "社区帖子",
+    "notificationSummary_one": "来自 {{channels}} 个频道的 {{count}} 个新视频",
+    "notificationSummary_other": "来自 {{channels}} 个频道的 {{count}} 个新视频",
+    "notificationBody_one": "来自 {{channel}} 的 {{count}} 个新视频",
+    "notificationBody_other": "来自 {{channel}} 的 {{count}} 个新视频",
     "updates": "更新",
     "manage": "管理",
     "sortLastVideo": "最后视频",
@@ -393,33 +191,290 @@
     "removeTitle": "移除 {{title}}？",
     "removeMessage": "这将从媒体库中移除该频道并清除其订阅源视频。"
   },
-  "changelog": {
-    "label": "更新日志",
-    "hint": "GitHub 上的最新版本和修复。",
-    "loading": "正在加载发行说明…",
-    "error": "无法加载发行说明。",
-    "retry": "重试",
-    "empty": "未找到发行说明。",
-    "current": "当前",
-    "noNotes": "此版本未提供发行说明。"
-  },
-  "sleepTimer": {
-    "label": "睡眠定时器",
-    "hint": "在预设时长或您自定义的分钟数后暂停播放。",
-    "activeHint": "倒计时结束后将暂停播放。",
-    "off": "已关闭",
-    "endsIn": "{{value}} 后结束",
-    "preset": "{{value}} 分钟",
-    "customPlaceholder": "自定义分钟数",
-    "set": "设置定时器",
-    "cancel": "取消定时器",
-    "replace": "替换",
-    "validation": {
-      "minutes": "请输入 1 到 1440 之间的整数分钟数"
+  "settings": {
+    "label": "设置",
+    "hubHint": "播放、同步、导入和 WebView 工具集于一处。",
+    "preferences": "偏好设置",
+    "preferencesContent": "内容",
+    "preferencesDistractionFree": "无干扰模式",
+    "preferencesPlayback": "播放和显示",
+    "preferencesGeneral": "常规",
+    "zoom": {
+      "label": "文本缩放",
+      "defaultLabel": "文本缩放",
+      "defaultHint": "调整 YouTube 网页的文本大小。"
     },
-    "setToast": "睡眠定时器已设置为 {{value}} 分钟",
-    "cancelToast": "睡眠定时器已取消",
-    "expiredToast": "睡眠定时器已到期"
+    "appearance": "外观",
+    "appearanceHint": "工具栏、语言和主题。",
+    "tools": "工具",
+    "toolsHint": "管理 WebView 环境及其他工具。",
+    "transfer": "导入和导出",
+    "transferHint": "导入书签或导出书签随时使用。",
+    "syncHintShort": "账号、套餐和设备同步。",
+    "restoreOnStart": "启动时恢复上次会话",
+    "pullToRefresh": "下拉刷新",
+    "proxy": {
+      "label": "代理",
+      "enabled": "启用代理",
+      "type": "代理类型",
+      "host": "代理主机",
+      "port": "代理端口",
+      "hostPlaceholder": "例如：127.0.0.1 或 proxy.example.com",
+      "portPlaceholder": "例如：1080",
+      "username": "用户名",
+      "password": "密码",
+      "credentialsHint": "可选。停止输入后不久将应用更改。凭据保留在此设备上，不包含在备份和同步中。启用身份验证时，此设备上的其他应用可以使用本地代理中继。",
+      "applyFailed": "无法应用代理设置。",
+      "credentialsHintIos": "可选。停止输入后不久将应用更改。凭据保留在此设备上，不包含在备份和同步中。",
+      "iosRequires17": "在 iOS 16 上，HTTP 代理仅可用于订阅源。代理浏览、SOCKS 和身份验证需要 iOS 17 或更高版本。"
+    },
+    "discord": {
+      "label": "Discord",
+      "enabled": "在 Discord 上显示正在播放的内容",
+      "hint": "使用您的 Discord 账号登录，并将正在播放的视频或歌曲显示为您的活动状态。Discord 官方并不支持此功能。",
+      "login": "登录 Discord",
+      "logout": "退出 Discord"
+    },
+    "autoHideHeader": "随滚动方向隐藏和显示工具栏",
+    "autoHideSidebar": "自动隐藏侧边栏，悬停时显示",
+    "hideToolbarWhenScrolled": "页面不在顶部时隐藏工具栏",
+    "toolbar": "工具栏",
+    "headerPosition": {
+      "label": "工具栏位置",
+      "top": "顶部",
+      "bottom": "底部"
+    },
+    "toolbarButtons": "工具栏按钮",
+    "toolbarButton": {
+      "library": "媒体库",
+      "back": "返回",
+      "forward": "前进",
+      "home": "首页",
+      "switchHome": "YouTube / YouTube Music",
+      "speed": "播放速度",
+      "quality": "视频画质",
+      "sleepTimer": "睡眠定时器",
+      "queue": "播放队列",
+      "scripts": "固定脚本",
+      "moveUp": "上移",
+      "moveDown": "下移"
+    },
+    "showHomeButtonInHeader": "在工具栏中显示“首页”按钮",
+    "showBackButtonInHeader": "在工具栏中显示“后退”按钮",
+    "showForwardButtonInHeader": "在工具栏中显示“前进”按钮",
+    "showReloadButtonInHeader": "在工具栏中显示“重新加载”按钮",
+    "showHistoryButtonInHeader": "在工具栏中显示“历史记录”按钮",
+    "showSleepTimerButtonInHeader": "在工具栏中显示“睡眠定时器”按钮",
+    "showLibraryButtonInHeader": "在工具栏中显示“媒体库”按钮",
+    "showStarButtonInHeader": "在工具栏中显示“收藏”按钮",
+    "mediaNotificationButtons": "媒体通知按钮",
+    "showMediaNotificationPrevButton": "显示“上一首”按钮",
+    "showMediaNotificationNextButton": "显示“下一首”按钮",
+    "showMediaNotificationRewindButton": "显示“快退”按钮",
+    "showMediaNotificationForwardButton": "显示“快进”按钮",
+    "showMediaNotificationSpeedButton": "显示“播放速度”按钮",
+    "showMediaNotificationCloseButton": "显示“关闭”按钮",
+    "mediaNotificationButtonsHint": "Android 系统会在播放按钮旁边最多显示其中四个按钮，顺序按此处所列。您已开启 {{selected}}。",
+    "doubleTapToToggleHeader": "点按两次页面即可隐藏或显示工具栏",
+    "translation": {
+      "enable": "翻译评论",
+      "hint": "在评论上显示翻译按钮，以便在您的设备上翻译评论。",
+      "targetLanguage": "翻译为",
+      "appLanguage": "应用",
+      "systemLanguage": "系统",
+      "notSelected": "选择语言",
+      "chooseLanguage": "请先选择翻译语言",
+      "loading": "正在翻译…",
+      "copy": "复制翻译",
+      "copySource": "复制原文",
+      "pin": "固定翻译",
+      "unpin": "取消固定翻译",
+      "failed": "无法翻译此文本",
+      "unsupported": "此设备上不支持此语言对"
+    },
+    "hideShorts": "在时间线中隐藏 Shorts 短视频",
+    "hideShortsInNavbar": "在导航栏中隐藏 Shorts 短视频",
+    "hideMixPlaylist": "隐藏合辑播放列表",
+    "miniPlayer": "迷你播放器",
+    "miniPlayerHint": "离开视频页面时，视频将继续在页面角落播放。",
+    "pictureInPicture": "画中画",
+    "pictureInPictureHint": "离开应用时，视频将继续在浮动窗口中播放。",
+    "preferH264": "优先使用 H.264（阻止 VP9/AV1）",
+    "disableAutoplay": "禁用自动播放",
+    "disableAutoplayHint": "保持 YouTube 的自动播放开关处于关闭状态，以阻止自动播放推荐的下一个视频。队列和播放列表仍将继续播放。",
+    "showDislikes": "显示“不喜欢”",
+    "showOriginalVideoTitle": "显示原始视频标题",
+    "systemCaptionStyle": {
+      "label": "使用系统字幕样式",
+      "hint": "将 Android 的字幕颜色、背景和文本大小应用于 YouTube 字幕。",
+      "openSystemSettings": "系统字幕设置"
+    },
+    "blockAds": {
+      "label": "拦截广告",
+      "hint": "关闭此功能以允许显示 YouTube 广告并支持创作者。"
+    },
+    "clickbaitThumbnail": {
+      "label": "避免使用诱导性缩略图",
+      "hint": "用自动生成的视频帧替换创作者的缩略图",
+      "optionDefault": "默认",
+      "optionFrame": "第 {{n}} 帧"
+    },
+    "blocklist": {
+      "label": "屏蔽列表",
+      "hint": "按频道或标题关键词隐藏 YouTube 视频。",
+      "channels": "频道",
+      "keywords": "关键词",
+      "channelPlaceholder": "频道名称、标识名或 URL",
+      "keywordPlaceholder": "标题关键词",
+      "emptyChannels": "尚无已屏蔽的频道。",
+      "emptyKeywords": "尚无已屏蔽的关键词。",
+      "add": "添加",
+      "channelsNote": "频道需与名称、标识名或频道 ID 完全匹配。",
+      "keywordsNote": "关键词通过包含匹配（在标题中进行子字符串搜索）。"
+    },
+    "userStyles": {
+      "label": "用户样式和脚本",
+      "hint": "您自己的网站专用 CSS 和用户脚本。",
+      "builtin": {
+        "hideShortsInNavbar": {
+          "label": "在导航栏中隐藏 Shorts 短视频"
+        },
+        "hideMixPlaylist": {
+          "label": "隐藏合辑播放列表"
+        },
+        "hideCommunityPosts": {
+          "label": "隐藏社区帖子"
+        },
+        "hideAskButton": {
+          "label": "隐藏询问 Gemini 按钮"
+        },
+        "hideHomeFeed": {
+          "label": "隐藏首页订阅源"
+        },
+        "hideRelatedVideos": {
+          "label": "隐藏相关视频"
+        },
+        "hideEndScreens": {
+          "label": "隐藏片尾画面"
+        },
+        "hideComments": {
+          "label": "隐藏评论"
+        },
+        "label": "内置样式"
+      },
+      "custom": {
+        "label": "自定义样式",
+        "empty": "暂无自定义样式。"
+      },
+      "add": "添加样式",
+      "addTitle": "添加用户样式",
+      "editTitle": "编辑用户样式",
+      "nameLabel": "名称",
+      "namePlaceholder": "我的样式",
+      "validation": {
+        "css": "CSS 不能为空"
+      },
+      "deleteConfirm": "移除此自定义样式？",
+      "importFailed": "无法导入 CSS",
+      "scripts": {
+        "label": "自定义脚本",
+        "empty": "尚无自定义脚本。",
+        "add": "添加脚本",
+        "addTitle": "添加用户脚本",
+        "editTitle": "编辑用户脚本",
+        "namePlaceholder": "我的脚本",
+        "run": "运行",
+        "runComplete": "脚本已运行",
+        "runFailed": "脚本运行失败",
+        "import": "导入",
+        "importFailed": "无法导入脚本",
+        "pinToHeader": "固定到工具栏",
+        "pinToHeaderHint": "将此脚本显示为工具栏操作。",
+        "pinnedToHeader": "已固定到工具栏",
+        "runAtStart": "文档启动时运行",
+        "runAtStartHint": "在 DOM 构建之前运行，而不是在 DOM 内容加载完成后运行。",
+        "runAtStartDesktopHint": "桌面版尚不可用；脚本会在 DOM 准备就绪后运行。",
+        "runAtStartBadge": "文档启动时运行",
+        "deleteConfirm": "移除此自定义脚本？",
+        "noActiveTab": "无活动 WebView",
+        "validation": {
+          "js": "JavaScript 不能为空"
+        }
+      },
+      "copyCss": "复制 CSS",
+      "cssCopied": "CSS 已复制",
+      "copyFailed": "无法复制 CSS",
+      "builtinScripts": {
+        "label": "内置脚本",
+        "fixEncodedAuthorNames": {
+          "label": "修复作者名称中的特殊字符"
+        }
+      }
+    },
+    "channelsFeed": "频道订阅源",
+    "feedPosts": "订阅源中的社区帖子",
+    "feedPostsDescription": "同时检查每个已保存频道的“帖子”标签页。刷新订阅源将消耗更多流量。",
+    "feedNotifications": "订阅源新视频通知",
+    "feedNotificationsDescription": "在后台检查已保存的频道。系统可能会延迟推送。强制退出应用将停止检查，直到您重新打开应用。",
+    "feedNotificationsUnavailable": "在系统设置中允许通知和后台活动以启用订阅源提醒。",
+    "feedNotificationsError": "无法启用订阅源通知。请重试。",
+    "watchHistory": "观看记录",
+    "replaceWatchNavigation": "返回跳过已观看的视频",
+    "forceLandscape": "强制横屏模式",
+    "forceLandscapeDescription": "在手机上保持横屏显示，即使已关闭自动旋转。Android 可能会在平板电脑和展开的折叠屏设备上忽略此设置。",
+    "theme": {
+      "label": "主题",
+      "system": "系统",
+      "dark": "深色",
+      "light": "浅色",
+      "hint": "应用于应用和 YouTube。如果更改未在 WebView 中生效，请手动重启。"
+    },
+    "dynamicColor": {
+      "label": "动态配色",
+      "hint": "使用您的系统调色板。"
+    },
+    "language": {
+      "label": "语言",
+      "system": "系统",
+      "hint": "选择一种语言或使用系统语言。"
+    },
+    "login": {
+      "label": "如果无法通过 WebView 登录，请尝试此操作",
+      "button": "登录 YouTube"
+    },
+    "openUrlLabel": "直接打开支持的 URL",
+    "webview": {
+      "clearLabel": "清除 WebView 数据"
+    },
+    "userAgent": {
+      "title": "自定义用户代理",
+      "default": "默认用户代理"
+    },
+    "importList": "导入链接列表",
+    "importTakeout": "从 YouTube 导出数据导入",
+    "exportLabel": "将书签导出为 CSV 文件",
+    "importSettings": "导入设置",
+    "importSettingsDescription": "从 NouTube 设置文件恢复设置",
+    "importSettingsConfirm": "这将替换您当前的设置、屏蔽列表、用户样式和自定义脚本。继续？",
+    "importSettingsWithScriptsConfirm": "此文件包含 {{count}} 个已启用的自定义脚本，这些脚本可以在 YouTube 内运行代码。请仅在您信任此文件时继续操作。您当前的设置、屏蔽列表、用户样式和自定义脚本将被替换。",
+    "importSettingsDone": "已导入：{{sections}}",
+    "exportSettings": "导出设置",
+    "exportSettingsDescription": "将设置、屏蔽列表、用户样式和自定义脚本保存为 JSON 文件",
+    "injectCookie": "如果无法从 WebView 登录，则注入 Cookie",
+    "injectCookieTitle": "将认证 Cookie 注入 WebView",
+    "injectCookieHint": "从 PC 浏览器复制 Cookie 标头值。这是当您无法使用邮箱/密码登录时的临时解决办法。",
+    "googleLoginCookieHint": "Google 登录在网页视图中通常无法正常使用。您可能需要从已登录的浏览器中注入 Cookie。",
+    "cookieFaq": "如何注入 Cookie",
+    "injectCookieAction": "注入 Cookie",
+    "groupYouTube": "YouTube",
+    "groupNouTube": "NouTube",
+    "preferencesComments": "评论",
+    "sidebar": "侧边栏",
+    "preferencesYouTubeHint": "YouTube 偏好设置",
+    "preferencesNouTubeHint": "NouTube 偏好设置",
+    "general": "常规",
+    "generalHint": "播放默认设置、外观、工具和数据传输。",
+    "preferencesHint": "播放、订阅源和历史记录的行为设置。"
   },
   "native": {
     "format_bestQuality": "最佳质量",
@@ -433,25 +488,42 @@
     "download_complete": "下载完成",
     "download_failed": "下载失败"
   },
-  "update": {
-    "check": "检查更新",
-    "checkHint": "查看是否有新版本可用",
-    "upToDate": "您当前使用的是最新版本",
-    "downloading": "正在下载更新 v{{version}}…",
-    "error": "无法检查更新",
-    "downloadedTitle": "更新已准备就绪",
-    "downloadedHint": "版本 {{version}} 已下载。立即重启以安装？"
-  },
-  "bookmarks": {
-    "removed": "书签已移除",
-    "moved": "已移动到 {{folder}}",
-    "movedToRoot": "已移出文件夹"
-  },
-  "folders": {
-    "removed": "文件夹 {{name}} 已移除"
-  },
-  "history": {
-    "cleared": "历史记录已清除"
+  "sync": {
+    "label": "同步",
+    "hint": "高级用户可在手机和电脑之间同步书签。",
+    "currentPlan": "当前套餐",
+    "managePlan": "管理套餐",
+    "freePlan": "免费",
+    "deleteAccount": "删除账号",
+    "buy": "通过 App Store 订阅",
+    "restore": "恢复购买",
+    "manageIos": "在 App Store 中管理",
+    "purchaseTitle": "绑定订阅",
+    "purchaseConfirm": "此订阅将与 {{email}} 关联，并在您登录此 NouTube 账号的任何位置解锁同步功能。",
+    "priceLoading": "正在加载 App Store 价格…",
+    "purchasePending": "购买待批准。批准后将解锁同步功能。",
+    "productUnavailable": "该 App Store 商品暂不可用。",
+    "noPurchaseToRestore": "未找到可恢复的 NouTube Sync 购买记录。",
+    "activeViaIos": "通过 App Store 激活",
+    "signOutSwitch": "退出登录并切换账号",
+    "expiresAt": "续订或到期时间：{{value}}",
+    "legalNotice": "除非取消，否则订阅将自动续订。订阅即表示您同意《使用条款》（最终用户许可协议）和《隐私政策》。",
+    "termsOfUse": "使用条款（最终用户许可协议）",
+    "privacyPolicy": "隐私政策",
+    "accountChoiceTitle": "来自另一个账号的数据",
+    "accountChoiceMessage": "此设备上的书签、文件夹、设置和样式已与另一个 NouTube 账号同步。同步已暂停，直到您选择如何处理这些数据。",
+    "accountChoiceUseAccount": "使用此账号的数据",
+    "accountChoiceMerge": "将此设备合并至账号",
+    "accountChoiceLater": "稍后",
+    "accountChoiceHint": "使用此账号的数据将替换此设备上的内容。合并会将此设备独有的内容添加到此账号。无论选择哪种方式，都会先保留此设备的备份。",
+    "accountChoiceToast": "同步已暂停：此设备包含来自另一个账号的数据。请在“设置 › 同步”中选择处理方式。",
+    "accountChoiceFailed": "无法将数据切换至此账号：{{message}}",
+    "exportSwitchBackup": "导出切换前的数据",
+    "exportSwitchBackupHint": "保存于 {{date}}。将书签保存为 CSV 文件，将设置保存为备份文件，以便在“设置”中导入。",
+    "mergeBackupHint": "另一台设备修改了与此设备相同的部分内容，且保留了其更改。您可以恢复此设备原有的内容。",
+    "restoreMergeBackup": "恢复 {{date}} 的 {{name}}",
+    "backupSettings": "设置",
+    "backupUserStyles": "样式和脚本"
   },
   "pageLoadError": {
     "title": "无法加载此页面",
@@ -475,5 +547,26 @@
     "openYouTube": "打开 YouTube",
     "openYouTubeMusic": "打开 YouTube Music",
     "saveCurrentPage": "保存当前页面"
+  },
+  "shortcuts": {
+    "title": "快捷键",
+    "hint": "在文本框中输入时将忽略字母快捷键。",
+    "newTab": "新建标签页",
+    "reopenClosedTab": "重新打开已关闭的标签页",
+    "closeTab": "关闭标签页",
+    "selectTab": "切换到标签页 1-9",
+    "library": "媒体库",
+    "history": "历史记录",
+    "openUrl": "打开 URL",
+    "download": "下载",
+    "settings": "设置",
+    "shortcuts": "快捷键",
+    "closeModal": "关闭对话框或面板"
+  },
+  "taskbar": {
+    "previous": "上一个",
+    "play": "播放",
+    "pause": "暂停",
+    "next": "下一个"
   }
 }

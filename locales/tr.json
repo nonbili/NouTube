@@ -1,13 +1,13 @@
 {
   "about": {
+    "help": "Yardım",
+    "faq": "SSS",
+    "faqHint": "Sık sorulan soruların yanıtları",
     "label": "Hakkında",
     "code": "Kaynak kodu",
     "donate": "Bağış yap",
     "updates": "Güncellemeler",
-    "hint": "Sürüm bilgisi, güncellemeler, kaynak kodu ve destek bağlantıları.",
-    "help": "Yardım",
-    "faq": "SSS",
-    "faqHint": "Sık sorulan soruların yanıtları"
+    "hint": "Sürüm bilgisi, güncellemeler, kaynak kodu ve destek bağlantıları."
   },
   "changelog": {
     "label": "Değişiklik Günlüğü",
@@ -26,8 +26,10 @@
     "export": "Dışa aktar",
     "open": "Aç",
     "cancel": "İptal",
+    "confirm": "Onayla",
     "openUrl": "URL Aç",
     "move": "Taşı",
+    "undo": "Geri al",
     "save": "Kaydet",
     "remove": "Kaldır",
     "unsubscribe": "Abonelikten çık",
@@ -39,9 +41,7 @@
     "updateYtDlp": "yt-dlp'yi güncelle",
     "updating": "Güncelleniyor...",
     "ytDlpUpdated": "yt-dlp güncel",
-    "undo": "Geri al",
-    "retry": "Yeniden dene",
-    "confirm": "Onayla"
+    "retry": "Yeniden dene"
   },
   "library": {
     "videos": "Videolar",
@@ -53,6 +53,10 @@
   "menus": {
     "openInNewTab": "Yeni sekmede aç",
     "edit": "Düzenle",
+    "moveTo": "Şuraya taşı…",
+    "star": "Yıldızla",
+    "unstar": "Yıldızı kaldır",
+    "download": "İndir",
     "remove": "Kaldır",
     "unsubscribe": "Abonelikten çık",
     "reload": "Yeniden yükle",
@@ -63,46 +67,59 @@
     "tools": "Araçlar",
     "desktop": "Masaüstü sitesi",
     "on": "Açık",
-    "off": "Kapalı",
-    "moveTo": "Şuraya taşı…",
-    "star": "Yıldızla",
-    "unstar": "Yıldızı kaldır",
-    "download": "İndir"
+    "off": "Kapalı"
+  },
+  "bookmarks": {
+    "removed": "Yer imi kaldırıldı",
+    "moved": "{{folder}} klasörüne taşındı",
+    "movedToRoot": "Klasörden taşındı"
+  },
+  "folders": {
+    "removed": "{{name}} klasörü kaldırıldı"
+  },
+  "history": {
+    "cleared": "Geçmiş temizlendi"
   },
   "modals": {
     "editBookmark": "Yer işaretini düzenle",
     "title": "Başlık",
     "folder": "Klasör",
-    "ungrouped": "Gruplandırılmamış",
+    "noFolder": "Klasör yok",
     "feeds": "Akışlar",
     "history": "Geçmiş",
     "queue": "Kuyruk",
     "downloadVideo": "Videoyu indir",
     "downloadsFolder": "İndirmeler klasörü",
+    "useDownloadsFolder": "İndirilenler klasörünü kullan",
+    "failedToSelectFolder": "Klasör seçilemedi. Lütfen tekrar deneyin.",
+    "downloadUseCookies": "Çerezlerimi kullan",
+    "downloadUseCookiesHint": "Yaş sınırlaması olan, yalnızca üyelere açık veya özel videolar için gereklidir. Bu işlem YouTube oturumunuzu kapatabilir ve hesabınızı bu şekilde kullanmak, hesabınızın işaretlenme riskini beraberinde getirir.",
     "activeDownloads": "Aktif İndirmeler",
     "downloadHistory": "İndirme Geçmişi",
     "starting": "Başlatılıyor...",
     "downloadComplete": "İndirme tamamlandı",
+    "downloadIosHint": "Mevcut olduğunda tek bir MP4 indirir. Yalnızca kaydetme izniniz olan videoları indirin.",
+    "exportDownload": "Dışa aktar",
     "downloadFailed": "İndirme başarısız oldu",
+    "downloadErrorBlocked": "YouTube bu indirmeyi reddetti. Bu işlem, yt-dlp'nin henüz oluşturamadığı bir belirteç gerektiriyor; bu nedenle bu video şimdilik indirilemiyor — diğer videoların çoğu hala çalışıyor.",
+    "downloadErrorSignIn": "YouTube, bu video için oturum açılmasını istiyor. \"Çerezlerimi kullan\" seçeneğini etkinleştirin ve tekrar deneyin.",
+    "downloadErrorSignInIos": "YouTube bu video için oturum açılmasını istiyor, bu iOS'ta desteklenmiyor.",
+    "downloadErrorFormat": "Bu biçim artık kullanılabilir değil. Biçimleri yeniden yükleyin ve başka bir biçim seçin.",
+    "downloadErrorFormatIos": "Bu video için uyumlu bir progressive MP4 formatı mevcut değil.",
+    "downloadErrorUnavailable": "Bu video kullanılabilir değil.",
+    "downloadErrorNetwork": "YouTube'a bağlanılamadı. İnternet bağlantınızı gözden geçirin ve tekrar deneyin.",
     "failedToLoadFormats": "Formatlar yüklenemedi",
+    "showAllFormats": "Tüm biçimleri göster",
+    "showFewerFormats": "Daha az biçim göster",
+    "pinnedFormat": "Sabitlendi",
+    "pinFormat": "Varsayılan biçim olarak sabitle",
+    "unpinFormat": "Varsayılan biçim sabitlemesini kaldır",
     "playbackSpeed": "Oynatma hızı",
     "playbackQuality": "Oynatma kalitesi",
     "sharePageUrl": "Sayfa URL'si",
     "shareVideoUrl": "Video URL'si",
     "shareIncludePosition": "Geçerli konumu dahil et",
-    "downloadUseCookies": "Çerezlerimi kullan",
-    "downloadUseCookiesHint": "Yaş sınırlaması olan, yalnızca üyelere açık veya özel videolar için gereklidir. Bu işlem YouTube oturumunuzu kapatabilir ve hesabınızı bu şekilde kullanmak, hesabınızın işaretlenme riskini beraberinde getirir.",
-    "noFolder": "Klasör yok",
-    "downloadErrorBlocked": "YouTube bu indirmeyi reddetti. Bu işlem, yt-dlp'nin henüz oluşturamadığı bir belirteç gerektiriyor; bu nedenle bu video şimdilik indirilemiyor — diğer videoların çoğu hala çalışıyor.",
-    "downloadErrorSignIn": "YouTube, bu video için oturum açılmasını istiyor. \"Çerezlerimi kullan\" seçeneğini etkinleştirin ve tekrar deneyin.",
-    "downloadErrorFormat": "Bu biçim artık kullanılabilir değil. Biçimleri yeniden yükleyin ve başka bir biçim seçin.",
-    "downloadErrorUnavailable": "Bu video kullanılabilir değil.",
-    "downloadErrorNetwork": "YouTube'a bağlanılamadı. İnternet bağlantınızı gözden geçirin ve tekrar deneyin.",
-    "showAllFormats": "Tüm biçimleri göster",
-    "showFewerFormats": "Daha az biçim göster",
-    "pinnedFormat": "Sabitlendi",
-    "pinFormat": "Varsayılan biçim olarak sabitle",
-    "unpinFormat": "Varsayılan biçim sabitlemesini kaldır"
+    "ungrouped": "Gruplandırılmamış"
   },
   "update": {
     "check": "Güncellemeleri denetle",
@@ -132,6 +149,12 @@
     "expiredToast": "Uyku zamanlayıcısının süresi doldu"
   },
   "feeds": {
+    "notificationTitle": "Akışınızdaki yeni videolar",
+    "communityPost": "Topluluk gönderisi",
+    "notificationSummary_one": "{{channels}} kanaldan {{count}} yeni video",
+    "notificationSummary_other": "{{channels}} kanaldan {{count}} yeni video",
+    "notificationBody_one": "{{channel}} kanalından {{count}} yeni video",
+    "notificationBody_other": "{{channel}} kanalından {{count}} yeni video",
     "updates": "Güncellemeler",
     "manage": "Yönet",
     "sortLastVideo": "Son video",
@@ -166,20 +189,21 @@
     "emptyTitleWaiting": "Akış güncellemeleri bekleniyor",
     "emptyBodyWaiting": "Kaydedilen kanallarınız hazır. Uygulamayı bir süre açık tutun veya daha sonra tekrar açın; son yüklemeler burada görünecektir.",
     "removeTitle": "{{title}} kaldırılsın mı?",
-    "removeMessage": "Bu işlem kanalı Kitaplık'tan kaldırır ve akış videolarını temizler.",
-    "notificationTitle": "Akışınızdaki yeni videolar",
-    "notificationSummary_one": "{{channels}} kanaldan {{count}} yeni video",
-    "notificationSummary_other": "{{channels}} kanaldan {{count}} yeni video",
-    "notificationBody_one": "{{channel}} kanalından {{count}} yeni video",
-    "notificationBody_other": "{{channel}} kanalından {{count}} yeni video"
+    "removeMessage": "Bu işlem kanalı Kitaplık'tan kaldırır ve akış videolarını temizler."
   },
   "settings": {
     "label": "Ayarlar",
     "hubHint": "Oynatma, eşzamanlama, içe aktarmalar ve web görünümü (webview) araçları tek bir yerde.",
-    "general": "Genel",
-    "generalHint": "Varsayılan oynatma ayarları, görünüm, araçlar ve veri aktarımı.",
     "preferences": "Tercihler",
-    "preferencesHint": "Oynatma, akış ve geçmiş davranışları.",
+    "preferencesContent": "içerik",
+    "preferencesDistractionFree": "Dikkat dağıtmayan",
+    "preferencesPlayback": "Oynatma ve görüntüleme",
+    "preferencesGeneral": "Genel",
+    "zoom": {
+      "label": "Metin yakınlaştırma",
+      "defaultLabel": "Metin yakınlaştırma",
+      "defaultHint": "YouTube web sayfalarındaki metin boyutunu ayarlama."
+    },
     "appearance": "Görünüm",
     "appearanceHint": "Araç çubuğu, dil ve tema.",
     "tools": "Araçlar",
@@ -188,24 +212,107 @@
     "transferHint": "Yer işaretlerini içeri aktarın veya yanınızda götürün.",
     "syncHintShort": "Hesap, plan ve aygıt eşzamanlaması.",
     "restoreOnStart": "Başlangıçta son oturumu geri yükle",
+    "pullToRefresh": "Yenilemek için aşağı kaydırın",
+    "proxy": {
+      "label": "Vekil sunucu",
+      "enabled": "Vekil sunucuyu etkinleştir",
+      "type": "Vekil sunucu türü",
+      "host": "Vekil sunucu ana bilgisayarı",
+      "port": "Vekil sunucu bağlantı noktası",
+      "hostPlaceholder": "Vekil sunucu adresi (Örneğin: 127.0.0.1 veya proxy.example.com)",
+      "portPlaceholder": "Örneğin: 1080",
+      "username": "Kullanıcı adı",
+      "password": "Şifre",
+      "credentialsHint": "İsteğe bağlı. Değişiklikler yazmayı bıraktıktan kısa bir süre sonra uygulanır. Kimlik bilgileri bu cihazda kalır; yedeklemelerden ve eşitlemeden hariç tutulur. Kimlik doğrulama etkinken bu cihazdaki diğer uygulamalar yerel proxy aktarıcısını kullanabilir.",
+      "applyFailed": "Proxy ayarları uygulanamadı.",
+      "credentialsHintIos": "İsteğe bağlı. Değişiklikler yazmayı bıraktıktan kısa bir süre sonra uygulanır. Kimlik bilgileri bu cihazda kalır; yedeklemelerden ve eşitlemeden hariç tutulur.",
+      "iosRequires17": "iOS 16'da HTTP proxy yalnızca akışlar için kullanılabilir. Gezinme proxy'si, SOCKS ve kimlik doğrulama iOS 17 veya üzerini gerektirir."
+    },
+    "discord": {
+      "label": "Discord",
+      "enabled": "Discord'da neyin oynatıldığını göster",
+      "hint": "Discord hesabınızla oturum açar ve oynattığınız videoyu veya şarkıyı etkinlik olarak belirler. Discord bu özelliği resmi olarak desteklemez.",
+      "login": "Discord'da oturum aç",
+      "logout": "Discord oturumunu kapat"
+    },
     "autoHideHeader": "Kaydırma yönüne göre araç çubuğunu gizle ve göster",
     "autoHideSidebar": "Kenar çubuğunu otomatik gizle ve üzerine gelindiğinde göster",
     "hideToolbarWhenScrolled": "Sayfa en üstte olmadığında araç çubuğunu gizle",
+    "toolbar": "Araç çubuğu",
     "headerPosition": {
       "label": "Araç çubuğu konumu",
       "top": "Üst",
       "bottom": "Alt"
     },
+    "toolbarButtons": "Araç çubuğu düğmeleri",
+    "toolbarButton": {
+      "library": "Kitaplık",
+      "back": "Geri",
+      "forward": "İleri",
+      "home": "Ana Sayfa",
+      "switchHome": "YouTube / YouTube Music",
+      "speed": "Oynatma hızı",
+      "quality": "Video kalitesi",
+      "sleepTimer": "Uyku zamanlayıcısı",
+      "queue": "Sıra",
+      "scripts": "Sabitlenen betikler",
+      "moveUp": "Yukarı taşı",
+      "moveDown": "Aşağı taşı"
+    },
     "showHomeButtonInHeader": "Araç çubuğunda Ana Sayfa butonunu göster",
     "showBackButtonInHeader": "Araç çubuğunda Geri butonunu göster",
     "showForwardButtonInHeader": "Araç çubuğunda İleri butonunu göster",
+    "showReloadButtonInHeader": "Araç çubuğunda Yeniden Yükle düğmesini göster",
+    "showHistoryButtonInHeader": "Araç çubuğunda Geçmiş düğmesini göster",
+    "showSleepTimerButtonInHeader": "Araç çubuğunda uyku zamanlayıcı düğmesini göster",
+    "showLibraryButtonInHeader": "Araç çubuğunda kütüphane düğmesini göster",
+    "showStarButtonInHeader": "Araç çubuğunda yıldız düğmesini göster",
+    "mediaNotificationButtons": "Medya bildirim düğmeleri",
+    "showMediaNotificationPrevButton": "Önceki düğmesini göster",
+    "showMediaNotificationNextButton": "Sonraki düğmesini göster",
+    "showMediaNotificationRewindButton": "Geri sar düğmesini göster",
+    "showMediaNotificationForwardButton": "İleri düğmesini göster",
+    "showMediaNotificationSpeedButton": "Oynatma hızı düğmesini göster",
+    "showMediaNotificationCloseButton": "Kapat düğmesini göster",
+    "mediaNotificationButtonsHint": "Android, oynat düğmesinin yanına bu düğmelerden en fazla dördünü, burada belirtilen sırayla görüntüler. {{selected}} tane seçtiniz.",
+    "doubleTapToToggleHeader": "Araç çubuğunu gizlemek veya göstermek için sayfaya iki kez dokun",
+    "translation": {
+      "enable": "Yorumları çevir",
+      "hint": "Aygıtınızda yorumları çevirmek için yorumların üzerinde bir Çevir düğmesi göster.",
+      "targetLanguage": "Şuna çevir",
+      "appLanguage": "Uygulama",
+      "systemLanguage": "Sistem",
+      "notSelected": "Dil seçin",
+      "chooseLanguage": "Önce bir çeviri dili seçin",
+      "loading": "Çevriliyor…",
+      "copy": "Çeviriyi kopyala",
+      "copySource": "Kaynağı kopyala",
+      "pin": "Çeviriyi sabitle",
+      "unpin": "Çevirinin sabitlemesini kaldır",
+      "failed": "Bu metin çevrilemedi",
+      "unsupported": "Bu diller bu aygıtta kullanılabilir değil"
+    },
     "hideShorts": "Zaman tünelinde Shorts videolarını gizle",
     "hideShortsInNavbar": "Gezinti çubuğunda Shorts'u gizle",
     "hideMixPlaylist": "Karma (Mix) oynatma listelerini gizle",
     "miniPlayer": "Küçük oynatıcı",
+    "miniPlayerHint": "Videodan ayrıldığınızda, sayfanın bir köşesinde oynatılmaya devam eder.",
+    "pictureInPicture": "Resim içinde resim",
+    "pictureInPictureHint": "Uygulamadan çıktığınızda video yüzen bir pencerede oynatılmaya devam eder.",
     "preferH264": "H.264 tercih et (VP9/AV1'i engelle)",
+    "disableAutoplay": "Otomatik oynatmayı devre dışı bırak",
+    "disableAutoplayHint": "Önerilen sonraki videoları durdurmak için YouTube'un Otomatik Oynatma anahtarını kapalı tutun. Sıralar ve oynatma listeleri oynatılmaya devam eder.",
     "showDislikes": "Beğenmeme sayılarını göster",
     "showOriginalVideoTitle": "Orijinal video başlığını göster",
+    "systemCaptionStyle": {
+      "label": "Sistem alt yazı biçimini kullan",
+      "hint": "Androidi alt yazı rengini, arka planını ve metin boyutunu YouTube alt yazılarında kullanır.",
+      "openSystemSettings": "Sistem alt yazı ayarları"
+    },
+    "blockAds": {
+      "label": "Reklamları engelle",
+      "hint": "YouTube reklamlarının gösterilmesini sağlamak ve içerik oluşturucuları desteklemek için bu özelliği kapatın."
+    },
     "clickbaitThumbnail": {
       "label": "Tık tuzağı (clickbait) küçük resimlerini engelle",
       "hint": "İçerik üretici küçük resimlerini otomatik oluşturulan video kareleriyle değiştirir",
@@ -229,7 +336,6 @@
       "label": "Kullanıcı Stilleri ve Betikleri",
       "hint": "Kendi siteye özgü CSS ve kullanıcı betikleriniz.",
       "builtin": {
-        "label": "Yerleşik stiller",
         "hideShortsInNavbar": {
           "label": "Gezinme çubuğunda Shorts'u gizle"
         },
@@ -250,7 +356,11 @@
         },
         "hideEndScreens": {
           "label": "Kapanış görüntülerini gizle"
-        }
+        },
+        "hideComments": {
+          "label": "Yorumları gizle"
+        },
+        "label": "Yerleşik stiller"
       },
       "custom": {
         "label": "Özel stiller",
@@ -265,9 +375,6 @@
         "css": "CSS alanı boş bırakılamır"
       },
       "deleteConfirm": "Bu özel stil kaldırılsın mı?",
-      "copyCss": "CSS'i kopyala",
-      "cssCopied": "CSS kopyalandı",
-      "copyFailed": "CSS kopyalanamadı",
       "importFailed": "CSS içe aktarılamadı",
       "scripts": {
         "label": "Özel betikler (scripts)",
@@ -284,16 +391,19 @@
         "pinToHeader": "Araç çubuğuna sabitle",
         "pinToHeaderHint": "Bu betiği araç çubuğunda bir eylem olarak göster.",
         "pinnedToHeader": "Araç çubuğuna sabitlendi",
+        "runAtStart": "Belge başlangıcında çalıştır",
+        "runAtStartHint": "DOMContentLoaded sonrasında değil, DOM oluşturulmadan önce çalıştır.",
+        "runAtStartDesktopHint": "Henüz masaüstünde kullanılabilir değil; betikler DOM hazır olduğunda çalıştırılır.",
+        "runAtStartBadge": "Belge başlangıcında çalışır",
         "deleteConfirm": "Bu özel betik kaldırılsın mı?",
         "noActiveTab": "Aktif web görünümü (webview) yok",
         "validation": {
           "js": "JavaScript alanı boş bırakılamaz"
-        },
-        "runAtStart": "Belge başlangıcında çalıştır",
-        "runAtStartHint": "DOMContentLoaded sonrasında değil, DOM oluşturulmadan önce çalıştır.",
-        "runAtStartDesktopHint": "Henüz masaüstünde kullanılabilir değil; betikler DOM hazır olduğunda çalıştırılır.",
-        "runAtStartBadge": "Belge başlangıcında çalışır"
+        }
       },
+      "copyCss": "CSS'i kopyala",
+      "cssCopied": "CSS kopyalandı",
+      "copyFailed": "CSS kopyalanamadı",
       "builtinScripts": {
         "label": "Yerleşik betikler",
         "fixEncodedAuthorNames": {
@@ -302,13 +412,26 @@
       }
     },
     "channelsFeed": "Kanallar akışı",
+    "feedPosts": "Akıştaki topluluk gönderileri",
+    "feedPostsDescription": "Kayıtlı her kanalın Gönderiler sekmesini de kontrol eder. Akışları yenilemek daha fazla veri kullanır.",
+    "feedNotifications": "Yeni akış videosu bildirimleri",
+    "feedNotificationsDescription": "Kaydedilen kanalları arka planda denetleyin. Sistem nedeniyle işlem gecikebilir. Zorla çıkış yaparsanız, uygulamayı yeniden açana kadar denetimler durur.",
+    "feedNotificationsUnavailable": "Akış uyarılarını etkinleştirmek için sistem ayarlarından bildirimlere ve arka planda çalışmaya izin verin.",
+    "feedNotificationsError": "Akış bildirimleri etkinleştirilemedi. Lütfen tekrar deneyin.",
     "watchHistory": "İzleme geçmişi",
+    "replaceWatchNavigation": "Geri düğmesi izlenen videoları atlar",
+    "forceLandscape": "Yatay yönlendirmeye zorla",
+    "forceLandscapeDescription": "Otomatik döndürme kapalıyken bile uygulamayı telefonlarda yatay modda tutun. Android tabletlerde ve açık katlanabilir cihazlarda bu göz ardı edilebilir.",
     "theme": {
       "label": "Tema",
       "system": "Sistem",
       "dark": "Karanlık",
       "light": "Aydınlık",
       "hint": "Bu, uygulama ve YouTube için geçerlidir. Değişiklik web görünümünde görünmüyorsa, uygulamayı elle yeniden başlatın."
+    },
+    "dynamicColor": {
+      "label": "Değişken renk",
+      "hint": "Sistem renk paletini kullan."
     },
     "language": {
       "label": "Dil",
@@ -330,49 +453,6 @@
     "importList": "Bağlantı listesini içe aktar",
     "importTakeout": "YouTube Takeout'tan içe aktar",
     "exportLabel": "Yer işaretlerini CSV dosyasına aktar",
-    "injectCookie": "Web görünümünden giriş yapılamadıysa çerez (cookie) enjekte edin",
-    "injectCookieTitle": "Web görünümüne kimlik doğrulama çerezi enjekte edin",
-    "injectCookieHint": "PC tarayıcınızdan 'Cookie' üstbilgi (header) değerini kopyalayın. E-posta/şifre ile giriş yapamadığınız durumlar için bu alternatif bir çözümdür.",
-    "preferencesContent": "içerik",
-    "preferencesPlayback": "Oynatma ve görüntüleme",
-    "preferencesGeneral": "Genel",
-    "pullToRefresh": "Yenilemek için aşağı kaydırın",
-    "showReloadButtonInHeader": "Araç çubuğunda Yeniden Yükle düğmesini göster",
-    "zoom": {
-      "label": "Metin yakınlaştırma",
-      "defaultLabel": "Metin yakınlaştırma",
-      "defaultHint": "YouTube web sayfalarındaki metin boyutunu ayarlama."
-    },
-    "proxy": {
-      "label": "Vekil sunucu",
-      "enabled": "Vekil sunucuyu etkinleştir",
-      "type": "Vekil sunucu türü",
-      "host": "Vekil sunucu ana bilgisayarı",
-      "port": "Vekil sunucu bağlantı noktası",
-      "hostPlaceholder": "Vekil sunucu adresi (Örneğin: 127.0.0.1 veya proxy.example.com)",
-      "portPlaceholder": "Örneğin: 1080"
-    },
-    "toolbar": "Araç çubuğu",
-    "toolbarButtons": "Araç çubuğu düğmeleri",
-    "showHistoryButtonInHeader": "Araç çubuğunda Geçmiş düğmesini göster",
-    "doubleTapToToggleHeader": "Araç çubuğunu gizlemek veya göstermek için sayfaya iki kez dokun",
-    "translation": {
-      "enable": "Yorumları çevir",
-      "hint": "Aygıtınızda yorumları çevirmek için yorumların üzerinde bir Çevir düğmesi göster.",
-      "targetLanguage": "Şuna çevir",
-      "appLanguage": "Uygulama",
-      "systemLanguage": "Sistem",
-      "notSelected": "Dil seçin",
-      "chooseLanguage": "Önce bir çeviri dili seçin",
-      "loading": "Çevriliyor…",
-      "copy": "Çeviriyi kopyala",
-      "copySource": "Kaynağı kopyala",
-      "pin": "Çeviriyi sabitle",
-      "unpin": "Çevirinin sabitlemesini kaldır",
-      "failed": "Bu metin çevrilemedi",
-      "unsupported": "Bu diller bu aygıtta kullanılabilir değil"
-    },
-    "replaceWatchNavigation": "Geri düğmesi izlenen videoları atlar",
     "importSettings": "Ayarları içe aktar",
     "importSettingsDescription": "NouTube ayar dosyasından ayarları geri yükle",
     "importSettingsConfirm": "Bu, geçerli ayarlarınızı, engelleme listenizi, kullanıcı biçimlerinizi ve özel betiklerinizi değiştirir. Devam etmek istiyor musunuz?",
@@ -380,54 +460,21 @@
     "importSettingsDone": "İçe aktarıldı: {{sections}}",
     "exportSettings": "Ayarları dışa aktar",
     "exportSettingsDescription": "Ayarları, engelleme listesini, kullanıcı biçimlerini ve özel betikleri JSON dosyası olarak kaydet",
-    "preferencesDistractionFree": "Dikkat dağıtmayan",
+    "injectCookie": "Web görünümünden giriş yapılamadıysa çerez (cookie) enjekte edin",
+    "injectCookieTitle": "Web görünümüne kimlik doğrulama çerezi enjekte edin",
+    "injectCookieHint": "PC tarayıcınızdan 'Cookie' üstbilgi (header) değerini kopyalayın. E-posta/şifre ile giriş yapamadığınız durumlar için bu alternatif bir çözümdür.",
+    "googleLoginCookieHint": "Google ile oturum açma işlemi, web görünümünde genellikle çalışmaz. Oturum açtığınız bir tarayıcıdan çerezleri enjekte etmeniz gerekebilir.",
+    "cookieFaq": "Çerezler nasıl enjekte edilir",
+    "injectCookieAction": "Çerez enjekte et",
     "groupYouTube": "YouTube",
     "groupNouTube": "NouTube",
     "preferencesComments": "Yorumlar",
     "sidebar": "Kenar çubuğu",
     "preferencesYouTubeHint": "YouTube tercihleri",
     "preferencesNouTubeHint": "NouTube tercihleri",
-    "systemCaptionStyle": {
-      "label": "Sistem alt yazı biçimini kullan",
-      "hint": "Androidi alt yazı rengini, arka planını ve metin boyutunu YouTube alt yazılarında kullanır.",
-      "openSystemSettings": "Sistem alt yazı ayarları"
-    },
-    "showSleepTimerButtonInHeader": "Araç çubuğunda uyku zamanlayıcı düğmesini göster",
-    "showLibraryButtonInHeader": "Araç çubuğunda kütüphane düğmesini göster",
-    "showStarButtonInHeader": "Araç çubuğunda yıldız düğmesini göster",
-    "mediaNotificationButtons": "Medya bildirim düğmeleri",
-    "showMediaNotificationPrevButton": "Önceki düğmesini göster",
-    "showMediaNotificationNextButton": "Sonraki düğmesini göster",
-    "showMediaNotificationRewindButton": "Geri sar düğmesini göster",
-    "showMediaNotificationForwardButton": "İleri düğmesini göster",
-    "showMediaNotificationSpeedButton": "Oynatma hızı düğmesini göster",
-    "showMediaNotificationCloseButton": "Kapat düğmesini göster",
-    "mediaNotificationButtonsHint": "Android, oynat düğmesinin yanına bu düğmelerden en fazla dördünü, burada belirtilen sırayla görüntüler. {{selected}} tane seçtiniz.",
-    "miniPlayerHint": "Videodan ayrıldığınızda, sayfanın bir köşesinde oynatılmaya devam eder.",
-    "pictureInPicture": "Resim içinde resim",
-    "pictureInPictureHint": "Uygulamadan çıktığınızda video yüzen bir pencerede oynatılmaya devam eder.",
-    "blockAds": {
-      "label": "Reklamları engelle",
-      "hint": "YouTube reklamlarının gösterilmesini sağlamak ve içerik oluşturucuları desteklemek için bu özelliği kapatın."
-    },
-    "dynamicColor": {
-      "label": "Değişken renk",
-      "hint": "Sistem renk paletini kullan."
-    },
-    "feedNotifications": "Yeni akış videosu bildirimleri",
-    "feedNotificationsDescription": "Kaydedilen kanalları arka planda denetleyin. Sistem nedeniyle işlem gecikebilir. Zorla çıkış yaparsanız, uygulamayı yeniden açana kadar denetimler durur.",
-    "feedNotificationsUnavailable": "Akış uyarılarını etkinleştirmek için sistem ayarlarından bildirimlere ve arka planda çalışmaya izin verin.",
-    "feedNotificationsError": "Akış bildirimleri etkinleştirilemedi. Lütfen tekrar deneyin.",
-    "discord": {
-      "label": "Discord",
-      "enabled": "Discord'da neyin oynatıldığını göster",
-      "hint": "Discord hesabınızla oturum açar ve oynattığınız videoyu veya şarkıyı etkinlik olarak belirler. Discord bu özelliği resmi olarak desteklemez.",
-      "login": "Discord'da oturum aç",
-      "logout": "Discord oturumunu kapat"
-    },
-    "googleLoginCookieHint": "Google ile oturum açma işlemi, web görünümünde genellikle çalışmaz. Oturum açtığınız bir tarayıcıdan çerezleri enjekte etmeniz gerekebilir.",
-    "cookieFaq": "Çerezler nasıl enjekte edilir",
-    "injectCookieAction": "Çerez enjekte et"
+    "general": "Genel",
+    "generalHint": "Varsayılan oynatma ayarları, görünüm, araçlar ve veri aktarımı.",
+    "preferencesHint": "Oynatma, akış ve geçmiş davranışları."
   },
   "native": {
     "format_bestQuality": "En iyi kalite",
@@ -462,15 +509,21 @@
     "expiresAt": "Yenilenir veya süresi dolar: {{value}}",
     "legalNotice": "Abonelikler, iptal edilmedikçe otomatik olarak yenilenir. Abone olarak, Kullanım Koşullarını (EULA) ve Gizlilik İlkelerini kabul etmiş olursunuz.",
     "termsOfUse": "Kullanım Koşulları (EULA)",
-    "privacyPolicy": "Gizlilik İlkeleri"
-  },
-  "bookmarks": {
-    "removed": "Yer imi kaldırıldı",
-    "moved": "{{folder}} klasörüne taşındı",
-    "movedToRoot": "Klasörden taşındı"
-  },
-  "folders": {
-    "removed": "{{name}} klasörü kaldırıldı"
+    "privacyPolicy": "Gizlilik İlkeleri",
+    "accountChoiceTitle": "Başka bir hesaptan veriler",
+    "accountChoiceMessage": "Bu cihazdaki yer işaretleri, klasörler, ayarlar ve stiller başka bir NouTube hesabıyla eşitlenmişti. Bunlarla ne yapacağınızı seçene kadar eşitleme duraklatıldı.",
+    "accountChoiceUseAccount": "Bu hesabın verilerini kullan",
+    "accountChoiceMerge": "Bu cihazı hesapla birleştir",
+    "accountChoiceLater": "Daha sonra",
+    "accountChoiceHint": "Bu hesabın verilerini kullanmak, bu cihazdakilerin yerini alır. Birleştirmek, yalnızca bu cihazda olanları bu hesaba ekler. Her iki durumda da önce bu cihazın bir yedeği saklanır.",
+    "accountChoiceToast": "Eşitleme duraklatıldı: Bu cihazda başka bir hesaba ait veriler var. Ne yapılacağını Ayarlar › Eşitleme bölümünden seçin.",
+    "accountChoiceFailed": "Veriler bu hesaba geçirilemedi: {{message}}",
+    "exportSwitchBackup": "Geçiş öncesine ait verileri dışa aktar",
+    "exportSwitchBackupHint": "{{date}} tarihinde kaydedildi. Yer işaretlerini CSV olarak ve ayarları Ayarlar'da içe aktarmak üzere bir yedek dosyası olarak kaydeder.",
+    "mergeBackupHint": "Başka bir cihaz, bu cihazla aynı şeylerin bazılarını değiştirdi ve onun değişiklikleri korundu. Bu cihazda bulunanları geri yükleyebilirsiniz.",
+    "restoreMergeBackup": "{{date}} tarihinden {{name}} geri yükle",
+    "backupSettings": "ayarlar",
+    "backupUserStyles": "stiller ve betikler"
   },
   "pageLoadError": {
     "title": "Bu sayfa yüklenemiyor",
@@ -495,7 +548,25 @@
     "openYouTubeMusic": "YouTube Müzik'i aç",
     "saveCurrentPage": "Geçerli sayfayı kaydet"
   },
-  "history": {
-    "cleared": "Geçmiş temizlendi"
+  "shortcuts": {
+    "title": "Klavye kısayolları",
+    "hint": "Bir metin alanına yazarken harf kısayolları yok sayılır.",
+    "newTab": "Yeni sekme",
+    "reopenClosedTab": "Kapatılan sekmeyi yeniden aç",
+    "closeTab": "Sekmeyi kapat",
+    "selectTab": "1-9 sekmesine geç",
+    "library": "Kitaplık",
+    "history": "Geçmiş",
+    "openUrl": "URL Aç",
+    "download": "İndir",
+    "settings": "Ayarlar",
+    "shortcuts": "Klavye kısayolları",
+    "closeModal": "İletişim kutusunu veya paneli kapat"
+  },
+  "taskbar": {
+    "previous": "Önceki",
+    "play": "Oynat",
+    "pause": "Duraklat",
+    "next": "Sonraki"
   }
 }

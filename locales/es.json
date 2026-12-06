@@ -1,10 +1,13 @@
 {
   "about": {
+    "help": "Ayuda",
+    "faq": "Preguntas frecuentes",
+    "faqHint": "Respuestas a preguntas comunes",
     "label": "Acerca de",
     "code": "Código fuente",
     "donate": "Donar",
-    "hint": "Información de versión, actualizaciones, código fuente y enlaces de soporte.",
-    "updates": "Actualizaciones"
+    "updates": "Actualizaciones",
+    "hint": "Información de versión, actualizaciones, código fuente y enlaces de soporte."
   },
   "changelog": {
     "label": "Registro de cambios",
@@ -23,8 +26,10 @@
     "export": "Exportar",
     "open": "Abrir",
     "cancel": "Cancelar",
+    "confirm": "Confirmar",
     "openUrl": "Abrir URL",
     "move": "Mover",
+    "undo": "Deshacer",
     "save": "Guardar",
     "remove": "Remover",
     "unsubscribe": "Anular suscripción",
@@ -36,9 +41,7 @@
     "updateYtDlp": "Actualizar yt-dlp",
     "updating": "Actualizando...",
     "ytDlpUpdated": "yt-dlp está actualizado",
-    "undo": "Deshacer",
-    "retry": "Reintentar",
-    "confirm": "Confirmar"
+    "retry": "Reintentar"
   },
   "library": {
     "videos": "Vídeos",
@@ -48,58 +51,84 @@
     "artists": "Artistas"
   },
   "menus": {
+    "openInNewTab": "Abrir en una nueva pestaña",
     "edit": "Editar",
+    "moveTo": "Mover a…",
+    "star": "Destacar",
+    "unstar": "Quitar de destacados",
+    "download": "Descargar",
     "remove": "Remover",
     "unsubscribe": "Anular suscripción",
     "reload": "Recargar",
     "share": "Compartir",
+    "pip": "Imagen en imagen",
+    "duplicateTab": "Duplicar pestaña",
+    "close": "Cerrar",
     "tools": "Herramientas",
     "desktop": "Sitio de escritorio",
     "on": "Activar",
-    "off": "Desactivar",
-    "pip": "Imagen en imagen",
-    "openInNewTab": "Abrir en una nueva pestaña",
-    "duplicateTab": "Duplicar pestaña",
-    "close": "Cerrar",
-    "moveTo": "Mover a…",
-    "download": "Descargar",
-    "star": "Destacar",
-    "unstar": "Quitar de destacados"
+    "off": "Desactivar"
+  },
+  "bookmarks": {
+    "removed": "Marcador eliminado",
+    "moved": "Movido a {{folder}}",
+    "movedToRoot": "Movido fuera de la carpeta"
+  },
+  "folders": {
+    "removed": "Carpeta {{name}} eliminada"
+  },
+  "history": {
+    "cleared": "Historial borrado"
   },
   "modals": {
     "editBookmark": "Editar marcador",
     "title": "Título",
     "folder": "Carpeta",
-    "ungrouped": "Desagrupado",
+    "noFolder": "Sin carpeta",
     "feeds": "Feeds",
     "history": "Historial",
     "queue": "Cola",
     "downloadVideo": "Descargar vídeo",
     "downloadsFolder": "Carpeta de descargas",
+    "useDownloadsFolder": "Usar la carpeta Descargas",
+    "failedToSelectFolder": "No se pudo seleccionar una carpeta. Por favor, inténtalo de nuevo.",
+    "downloadUseCookies": "Usar mis cookies",
+    "downloadUseCookiesHint": "Necesario para videos privados, con restricción de edad o exclusivos para miembros. Puede cerrar tú sesión en YouTube, y usar una cuenta de esta forma conlleva el riesgo de que sea suspendida o marcada.",
     "activeDownloads": "Descargas activas",
     "downloadHistory": "Historial de descargas",
     "starting": "Iniciando...",
     "downloadComplete": "Descarga completada",
+    "downloadIosHint": "Descarga un único MP4 cuando esté disponible. Descarga únicamente videos que tengas permiso para guardar.",
+    "exportDownload": "Exportar",
     "downloadFailed": "Descarga fallida",
+    "downloadErrorBlocked": "YouTube rechazó esta descarga. Requiere un token que yt-dlp aún no puede generar, por lo que este video no se puede descargar por ahora — la mayoría de los demás videos aún funcionan.",
+    "downloadErrorSignIn": "YouTube requiere una sesión iniciada para este vídeo. Activa «Usar mis cookies» e inténtalo de nuevo.",
+    "downloadErrorSignInIos": "YouTube requiere una sesión iniciada para este video, lo cual no es compatible en iOS.",
+    "downloadErrorFormat": "Ese formato ya no está disponible. Vuelve a cargar los formatos y elige otro.",
+    "downloadErrorFormatIos": "No hay disponible un formato MP4 progresivo compatible para este video.",
+    "downloadErrorUnavailable": "Este video no está disponible.",
+    "downloadErrorNetwork": "No se pudo conectar con YouTube. Revisa tú conexión e inténtalo de nuevo.",
     "failedToLoadFormats": "Error al cargar los formatos",
+    "showAllFormats": "Mostrar todos los formatos",
+    "showFewerFormats": "Mostrar menos formatos",
+    "pinnedFormat": "Fijado",
+    "pinFormat": "Fijar como formato predeterminado",
+    "unpinFormat": "Desfijar formato predeterminado",
     "playbackSpeed": "Velocidad de reproducción",
     "playbackQuality": "Calidad de reproducción",
     "sharePageUrl": "URL de la página",
     "shareVideoUrl": "URL del video",
     "shareIncludePosition": "Incluir posición actual",
-    "downloadUseCookies": "Usar mis cookies",
-    "downloadUseCookiesHint": "Necesario para videos privados, con restricción de edad o exclusivos para miembros. Puede cerrar tú sesión en YouTube, y usar una cuenta de esta forma conlleva el riesgo de que sea suspendida o marcada.",
-    "noFolder": "Sin carpeta",
-    "downloadErrorBlocked": "YouTube rechazó esta descarga. Requiere un token que yt-dlp aún no puede generar, por lo que este video no se puede descargar por ahora — la mayoría de los demás videos aún funcionan.",
-    "downloadErrorSignIn": "YouTube requiere una sesión iniciada para este vídeo. Activa «Usar mis cookies» e inténtalo de nuevo.",
-    "downloadErrorFormat": "Ese formato ya no está disponible. Vuelve a cargar los formatos y elige otro.",
-    "downloadErrorUnavailable": "Este video no está disponible.",
-    "downloadErrorNetwork": "No se pudo conectar con YouTube. Revisa tú conexión e inténtalo de nuevo.",
-    "showAllFormats": "Mostrar todos los formatos",
-    "showFewerFormats": "Mostrar menos formatos",
-    "pinnedFormat": "Fijado",
-    "pinFormat": "Fijar como formato predeterminado",
-    "unpinFormat": "Desfijar formato predeterminado"
+    "ungrouped": "Desagrupado"
+  },
+  "update": {
+    "check": "Buscar actualizaciones",
+    "checkHint": "Comprobar si hay una versión más reciente disponible",
+    "upToDate": "Ya tienes la última versión",
+    "downloading": "Descargando actualización v{{version}}…",
+    "error": "Error al buscar actualizaciones",
+    "downloadedTitle": "Actualización lista",
+    "downloadedHint": "Se ha descargado la versión {{version}}. ¿Reiniciar ahora para instalar?"
   },
   "sleepTimer": {
     "label": "Temporizador de apagado",
@@ -120,6 +149,12 @@
     "expiredToast": "El temporizador de apagado ha finalizado"
   },
   "feeds": {
+    "notificationTitle": "Nuevos vídeos en tus fuentes",
+    "communityPost": "Publicación de la comunidad",
+    "notificationSummary_one": "{{count}} vídeo nuevo de {{channels}} canales",
+    "notificationSummary_other": "{{count}} videos nuevos de {{channels}} canales",
+    "notificationBody_one": "{{count}} video nuevo de {{channel}}",
+    "notificationBody_other": "{{count}} vídeos nuevos de {{channel}}",
     "updates": "Actualizaciones",
     "manage": "Gestionar",
     "sortLastVideo": "Último vídeo",
@@ -154,46 +189,153 @@
     "emptyTitleWaiting": "Esperando actualizaciones del feed",
     "emptyBodyWaiting": "Tus canales guardados están listos. Mantén la aplicación abierta un momento o vuelve a abrirla más tarde, y las subidas recientes aparecerán aquí.",
     "removeTitle": "¿Eliminar {{title}}?",
-    "removeMessage": "Esto eliminará el canal de la biblioteca y limpiará sus videos del feed.",
-    "notificationTitle": "Nuevos vídeos en tus fuentes",
-    "notificationSummary_one": "{{count}} vídeo nuevo de {{channels}} canales",
-    "notificationSummary_other": "{{count}} videos nuevos de {{channels}} canales",
-    "notificationBody_one": "{{count}} video nuevo de {{channel}}",
-    "notificationBody_other": "{{count}} vídeos nuevos de {{channel}}"
+    "removeMessage": "Esto eliminará el canal de la biblioteca y limpiará sus videos del feed."
   },
   "settings": {
+    "label": "Ajustes",
     "hubHint": "Herramientas de reproducción, sincronización, importación y vista web en un solo lugar.",
-    "general": "General",
-    "generalHint": "Ajustes de reproducción, apariencia, herramientas y transferencia de datos.",
     "preferences": "Preferencias",
-    "preferencesHint": "Comportamiento de reproducción, feed e historial.",
+    "preferencesContent": "Contenido",
+    "preferencesDistractionFree": "Sin distracciones",
+    "preferencesPlayback": "Reproducción y pantalla",
+    "preferencesGeneral": "General",
+    "zoom": {
+      "label": "Zoom de texto",
+      "defaultLabel": "Zoom de texto",
+      "defaultHint": "Ajustar el tamaño del texto de las páginas web de YouTube."
+    },
     "appearance": "Apariencia",
     "appearanceHint": "Barra de herramientas, idioma y tema.",
     "tools": "Herramientas",
     "toolsHint": "Administra el entorno de vista web y otras herramientas.",
     "transfer": "Importar y exportar",
     "transferHint": "Importa tus marcadores o llévatelos contigo.",
-    "label": "Ajustes",
     "syncHintShort": "Cuenta, plan y sincronización de dispositivos.",
     "restoreOnStart": "Restaurar la última sesión al iniciar",
+    "pullToRefresh": "Deslizar para actualizar",
+    "proxy": {
+      "label": "Proxy",
+      "enabled": "Habilitar proxy",
+      "type": "Tipo de proxy",
+      "host": "Servidor proxy",
+      "port": "Puerto proxy",
+      "hostPlaceholder": "e.j., 127.0.0.1 o proxy.ejemplo.com",
+      "portPlaceholder": "e.j., 1080",
+      "username": "Nombre de usuario",
+      "password": "Contraseña",
+      "credentialsHint": "Opcional. Los cambios se aplican poco después de dejar de escribir. Las credenciales permanecen en este dispositivo y se excluyen de las copias de seguridad y la sincronización. Mientras la autenticación esté activada, otras aplicaciones de este dispositivo pueden usar el retransmisor proxy local.",
+      "applyFailed": "No se pudo aplicar la configuración del proxy.",
+      "credentialsHintIos": "Opcional. Los cambios se aplican poco después de dejar de escribir. Las credenciales permanecen en este dispositivo y se excluyen de las copias de seguridad y la sincronización.",
+      "iosRequires17": "En iOS 16, solo se puede usar un proxy HTTP para las fuentes. El proxy para navegación, SOCKS y la autenticación requieren iOS 17 o posterior."
+    },
+    "discord": {
+      "label": "Comunidad",
+      "enabled": "Mostrar reproducción en Discord",
+      "hint": "Inicia sesión con tu cuenta de Discord y muestra tu reproducción como actividad. Discord no admite esto oficialmente.",
+      "login": "Iniciar sesión en Discord",
+      "logout": "Cerrar sesión en Discord"
+    },
     "autoHideHeader": "Ocultar y mostrar la barra de herramientas según la dirección del desplazamiento",
+    "autoHideSidebar": "Ocultar automáticamente la barra lateral y mostrar al pasar el cursor",
     "hideToolbarWhenScrolled": "Ocultar la barra de herramientas cuando la página no esté arriba",
+    "toolbar": "Barra de herramientas",
+    "headerPosition": {
+      "label": "Posición de la barra de herramientas",
+      "top": "Arriba",
+      "bottom": "Abajo"
+    },
+    "toolbarButtons": "Botones de la barra de herramientas",
+    "toolbarButton": {
+      "library": "Biblioteca",
+      "back": "Atrás",
+      "forward": "Adelante",
+      "home": "Inicio",
+      "switchHome": "YouTube / YouTube Music",
+      "speed": "Velocidad de reproducción",
+      "quality": "Calidad de video",
+      "sleepTimer": "Temporizador de apagado",
+      "queue": "Cola",
+      "scripts": "Scripts fijados",
+      "moveUp": "Mover hacia arriba",
+      "moveDown": "Mover hacia abajo"
+    },
+    "showHomeButtonInHeader": "Mostrar botón de Inicio en la barra de herramientas",
+    "showBackButtonInHeader": "Mostrar botón de Atrás en la barra de herramientas",
+    "showForwardButtonInHeader": "Mostrar botón de Adelante en la barra de herramientas",
+    "showReloadButtonInHeader": "Mostrar botón de recargar en la barra de herramientas",
+    "showHistoryButtonInHeader": "Mostrar botón de historial en la barra de herramientas",
+    "showSleepTimerButtonInHeader": "Mostrar botón del temporizador de suspensión en la barra de herramientas",
+    "showLibraryButtonInHeader": "Mostrar botón de la biblioteca en la barra de herramientas",
+    "showStarButtonInHeader": "Mostrar botón de estrella en la barra de herramientas",
+    "mediaNotificationButtons": "Botones de notificación multimedia",
+    "showMediaNotificationPrevButton": "Mostrar botón Anterior",
+    "showMediaNotificationNextButton": "Mostrar botón Siguiente",
+    "showMediaNotificationRewindButton": "Mostrar botón Rebobinar",
+    "showMediaNotificationForwardButton": "Mostrar botón Adelantar",
+    "showMediaNotificationSpeedButton": "Mostrar botón de velocidad de reproducción",
+    "showMediaNotificationCloseButton": "Mostrar botón Cerrar",
+    "mediaNotificationButtonsHint": "Android dibuja como máximo cuatro de estos botones junto al botón de reproducción, en el orden listado aquí. Tienes {{selected}} activados.",
+    "doubleTapToToggleHeader": "Presione dos veces la página para ocultar/mostrar la barra de herramientas",
+    "translation": {
+      "enable": "Traducir comentarios",
+      "hint": "Mostrar un botón de traducción en los comentarios para traducirlos en su dispositivo.",
+      "targetLanguage": "Traducir a",
+      "appLanguage": "App",
+      "systemLanguage": "Sistema",
+      "notSelected": "Elegir un idioma",
+      "chooseLanguage": "Elija primero un idioma de traducción",
+      "loading": "Traduciendo…",
+      "copy": "Copiar traducción",
+      "copySource": "Copiar origen",
+      "pin": "Fijar traducción",
+      "unpin": "Desfijar traducción",
+      "failed": "No se pudo traducir este texto",
+      "unsupported": "Este par de idiomas no está disponible en este dispositivo"
+    },
     "hideShorts": "Ocultar shorts en la línea de tiempo",
     "hideShortsInNavbar": "Ocultar shorts en la barra de navegación",
     "hideMixPlaylist": "Ocultar listas de reproducción Mix",
     "miniPlayer": "Minirreproductor",
+    "miniPlayerHint": "Al salir de un video, continúa reproduciéndose en una esquina de la página.",
+    "pictureInPicture": "Pantalla en pantalla",
+    "pictureInPictureHint": "Mantén la reproducción del video en una ventana flotante al salir de la aplicación.",
     "preferH264": "Preferir H.264 (bloquear VP9/AV1)",
+    "disableAutoplay": "Desactivar reproducción automática",
+    "disableAutoplayHint": "Mantén desactivada la reproducción automática de YouTube para evitar los siguientes videos recomendados. Las colas y listas de reproducción continuarán reproduciéndose.",
+    "showDislikes": "Mostrar \"No me gusta\"",
+    "showOriginalVideoTitle": "Mostrar título original del video",
+    "systemCaptionStyle": {
+      "label": "Usar el estilo de subtítulos del sistema",
+      "hint": "Aplica el color, fondo y tamaño de texto de los subtítulos de Android a los subtítulos de YouTube.",
+      "openSystemSettings": "Configuración de subtítulos del sistema"
+    },
+    "blockAds": {
+      "label": "Bloquear anuncios",
+      "hint": "Desactívalo para permitir los anuncios de YouTube y apoyar a los creadores."
+    },
     "clickbaitThumbnail": {
       "label": "Evitar miniaturas clickbait",
       "hint": "Reemplazar las miniaturas del creador con fotogramas de vídeo autogenerados",
       "optionDefault": "Predeterminado",
       "optionFrame": "Fotograma {{n}}"
     },
+    "blocklist": {
+      "label": "Lista de bloqueados",
+      "hint": "Ocultar vídeos de YouTube por canal o palabra clave en el título.",
+      "channels": "Canales",
+      "keywords": "Palabras clave",
+      "channelPlaceholder": "Nombre del canal, identificador o URL",
+      "keywordPlaceholder": "Palabra clave en el título",
+      "emptyChannels": "Aún no hay canales bloqueados.",
+      "emptyKeywords": "Aún no hay palabras clave bloqueadas.",
+      "add": "Añadir",
+      "channelsNote": "Los canales coinciden exactamente por nombre, identificador o ID del canal.",
+      "keywordsNote": "Las palabras clave coinciden por inclusión (búsqueda de subcadena en títulos)."
+    },
     "userStyles": {
       "label": "Estilos y scripts de usuario",
       "hint": "Tus propios estilos CSS y scripts de usuario específicos del sitio.",
       "builtin": {
-        "label": "Estilos integrados",
         "hideShortsInNavbar": {
           "label": "Ocultar shorts de la barra de navegación"
         },
@@ -214,7 +356,11 @@
         },
         "hideEndScreens": {
           "label": "Ocultar pantallas finales"
-        }
+        },
+        "hideComments": {
+          "label": "Ocultar comentarios"
+        },
+        "label": "Estilos integrados"
       },
       "custom": {
         "label": "Estilos personalizados",
@@ -229,9 +375,6 @@
         "css": "El CSS no puede estar vacío"
       },
       "deleteConfirm": "¿Eliminar este estilo personalizado?",
-      "copyCss": "Copiar CSS",
-      "cssCopied": "CSS copiado",
-      "copyFailed": "Error al copiar el CSS",
       "importFailed": "Error al importar el CSS",
       "scripts": {
         "label": "Scripts personalizados",
@@ -245,19 +388,22 @@
         "runFailed": "El script falló",
         "import": "Importar",
         "importFailed": "Error al importar el script",
-        "deleteConfirm": "¿Eliminar este script personalizado?",
-        "noActiveTab": "No hay ninguna vista web activa",
-        "validation": {
-          "js": "El código JavaScript no puede estar vacío"
-        },
         "pinToHeader": "Fijar en la barra de herramientas",
         "pinToHeaderHint": "­Mostrar este script como una acción de la barra de herramientas.",
         "pinnedToHeader": "Fijado en la barra de herramientas",
         "runAtStart": "Ejecutar al inicio del documento",
         "runAtStartHint": "Ejecutar antes de que se construya el DOM, en lugar de después de DOMContentLoaded.",
         "runAtStartDesktopHint": "Aún no está disponible en escritorio; los scripts se ejecutan una vez que el DOM está listo.",
-        "runAtStartBadge": "Se ejecuta al inicio del documento"
+        "runAtStartBadge": "Se ejecuta al inicio del documento",
+        "deleteConfirm": "¿Eliminar este script personalizado?",
+        "noActiveTab": "No hay ninguna vista web activa",
+        "validation": {
+          "js": "El código JavaScript no puede estar vacío"
+        }
       },
+      "copyCss": "Copiar CSS",
+      "cssCopied": "CSS copiado",
+      "copyFailed": "Error al copiar el CSS",
       "builtinScripts": {
         "label": "Scripts integrados",
         "fixEncodedAuthorNames": {
@@ -266,13 +412,26 @@
       }
     },
     "channelsFeed": "Feed de canales",
+    "feedPosts": "Publicaciones de la comunidad en el feed",
+    "feedPostsDescription": "Comprueba también la pestaña Publicaciones de cada canal guardado. Actualizar los feeds consume más datos.",
+    "feedNotifications": "Notificaciones de nuevos vídeos",
+    "feedNotificationsDescription": "Verifica los canales guardados en segundo plano. La entrega puede retrasarse según el sistema. Forzar el cierre detiene la verificación hasta reabrir la aplicación.",
+    "feedNotificationsUnavailable": "Permite notificaciones y actividad en segundo plano en los ajustes del sistema para activar alertas de tus fuentes.",
+    "feedNotificationsError": "No se pudieron activar las notificaciones. Inténtalo de nuevo.",
     "watchHistory": "Historial de reproducciones",
+    "replaceWatchNavigation": "El botón \"Atrás\" omite los videos ya vistos",
+    "forceLandscape": "Forzar orientación horizontal",
+    "forceLandscapeDescription": "Mantener la aplicación en horizontal en teléfonos, incluso cuando la rotación automática esté desactivada. Android puede ignorar esto en tabletas y dispositivos plegables abiertos.",
     "theme": {
       "label": "Tema",
       "system": "Sistema",
       "dark": "Oscuro",
       "light": "Claro",
       "hint": "Se aplica a la aplicación y a YouTube. Reinicia manualmente sí el cambio no se refleja en la vista web."
+    },
+    "dynamicColor": {
+      "label": "Color dinámico",
+      "hint": "Usar la paleta de colores del sistema."
     },
     "language": {
       "label": "Lenguaje",
@@ -294,73 +453,6 @@
     "importList": "Importar una lista de enlaces",
     "importTakeout": "Importar desde YouTube Takeout",
     "exportLabel": "Exportar marcadores a un archivo CSV",
-    "injectCookie": "Inyectar cookie si no pudiste iniciar sesión desde la vista web",
-    "injectCookieTitle": "Inyectar cookie de autenticación en la vista web",
-    "injectCookieHint": "Copiar el valor del encabezado Cookie del navegador de tu PC. Esta es una solución alternativa cuando no pudiste iniciar sesión con email/contraseña.",
-    "headerPosition": {
-      "label": "Posición de la barra de herramientas",
-      "top": "Arriba",
-      "bottom": "Abajo"
-    },
-    "showHomeButtonInHeader": "Mostrar botón de Inicio en la barra de herramientas",
-    "showBackButtonInHeader": "Mostrar botón de Atrás en la barra de herramientas",
-    "showForwardButtonInHeader": "Mostrar botón de Adelante en la barra de herramientas",
-    "blocklist": {
-      "label": "Lista de bloqueados",
-      "hint": "Ocultar vídeos de YouTube por canal o palabra clave en el título.",
-      "channels": "Canales",
-      "keywords": "Palabras clave",
-      "channelPlaceholder": "Nombre del canal, identificador o URL",
-      "keywordPlaceholder": "Palabra clave en el título",
-      "emptyChannels": "Aún no hay canales bloqueados.",
-      "emptyKeywords": "Aún no hay palabras clave bloqueadas.",
-      "add": "Añadir",
-      "channelsNote": "Los canales coinciden exactamente por nombre, identificador o ID del canal.",
-      "keywordsNote": "Las palabras clave coinciden por inclusión (búsqueda de subcadena en títulos)."
-    },
-    "autoHideSidebar": "Ocultar automáticamente la barra lateral y mostrar al pasar el cursor",
-    "showDislikes": "Mostrar \"No me gusta\"",
-    "showOriginalVideoTitle": "Mostrar título original del video",
-    "preferencesContent": "Contenido",
-    "preferencesPlayback": "Reproducción y pantalla",
-    "preferencesGeneral": "General",
-    "pullToRefresh": "Deslizar para actualizar",
-    "showReloadButtonInHeader": "Mostrar botón de recargar en la barra de herramientas",
-    "zoom": {
-      "label": "Zoom de texto",
-      "defaultLabel": "Zoom de texto",
-      "defaultHint": "Ajustar el tamaño del texto de las páginas web de YouTube."
-    },
-    "proxy": {
-      "label": "Proxy",
-      "enabled": "Habilitar proxy",
-      "type": "Tipo de proxy",
-      "host": "Servidor proxy",
-      "port": "Puerto proxy",
-      "hostPlaceholder": "e.j., 127.0.0.1 o proxy.ejemplo.com",
-      "portPlaceholder": "e.j., 1080"
-    },
-    "toolbar": "Barra de herramientas",
-    "toolbarButtons": "Botones de la barra de herramientas",
-    "showHistoryButtonInHeader": "Mostrar botón de historial en la barra de herramientas",
-    "doubleTapToToggleHeader": "Presione dos veces la página para ocultar/mostrar la barra de herramientas",
-    "translation": {
-      "enable": "Traducir comentarios",
-      "hint": "Mostrar un botón de traducción en los comentarios para traducirlos en su dispositivo.",
-      "targetLanguage": "Traducir a",
-      "appLanguage": "App",
-      "systemLanguage": "Sistema",
-      "notSelected": "Elegir un idioma",
-      "chooseLanguage": "Elija primero un idioma de traducción",
-      "loading": "Traduciendo…",
-      "copy": "Copiar traducción",
-      "copySource": "Copiar origen",
-      "pin": "Fijar traducción",
-      "unpin": "Desfijar traducción",
-      "failed": "No se pudo traducir este texto",
-      "unsupported": "Este par de idiomas no está disponible en este dispositivo"
-    },
-    "replaceWatchNavigation": "El botón \"Atrás\" omite los videos ya vistos",
     "importSettings": "Importar configuración",
     "importSettingsDescription": "Restaurar configuración desde un archivo de configuración de NouTube",
     "importSettingsConfirm": "Esto reemplazará tú configuración actual, lista de bloqueos, estilos de usuario y scripts personalizados. ¿Continuar?",
@@ -368,51 +460,21 @@
     "importSettingsDone": "Importado: {{sections}}",
     "exportSettings": "Exportar configuración",
     "exportSettingsDescription": "Guardar configuración, lista de bloqueos, estilos de usuario y scripts personalizados como un archivo JSON",
-    "preferencesDistractionFree": "Sin distracciones",
-    "systemCaptionStyle": {
-      "label": "Usar el estilo de subtítulos del sistema",
-      "hint": "Aplica el color, fondo y tamaño de texto de los subtítulos de Android a los subtítulos de YouTube.",
-      "openSystemSettings": "Configuración de subtítulos del sistema"
-    },
+    "injectCookie": "Inyectar cookie si no pudiste iniciar sesión desde la vista web",
+    "injectCookieTitle": "Inyectar cookie de autenticación en la vista web",
+    "injectCookieHint": "Copiar el valor del encabezado Cookie del navegador de tu PC. Esta es una solución alternativa cuando no pudiste iniciar sesión con email/contraseña.",
+    "googleLoginCookieHint": "El inicio de sesión de Google a menudo no funciona en el webview. Es posible que debas inyectar cookies desde un navegador donde hayas iniciado sesión.",
+    "cookieFaq": "Cómo inyectar cookies",
+    "injectCookieAction": "Inyectar cookie",
     "groupYouTube": "YouTube",
     "groupNouTube": "NouTube",
     "preferencesComments": "Comentarios",
     "sidebar": "Barra lateral",
     "preferencesYouTubeHint": "Preferencias de YouTube",
     "preferencesNouTubeHint": "Preferencias de NouTube",
-    "showSleepTimerButtonInHeader": "Mostrar botón del temporizador de suspensión en la barra de herramientas",
-    "showLibraryButtonInHeader": "Mostrar botón de la biblioteca en la barra de herramientas",
-    "showStarButtonInHeader": "Mostrar botón de estrella en la barra de herramientas",
-    "mediaNotificationButtons": "Botones de notificación multimedia",
-    "showMediaNotificationPrevButton": "Mostrar botón Anterior",
-    "showMediaNotificationNextButton": "Mostrar botón Siguiente",
-    "showMediaNotificationRewindButton": "Mostrar botón Rebobinar",
-    "showMediaNotificationForwardButton": "Mostrar botón Adelantar",
-    "showMediaNotificationSpeedButton": "Mostrar botón de velocidad de reproducción",
-    "showMediaNotificationCloseButton": "Mostrar botón Cerrar",
-    "mediaNotificationButtonsHint": "Android dibuja como máximo cuatro de estos botones junto al botón de reproducción, en el orden listado aquí. Tienes {{selected}} activados.",
-    "miniPlayerHint": "Al salir de un video, continúa reproduciéndose en una esquina de la página.",
-    "pictureInPicture": "Pantalla en pantalla",
-    "pictureInPictureHint": "Mantén la reproducción del video en una ventana flotante al salir de la aplicación.",
-    "blockAds": {
-      "label": "Bloquear anuncios",
-      "hint": "Desactívalo para permitir los anuncios de YouTube y apoyar a los creadores."
-    },
-    "discord": {
-      "label": "Comunidad",
-      "enabled": "Mostrar reproducción en Discord",
-      "hint": "Inicia sesión con tu cuenta de Discord y muestra tu reproducción como actividad. Discord no admite esto oficialmente.",
-      "login": "Iniciar sesión en Discord",
-      "logout": "Cerrar sesión en Discord"
-    },
-    "feedNotifications": "Notificaciones de nuevos vídeos",
-    "feedNotificationsDescription": "Verifica los canales guardados en segundo plano. La entrega puede retrasarse según el sistema. Forzar el cierre detiene la verificación hasta reabrir la aplicación.",
-    "feedNotificationsUnavailable": "Permite notificaciones y actividad en segundo plano en los ajustes del sistema para activar alertas de tus fuentes.",
-    "feedNotificationsError": "No se pudieron activar las notificaciones. Inténtalo de nuevo.",
-    "dynamicColor": {
-      "label": "Color dinámico",
-      "hint": "Usar la paleta de colores del sistema."
-    }
+    "general": "General",
+    "generalHint": "Ajustes de reproducción, apariencia, herramientas y transferencia de datos.",
+    "preferencesHint": "Comportamiento de reproducción, feed e historial."
   },
   "native": {
     "format_bestQuality": "Mejor calidad",
@@ -447,24 +509,21 @@
     "expiresAt": "Se renueva o vence: {{value}}",
     "legalNotice": "Las suscripciones se renuevan automáticamente a menos que se cancelen. Al suscribirte, aceptas los Términos de uso (EULA) y la Política de privacidad.",
     "termsOfUse": "Términos de uso (EULA)",
-    "privacyPolicy": "Política de privacidad"
-  },
-  "update": {
-    "check": "Buscar actualizaciones",
-    "checkHint": "Comprobar si hay una versión más reciente disponible",
-    "upToDate": "Ya tienes la última versión",
-    "downloading": "Descargando actualización v{{version}}…",
-    "error": "Error al buscar actualizaciones",
-    "downloadedTitle": "Actualización lista",
-    "downloadedHint": "Se ha descargado la versión {{version}}. ¿Reiniciar ahora para instalar?"
-  },
-  "bookmarks": {
-    "removed": "Marcador eliminado",
-    "moved": "Movido a {{folder}}",
-    "movedToRoot": "Movido fuera de la carpeta"
-  },
-  "folders": {
-    "removed": "Carpeta {{name}} eliminada"
+    "privacyPolicy": "Política de privacidad",
+    "accountChoiceTitle": "Datos de otra cuenta",
+    "accountChoiceMessage": "Los marcadores, carpetas, configuraciones y estilos de este dispositivo se sincronizaron con otra cuenta de NouTube. La sincronización está en pausa hasta que elijas qué hacer con ellos.",
+    "accountChoiceUseAccount": "Usar los datos de esta cuenta",
+    "accountChoiceMerge": "Combinar este dispositivo con la cuenta",
+    "accountChoiceLater": "Más tarde",
+    "accountChoiceHint": "Usar los datos de esta cuenta reemplaza lo que hay en este dispositivo. Combinar añade a esta cuenta lo que solo tiene este dispositivo. En cualquier caso, primero se guarda una copia de seguridad de este dispositivo.",
+    "accountChoiceToast": "La sincronización está en pausa: este dispositivo tiene datos de otra cuenta. Elige qué hacer en Configuración › Sincronización.",
+    "accountChoiceFailed": "No se pudieron cambiar los datos a esta cuenta: {{message}}",
+    "exportSwitchBackup": "Exportar datos anteriores al cambio",
+    "exportSwitchBackupHint": "Guardado el {{date}}. Guarda los marcadores como CSV y la configuración como archivo de copia de seguridad, para importar en Configuración.",
+    "mergeBackupHint": "Otro dispositivo cambió algunos de los mismos elementos que este dispositivo y se conservaron sus cambios. Puedes restaurar lo que tenía este dispositivo.",
+    "restoreMergeBackup": "Restaurar {{name}} del {{date}}",
+    "backupSettings": "configuración",
+    "backupUserStyles": "estilos y scripts"
   },
   "pageLoadError": {
     "title": "No se puede cargar esta página",
@@ -489,7 +548,25 @@
     "openYouTubeMusic": "Abrir YouTube Music",
     "saveCurrentPage": "Guardar página actual"
   },
-  "history": {
-    "cleared": "Historial borrado"
+  "shortcuts": {
+    "title": "Atajos de teclado",
+    "hint": "Los atajos de letras se ignoran al escribir en un campo de texto.",
+    "newTab": "Nueva pestaña",
+    "reopenClosedTab": "Volver a abrir pestaña cerrada",
+    "closeTab": "Cerrar pestaña",
+    "selectTab": "Cambiar a pestaña 1-9",
+    "library": "Biblioteca",
+    "history": "Historial",
+    "openUrl": "Abrir URL",
+    "download": "Descargar",
+    "settings": "Configuración",
+    "shortcuts": "Atajos de teclado",
+    "closeModal": "Cerrar cuadro de diálogo o panel"
+  },
+  "taskbar": {
+    "previous": "Anterior",
+    "play": "Reproducir",
+    "pause": "Pausar",
+    "next": "Siguiente"
   }
 }

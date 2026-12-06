@@ -1,10 +1,13 @@
 {
   "about": {
+    "help": "Trợ giúp",
+    "faq": "FAQ",
+    "faqHint": "Câu trả lời cho các câu hỏi thường gặp.",
     "label": "Về chúng tôi",
     "code": "Mã nguồn",
     "donate": "Khuyên góp",
-    "hint": "Thông tin phiên bản, cập nhật, mã nguồn, và các đường dẫn được hỗ trợ.",
-    "updates": "Cập nhật"
+    "updates": "Cập nhật",
+    "hint": "Thông tin phiên bản, cập nhật, mã nguồn, và các đường dẫn được hỗ trợ."
   },
   "changelog": {
     "label": "Nhật ký sửa đổi",
@@ -23,8 +26,10 @@
     "export": "Xuất",
     "open": "Mở",
     "cancel": "Hủy",
+    "confirm": "Xác nhận",
     "openUrl": "Mở đường dẫn",
     "move": "Di chuyển",
+    "undo": "Hoàn tác",
     "save": "Lưu",
     "remove": "Loại bỏ",
     "unsubscribe": "Hủy đăng ký",
@@ -36,8 +41,6 @@
     "updateYtDlp": "Cập nhật yt-dlp",
     "updating": "Đang cập nhật...",
     "ytDlpUpdated": "yt-dlp đang ở phiên bản mới nhất",
-    "undo": "Hoàn tác",
-    "confirm": "Xác nhận",
     "retry": "Thử lại"
   },
   "library": {
@@ -48,25 +51,86 @@
     "artists": "Nghệ sĩ"
   },
   "menus": {
+    "openInNewTab": "Mở trong cửa sổ mới",
     "edit": "Chỉnh sửa",
+    "moveTo": "Di chuyển tới…",
+    "star": "Gắn dấu sao",
+    "unstar": "Bỏ dấu sao",
+    "download": "Tải xuống",
     "remove": "Loại bỏ",
     "unsubscribe": "Hủy đăng ký",
     "reload": "Tải lại",
     "share": "Chia sẻ",
-    "tools": "Công cụ",
-    "desktop": "Trang cho máy tính",
-    "on": "Bật",
-    "off": "Tắt",
-    "openInNewTab": "Mở trong cửa sổ mới",
     "pip": "Hình-trong-hình",
     "duplicateTab": "Nhân bản cửa sổ",
     "close": "Đóng",
-    "moveTo": "Di chuyển tới…"
+    "tools": "Công cụ",
+    "desktop": "Trang cho máy tính",
+    "on": "Bật",
+    "off": "Tắt"
+  },
+  "bookmarks": {
+    "removed": "Đã gỡ dấu trang",
+    "moved": "Đã chuyển tới {{folder}}",
+    "movedToRoot": "Đã chuyển khỏi thư mục"
+  },
+  "folders": {
+    "removed": "Đã xoá thư mục {{name}}"
+  },
+  "history": {
+    "cleared": "Đã dọn lịch sử"
+  },
+  "modals": {
+    "editBookmark": "Chỉnh sửa dấu trang",
+    "title": "Tiêu đề",
+    "folder": "Thư mục",
+    "noFolder": "Không có thư mục",
+    "feeds": "Bảng tin",
+    "history": "Lịch sử",
+    "queue": "Hàng chờ",
+    "downloadVideo": "Tải đoạn phim xuống",
+    "downloadsFolder": "Thư mục phim đã tải",
+    "useDownloadsFolder": "Dùng thư mục Tải xuống",
+    "failedToSelectFolder": "Không thể chọn thư mục. Vui lòng thử lại.",
+    "downloadUseCookies": "Dùng cookie của tôi",
+    "downloadUseCookiesHint": "Cần thiết cho video giới hạn độ tuổi, chỉ dành cho hội viên hoặc riêng tư. Có thể khiến bạn bị đăng xuất khỏi YouTube, và việc dùng tài khoản theo cách này tiềm ẩn rủi ro bị gắn cờ.",
+    "activeDownloads": "Đang tải",
+    "downloadHistory": "Lịch sử tải xuống",
+    "starting": "Đang bắt đầu...",
+    "downloadComplete": "Đã tải xong",
+    "downloadIosHint": "Tải xuống một tệp MP4 khi có sẵn. Chỉ tải xuống các video mà bạn có quyền lưu.",
+    "exportDownload": "Xuất",
+    "downloadFailed": "Tải thất bại",
+    "downloadErrorBlocked": "YouTube đã từ chối lượt tải xuống này. Video yêu cầu một mã token mà yt-dlp chưa thể tạo, do đó video này hiện không thể tải xuống — hầu hết các video khác vẫn hoạt động.",
+    "downloadErrorSignIn": "YouTube yêu cầu phiên đăng nhập cho video này. Bật \"Dùng cookie của tôi\" và thử lại.",
+    "downloadErrorSignInIos": "YouTube yêu cầu phiên đăng nhập cho video này, điều này không được hỗ trợ trên iOS.",
+    "downloadErrorFormat": "Định dạng đó không còn khả dụng. Hãy tải lại danh sách định dạng và chọn định dạng khác.",
+    "downloadErrorFormatIos": "Không có định dạng MP4 progressive tương thích cho video này.",
+    "downloadErrorUnavailable": "Video này không khả dụng.",
+    "downloadErrorNetwork": "Không thể kết nối với YouTube. Hãy kiểm tra kết nối mạng và thử lại.",
+    "failedToLoadFormats": "Mở định dạng thất bại",
+    "showAllFormats": "Hiện tất cả định dạng",
+    "showFewerFormats": "Hiện ít định dạng hơn",
+    "pinnedFormat": "Đã ghim",
+    "pinFormat": "Ghim làm định dạng mặc định",
+    "unpinFormat": "Bỏ ghim định dạng mặc định",
+    "playbackSpeed": "Tốc độ phát",
+    "playbackQuality": "Chất lượng phát",
+    "sharePageUrl": "URL trang",
+    "shareVideoUrl": "URL video",
+    "shareIncludePosition": "Bao gồm vị trí hiện tại",
+    "ungrouped": "Chưa có nhóm"
+  },
+  "update": {
+    "check": "Kiểm tra cập nhật",
+    "checkHint": "Xem xem có bản mới hay không",
+    "upToDate": "Bạn đang ở bản mới nhất",
+    "downloading": "Đang tải bản cập nhật v{{version}}…",
+    "error": "Kiểm tra cập nhật thất bại",
+    "downloadedTitle": "Đã sẵn sàng cập nhật",
+    "downloadedHint": "Phiên bản {{version}} đã được tải xuống. Khởi động lại để cài đặt?"
   },
   "sleepTimer": {
-    "setToast": "Đã đặt thời gian đi ngủ trong {{value}} phút",
-    "cancelToast": "Đếm ngược đi ngủ đã bị hủy",
-    "expiredToast": "Thời gian ngủ đã đến",
     "label": "Đếm ngược để ngủ",
     "hint": "Dừng phát sau một khoảng thời gian được đặt trước.",
     "activeHint": "Ứng dụng sẽ dừng phát sau khi hết thời gian.",
@@ -79,9 +143,18 @@
     "replace": "Thay đổi",
     "validation": {
       "minutes": "Nhập một số phút từ 1 đến 1140"
-    }
+    },
+    "setToast": "Đã đặt thời gian đi ngủ trong {{value}} phút",
+    "cancelToast": "Đếm ngược đi ngủ đã bị hủy",
+    "expiredToast": "Thời gian ngủ đã đến"
   },
   "feeds": {
+    "notificationTitle": "Video mới trong nguồn cấp của bạn",
+    "communityPost": "Bài đăng cộng đồng",
+    "notificationSummary_one": "{{count}} video mới từ {{channels}} kênh",
+    "notificationSummary_other": "{{count}} video mới từ {{channels}} kênh",
+    "notificationBody_one": "{{count}} video mới từ {{channel}}",
+    "notificationBody_other": "{{count}} video mới từ {{channel}}",
     "updates": "Cập nhật",
     "manage": "Quản lý",
     "sortLastVideo": "Đã coi gần đây",
@@ -107,7 +180,6 @@
     "emptyTitleFolder": "Không có gì mới trong {{folder}}",
     "emptyTitleChannel": "Không có gì mới từ {{channel}}",
     "emptyBodyFiltered": "Không có đoạn phim nào gần đây. Kiểm tra lại sau hoặc chuyển sang Tất cả.",
-    "removeMessage": "Việc này sẽ xóa kênh khỏi thư viện và dọn sạch các đoạn phim đã cập nhật.",
     "emptyActionFetchNow": "Kiểm tra ngay",
     "fetchToastSuccess": "Trang cập nhật đã tải lại",
     "fetchToastRunning": "Đã đang tải lại",
@@ -116,42 +188,15 @@
     "emptyActionAllFolders": "Hiện tất cả",
     "emptyTitleWaiting": "Đang đợi cập nhật từ trang",
     "emptyBodyWaiting": "Các kênh đã lưu đã sẵn sàng. Giữ ứng dụng mở một lúc hoặc mở lại sau, và các đăng tải mới sẽ hiện ở đây.",
-    "removeTitle": "Loại bỏ {{title}}?"
-  },
-  "modals": {
-    "editBookmark": "Chỉnh sửa dấu trang",
-    "title": "Tiêu đề",
-    "folder": "Thư mục",
-    "ungrouped": "Chưa có nhóm",
-    "feeds": "Bảng tin",
-    "history": "Lịch sử",
-    "queue": "Hàng chờ",
-    "downloadVideo": "Tải đoạn phim xuống",
-    "downloadsFolder": "Thư mục phim đã tải",
-    "activeDownloads": "Đang tải",
-    "downloadHistory": "Lịch sử tải xuống",
-    "starting": "Đang bắt đầu...",
-    "downloadComplete": "Đã tải xong",
-    "downloadFailed": "Tải thất bại",
-    "failedToLoadFormats": "Mở định dạng thất bại",
-    "playbackSpeed": "Tốc độ phát",
-    "playbackQuality": "Chất lượng phát"
+    "removeTitle": "Loại bỏ {{title}}?",
+    "removeMessage": "Việc này sẽ xóa kênh khỏi thư viện và dọn sạch các đoạn phim đã cập nhật."
   },
   "settings": {
-    "showOriginalVideoTitle": "Hiện tiêu đề gốc",
-    "clickbaitThumbnail": {
-      "hint": "Thay ảnh bìa bằng ảnh một khung hình trong đoạn phim"
-    },
-    "blocklist": {
-      "hint": "Ẩn các đoạn phim YouTube dựa trên tên kênh hoặc từ khóa tiêu đề."
-    },
     "label": "Cài đặt",
     "hubHint": "Trình xem, đồng bộ, nhập , và công cụ webview trong cùng một nơi.",
-    "general": "Chung",
-    "generalHint": "Trình phát mặc định, ngoại hình, công cụ, và chuyền dẫn dữ liệu.",
     "preferences": "Tùy chọn",
-    "preferencesHint": "Hành vi của trình phát, danh sách cập nhật, và lịch sử.",
     "preferencesContent": "Nội dung",
+    "preferencesDistractionFree": "Không xao nhãng",
     "preferencesPlayback": "Trình phát và hiển thị",
     "preferencesGeneral": "Chung",
     "zoom": {
@@ -159,28 +204,359 @@
       "defaultLabel": "Cỡ chữ",
       "defaultHint": "Tùy chỉnh cỡ chữ của YouTube."
     },
-    "appearance": "Giao diện"
+    "appearance": "Giao diện",
+    "appearanceHint": "Thanh công cụ, ngôn ngữ và giao diện.",
+    "tools": "Công cụ",
+    "toolsHint": "Quản lý môi trường webview và các công cụ khác.",
+    "transfer": "Nhập & xuất",
+    "transferHint": "Nhập dấu trang vào hoặc xuất ra để mang theo.",
+    "syncHintShort": "Tài khoản, gói và đồng bộ thiết bị.",
+    "restoreOnStart": "Khôi phục phiên trước khi khởi động",
+    "pullToRefresh": "Kéo để làm mới",
+    "proxy": {
+      "label": "Proxy",
+      "enabled": "Bật proxy",
+      "type": "Loại proxy",
+      "host": "Máy chủ proxy",
+      "port": "Cổng proxy",
+      "hostPlaceholder": "vd: 127.0.0.1 hoặc proxy.example.com",
+      "portPlaceholder": "vd: 1080",
+      "username": "Tên người dùng",
+      "password": "Mật khẩu",
+      "credentialsHint": "Tùy chọn. Thay đổi sẽ được áp dụng ngay sau khi bạn ngừng nhập. Thông tin xác thực được lưu trên thiết bị này và không bao gồm trong bản sao lưu cũng như đồng bộ hóa. Khi xác thực được bật, các ứng dụng khác trên thiết bị này có thể sử dụng bộ chuyển tiếp proxy cục bộ.",
+      "applyFailed": "Không thể áp dụng cài đặt proxy.",
+      "credentialsHintIos": "Tùy chọn. Thay đổi sẽ được áp dụng ngay sau khi bạn ngừng nhập. Thông tin xác thực được lưu trên thiết bị này và không bao gồm trong bản sao lưu cũng như đồng bộ hóa.",
+      "iosRequires17": "Trên iOS 16, proxy HTTP chỉ có thể dùng cho nguồn cấp dữ liệu. Proxy khi duyệt web, SOCKS và xác thực yêu cầu iOS 17 trở lên."
+    },
+    "discord": {
+      "label": "Discord",
+      "enabled": "Hiển thị nội dung đang phát lên Discord",
+      "hint": "Đăng nhập bằng tài khoản Discord của bạn và đặt video hoặc bài hát đang phát làm hoạt động của bạn. Discord không chính thức hỗ trợ tính năng này.",
+      "login": "Đăng nhập vào Discord",
+      "logout": "Đăng xuất khỏi Discord"
+    },
+    "autoHideHeader": "Ẩn và hiện thanh công cụ theo hướng cuộn",
+    "autoHideSidebar": "Tự động ẩn thanh bên và hiện khi di chuột",
+    "hideToolbarWhenScrolled": "Ẩn thanh công cụ khi trang không ở đầu",
+    "toolbar": "Thanh công cụ",
+    "headerPosition": {
+      "label": "Vị trí thanh công cụ",
+      "top": "Trên cùng",
+      "bottom": "Dưới cùng"
+    },
+    "toolbarButtons": "Các nút trên thanh công cụ",
+    "toolbarButton": {
+      "library": "Thư viện",
+      "back": "Quay lại",
+      "forward": "Tiến tới",
+      "home": "Trang chủ",
+      "switchHome": "YouTube / YouTube Music",
+      "speed": "Tốc độ phát",
+      "quality": "Chất lượng video",
+      "sleepTimer": "Hẹn giờ ngủ",
+      "queue": "Hàng đợi",
+      "scripts": "Tập lệnh đã ghim",
+      "moveUp": "Di chuyển lên",
+      "moveDown": "Di chuyển xuống"
+    },
+    "showHomeButtonInHeader": "Hiện nút Trang chủ trên thanh công cụ",
+    "showBackButtonInHeader": "Hiện nút Quay lại trên thanh công cụ",
+    "showForwardButtonInHeader": "Hiện nút Tiến tới trên thanh công cụ",
+    "showReloadButtonInHeader": "Hiện nút Tải lại trên thanh công cụ",
+    "showHistoryButtonInHeader": "Hiện nút Lịch sử trên thanh công cụ",
+    "showSleepTimerButtonInHeader": "Hiện nút Hẹn giờ ngủ trên thanh công cụ",
+    "showLibraryButtonInHeader": "Hiện nút Thư viện trên thanh công cụ",
+    "showStarButtonInHeader": "Hiện nút Gắn dấu sao trên thanh công cụ",
+    "mediaNotificationButtons": "Các nút thông báo phát phương tiện",
+    "showMediaNotificationPrevButton": "Hiện nút Trước",
+    "showMediaNotificationNextButton": "Hiện nút Tiếp theo",
+    "showMediaNotificationRewindButton": "Hiện nút Tua lại",
+    "showMediaNotificationForwardButton": "Hiện nút Tua đi",
+    "showMediaNotificationSpeedButton": "Hiện nút Tốc độ phát",
+    "showMediaNotificationCloseButton": "Hiện nút Đóng",
+    "mediaNotificationButtonsHint": "Android hiển thị tối đa 4 nút này bên cạnh nút phát, theo thứ tự được liệt kê ở đây. Bạn đang bật {{selected}}.",
+    "doubleTapToToggleHeader": "Chạm hai lần vào trang để ẩn hoặc hiện thanh công cụ",
+    "translation": {
+      "enable": "Dịch bình luận",
+      "hint": "Hiện nút dịch trên bình luận để dịch chúng ngay trên thiết bị của bạn.",
+      "targetLanguage": "Dịch sang",
+      "appLanguage": "Ứng dụng",
+      "systemLanguage": "Hệ thống",
+      "notSelected": "Chọn một ngôn ngữ",
+      "chooseLanguage": "Hãy chọn ngôn ngữ dịch trước",
+      "loading": "Đang dịch…",
+      "copy": "Sao chép bản dịch",
+      "copySource": "Sao chép văn bản gốc",
+      "pin": "Ghim bản dịch",
+      "unpin": "Bỏ ghim bản dịch",
+      "failed": "Không thể dịch văn bản này",
+      "unsupported": "Cặp ngôn ngữ này không khả dụng trên thiết bị này"
+    },
+    "hideShorts": "Ẩn Shorts trên dòng thời gian",
+    "hideShortsInNavbar": "Ẩn Shorts trên thanh điều hướng",
+    "hideMixPlaylist": "Ẩn danh sách phát kết hợp",
+    "miniPlayer": "Trình phát thu nhỏ",
+    "miniPlayerHint": "Rời khỏi video vẫn tiếp tục phát video đó ở một góc trang.",
+    "pictureInPicture": "Hình trong hình",
+    "pictureInPictureHint": "Tiếp tục phát video trong cửa sổ nổi khi bạn rời khỏi ứng dụng.",
+    "preferH264": "Ưu tiên H.264 (chặn VP9/AV1)",
+    "disableAutoplay": "Tắt tự động phát",
+    "disableAutoplayHint": "Luôn tắt nút Tự động phát của YouTube để dừng phát các video gợi ý tiếp theo. Hàng đợi và danh sách phát vẫn tiếp tục phát.",
+    "showDislikes": "Hiện lượt không thích",
+    "showOriginalVideoTitle": "Hiện tiêu đề gốc",
+    "systemCaptionStyle": {
+      "label": "Dùng kiểu phụ đề hệ thống",
+      "hint": "Áp dụng màu sắc, nền và kích cỡ chữ phụ đề của Android cho phụ đề YouTube.",
+      "openSystemSettings": "Cài đặt phụ đề hệ thống"
+    },
+    "blockAds": {
+      "label": "Chặn quảng cáo",
+      "hint": "Tắt để cho phép quảng cáo YouTube và ủng hộ người sáng tạo nội dung."
+    },
+    "clickbaitThumbnail": {
+      "label": "Tránh hình thu nhỏ câu view",
+      "hint": "Thay ảnh bìa bằng ảnh một khung hình trong đoạn phim",
+      "optionDefault": "Mặc định",
+      "optionFrame": "Khung hình {{n}}"
+    },
+    "blocklist": {
+      "label": "Danh sách chặn",
+      "hint": "Ẩn các đoạn phim YouTube dựa trên tên kênh hoặc từ khóa tiêu đề.",
+      "channels": "Kênh",
+      "keywords": "Từ khóa",
+      "channelPlaceholder": "Tên kênh, handle hoặc URL",
+      "keywordPlaceholder": "Từ khóa tiêu đề",
+      "emptyChannels": "Chưa có kênh nào bị chặn.",
+      "emptyKeywords": "Chưa có từ khóa nào bị chặn.",
+      "add": "Thêm",
+      "channelsNote": "Kênh được khớp chính xác theo tên, handle hoặc ID kênh.",
+      "keywordsNote": "Từ khóa được khớp theo dạng chứa từ (tìm kiếm chuỗi con trong tiêu đề)."
+    },
+    "userStyles": {
+      "label": "Kiểu và tập lệnh người dùng",
+      "hint": "CSS và userscript tùy chỉnh cho từng trang của bạn.",
+      "builtin": {
+        "hideShortsInNavbar": {
+          "label": "Ẩn Shorts trên thanh điều hướng"
+        },
+        "hideMixPlaylist": {
+          "label": "Ẩn danh sách phát kết hợp (Mix)"
+        },
+        "hideCommunityPosts": {
+          "label": "Ẩn bài đăng cộng đồng"
+        },
+        "hideAskButton": {
+          "label": "Ẩn nút Hỏi Gemini"
+        },
+        "hideHomeFeed": {
+          "label": "Ẩn bảng tin Trang chủ"
+        },
+        "hideRelatedVideos": {
+          "label": "Ẩn video liên quan"
+        },
+        "hideEndScreens": {
+          "label": "Ẩn màn hình kết thúc"
+        },
+        "hideComments": {
+          "label": "Ẩn bình luận"
+        }
+      },
+      "custom": {
+        "label": "Kiểu tùy chỉnh",
+        "empty": "Chưa có kiểu tùy chỉnh nào."
+      },
+      "add": "Thêm kiểu",
+      "addTitle": "Thêm kiểu người dùng",
+      "editTitle": "Chỉnh sửa kiểu người dùng",
+      "nameLabel": "Tên",
+      "namePlaceholder": "Kiểu của tôi",
+      "validation": {
+        "css": "CSS không được để trống"
+      },
+      "deleteConfirm": "Xóa kiểu tùy chỉnh này?",
+      "importFailed": "Nhập CSS thất bại",
+      "scripts": {
+        "label": "Tập lệnh tùy chỉnh",
+        "empty": "Chưa có tập lệnh tùy chỉnh nào.",
+        "add": "Thêm tập lệnh",
+        "addTitle": "Thêm tập lệnh người dùng",
+        "editTitle": "Chỉnh sửa tập lệnh người dùng",
+        "namePlaceholder": "Tập lệnh của tôi",
+        "run": "Chạy",
+        "runComplete": "Tập lệnh đã chạy",
+        "runFailed": "Tập lệnh chạy thất bại",
+        "import": "Nhập",
+        "importFailed": "Nhập tập lệnh thất bại",
+        "pinToHeader": "Ghim vào thanh công cụ",
+        "pinToHeaderHint": "Hiện tập lệnh này như một tác vụ trên thanh công cụ.",
+        "pinnedToHeader": "Đã ghim vào thanh công cụ",
+        "runAtStart": "Chạy khi tài liệu bắt đầu tải",
+        "runAtStartHint": "Chạy trước khi DOM được xây dựng, thay vì sau DOMContentLoaded.",
+        "runAtStartDesktopHint": "Chưa hỗ trợ trên máy tính; tập lệnh sẽ chạy khi DOM sẵn sàng.",
+        "runAtStartBadge": "Chạy khi tài liệu bắt đầu tải",
+        "deleteConfirm": "Xóa tập lệnh tùy chỉnh này?",
+        "noActiveTab": "Không có webview nào đang hoạt động",
+        "validation": {
+          "js": "JavaScript không được để trống"
+        }
+      }
+    },
+    "channelsFeed": "Bảng tin các kênh",
+    "feedPosts": "Bài đăng cộng đồng trong bảng tin",
+    "feedPostsDescription": "Đồng thời kiểm tra tab Bài đăng của từng kênh đã lưu. Làm mới bảng tin sẽ tiêu tốn nhiều dữ liệu hơn.",
+    "feedNotifications": "Thông báo video mới từ bảng tin",
+    "feedNotificationsDescription": "Kiểm tra các kênh đã lưu trong nền. Hệ thống có thể trì hoãn việc gửi thông báo. Buộc dừng ứng dụng sẽ ngừng kiểm tra cho đến khi bạn mở lại.",
+    "feedNotificationsUnavailable": "Cho phép thông báo và hoạt động trong nền trong cài đặt hệ thống để bật cảnh báo bảng tin.",
+    "feedNotificationsError": "Không thể bật thông báo bảng tin. Vui lòng thử lại.",
+    "watchHistory": "Lịch sử xem",
+    "replaceWatchNavigation": "Nút quay lại bỏ qua video đã xem",
+    "forceLandscape": "Buộc xoay ngang màn hình",
+    "forceLandscapeDescription": "Luôn giữ ứng dụng ở chế độ xoay ngang trên điện thoại, ngay cả khi tắt tính năng tự động xoay. Android có thể bỏ qua tùy chọn này trên máy tính bảng và màn hình gập khi mở ra.",
+    "theme": {
+      "label": "Giao diện",
+      "system": "Hệ thống",
+      "dark": "Tối",
+      "light": "Sáng",
+      "hint": "Áp dụng cho ứng dụng và YouTube. Khởi động lại ứng dụng nếu thay đổi chưa hiển thị trong webview."
+    },
+    "dynamicColor": {
+      "label": "Màu động",
+      "hint": "Sử dụng bảng màu hệ thống của bạn."
+    },
+    "language": {
+      "label": "Ngôn ngữ",
+      "system": "Hệ thống",
+      "hint": "Chọn ngôn ngữ hoặc theo ngôn ngữ hệ thống."
+    },
+    "login": {
+      "label": "Thử cách này nếu không thể đăng nhập từ webview",
+      "button": "Đăng nhập YouTube"
+    },
+    "openUrlLabel": "Mở trực tiếp URL được hỗ trợ",
+    "webview": {
+      "clearLabel": "Xóa dữ liệu webview"
+    },
+    "userAgent": {
+      "title": "User agent tùy chỉnh",
+      "default": "User agent mặc định"
+    },
+    "importList": "Nhập danh sách liên kết",
+    "importTakeout": "Nhập từ YouTube Takeout",
+    "exportLabel": "Xuất dấu trang ra tệp CSV",
+    "importSettings": "Nhập cài đặt",
+    "importSettingsDescription": "Khôi phục cài đặt từ tệp cài đặt NouTube",
+    "importSettingsConfirm": "Thao tác này sẽ thay thế cài đặt hiện tại, danh sách chặn, kiểu người dùng và tập lệnh tùy chỉnh. Tiếp tục?",
+    "importSettingsWithScriptsConfirm": "Tệp này chứa {{count}} tập lệnh tùy chỉnh đang bật có thể chạy mã bên trong YouTube. Chỉ tiếp tục nếu bạn tin tưởng tệp này. Cài đặt hiện tại, danh sách chặn, kiểu người dùng và tập lệnh tùy chỉnh của bạn sẽ bị thay thế.",
+    "importSettingsDone": "Đã nhập: {{sections}}",
+    "exportSettings": "Xuất cài đặt",
+    "exportSettingsDescription": "Lưu cài đặt, danh sách chặn, kiểu người dùng và tập lệnh tùy chỉnh dưới dạng tệp JSON",
+    "injectCookie": "Chèn cookie nếu không thể đăng nhập từ webview",
+    "injectCookieTitle": "Chèn cookie xác thực vào webview",
+    "injectCookieHint": "Sao chép giá trị tiêu đề Cookie từ trình duyệt trên máy tính. Đây là giải pháp tạm thời khi bạn không thể đăng nhập bằng email/mật khẩu.",
+    "googleLoginCookieHint": "Đăng nhập Google thường không hoạt động trong webview. Bạn có thể cần chèn cookie từ một trình duyệt mà bạn đã đăng nhập.",
+    "cookieFaq": "Cách chèn cookie",
+    "injectCookieAction": "Chèn cookie",
+    "groupYouTube": "YouTube",
+    "groupNouTube": "NouTube",
+    "preferencesComments": "Bình luận",
+    "sidebar": "Thanh bên",
+    "preferencesYouTubeHint": "Tùy chọn YouTube",
+    "preferencesNouTubeHint": "Tùy chọn NouTube",
+    "general": "Chung",
+    "generalHint": "Trình phát mặc định, ngoại hình, công cụ, và chuyền dẫn dữ liệu.",
+    "preferencesHint": "Hành vi của trình phát, danh sách cập nhật, và lịch sử."
   },
   "native": {
+    "format_bestQuality": "Chất lượng tốt nhất",
     "format_bestQualityDesc": "Lên đến {{height}}p cho đoạn phim + âm thanh",
     "format_1080pDesc": "1080p cho đoạn phim + âm thanh",
-    "format_720pDesc": "720p cho đoạn phim + âm thanh"
+    "format_720pDesc": "720p cho đoạn phim + âm thanh",
+    "format_audioOnly": "Chỉ âm thanh",
+    "format_audio": "Âm thanh ({{ext}})",
+    "format_audioStreamDesc": "Luồng âm thanh tốt nhất",
+    "format_audioMp3Desc": "Âm thanh tốt nhất chuyển mã sang MP3",
+    "download_complete": "Tải xuống hoàn tất",
+    "download_failed": "Tải xuống thất bại"
   },
-  "update": {
-    "check": "Kiểm tra cập nhật",
-    "checkHint": "Xem xem có bản mới hay không",
-    "upToDate": "Bạn đang ở bản mới nhất",
-    "downloading": "Đang tải bản cập nhật v{{version}}…",
-    "error": "Kiểm tra cập nhật thất bại",
-    "downloadedTitle": "Đã sẵn sàng cập nhật",
-    "downloadedHint": "Phiên bản {{version}} đã được tải xuống. Khởi động lại để cài đặt?"
+  "sync": {
+    "label": "Đồng bộ hóa",
+    "hint": "Đồng bộ dấu trang trên điện thoại và máy tính của bạn với tư cách người dùng cao cấp.",
+    "currentPlan": "Gói hiện tại",
+    "managePlan": "Quản lý gói",
+    "freePlan": "Miễn phí",
+    "deleteAccount": "Xóa tài khoản",
+    "buy": "Đăng ký với App Store",
+    "restore": "Khôi phục giao dịch mua",
+    "manageIos": "Quản lý trong App Store",
+    "purchaseTitle": "Liên kết gói đăng ký",
+    "purchaseConfirm": "Gói đăng ký này sẽ được liên kết với {{email}} và mở khóa đồng bộ ở bất kỳ nơi nào bạn đăng nhập vào tài khoản NouTube này.",
+    "priceLoading": "Đang tải giá từ App Store...",
+    "purchasePending": "Giao dịch mua đang chờ phê duyệt. Đồng bộ sẽ được mở khóa sau khi được phê duyệt.",
+    "productUnavailable": "Sản phẩm trên App Store hiện chưa khả dụng.",
+    "noPurchaseToRestore": "Không tìm thấy giao dịch mua NouTube Sync nào để khôi phục.",
+    "activeViaIos": "Đang hoạt động qua App Store",
+    "signOutSwitch": "Đăng xuất và chuyển tài khoản",
+    "expiresAt": "Gia hạn hoặc hết hạn: {{value}}",
+    "legalNotice": "Gói đăng ký sẽ tự động gia hạn trừ khi bị hủy. Bằng cách đăng ký, bạn đồng ý với Điều khoản sử dụng (EULA) và Chính sách quyền riêng tư.",
+    "termsOfUse": "Điều khoản sử dụng (EULA)",
+    "privacyPolicy": "Chính sách quyền riêng tư",
+    "accountChoiceTitle": "Dữ liệu từ tài khoản khác",
+    "accountChoiceMessage": "Dấu trang, thư mục, cài đặt và kiểu trên thiết bị này đã được đồng bộ hóa với một tài khoản NouTube khác. Quá trình đồng bộ tạm dừng cho đến khi bạn chọn cách xử lý chúng.",
+    "accountChoiceUseAccount": "Sử dụng dữ liệu của tài khoản này",
+    "accountChoiceMerge": "Hợp nhất thiết bị này vào tài khoản",
+    "accountChoiceLater": "Để sau",
+    "accountChoiceHint": "Sử dụng dữ liệu của tài khoản này sẽ thay thế những gì có trên thiết bị này. Hợp nhất sẽ thêm những gì chỉ có trên thiết bị này vào tài khoản. Dù chọn cách nào, bản sao lưu của thiết bị này cũng sẽ được lưu trước.",
+    "accountChoiceToast": "Đồng bộ bị tạm dừng: thiết bị này có dữ liệu từ tài khoản khác. Chọn cách xử lý trong Cài đặt › Đồng bộ.",
+    "accountChoiceFailed": "Không thể chuyển dữ liệu sang tài khoản này: {{message}}",
+    "exportSwitchBackup": "Xuất dữ liệu từ trước khi chuyển đổi",
+    "exportSwitchBackupHint": "Đã lưu {{date}}. Lưu dấu trang dưới dạng CSV và cài đặt dưới dạng tệp sao lưu, để nhập vào trong Cài đặt.",
+    "mergeBackupHint": "Một thiết bị khác đã thay đổi một số mục giống như thiết bị này và các thay đổi đó đã được giữ lại. Bạn có thể lấy lại những gì thiết bị này từng có.",
+    "restoreMergeBackup": "Khôi phục {{name}} từ {{date}}",
+    "backupSettings": "cài đặt",
+    "backupUserStyles": "kiểu và tập lệnh"
   },
-  "bookmarks": {
-    "removed": "Đã gỡ dấu trang",
-    "moved": "Đã chuyển tới {{folder}}",
-    "movedToRoot": "Đã chuyển khỏi thư mục"
+  "pageLoadError": {
+    "title": "Không thể tải trang này",
+    "description": "Kiểm tra kết nối của bạn rồi thử lại."
   },
-  "folders": {
-    "removed": "Đã xoá thư mục {{name}}"
+  "extension": {
+    "openOptions": "Danh sách chặn & kiểu người dùng",
+    "reloadTabs": "Tải lại các tab YouTube",
+    "applyHint": "Một số tùy chọn chỉ có hiệu lực ở lần tải trang tiếp theo.",
+    "userScriptsUnavailable": "User script cần có quyền user script của trình duyệt. Trong Chrome, hãy mở trang chi tiết tiện ích mở rộng và cho phép user script.",
+    "feeds": "Nguồn cấp",
+    "library": "Thư viện",
+    "signIn": "Đăng nhập",
+    "signedOut": "Chưa đăng nhập",
+    "syncNow": "Đồng bộ ngay",
+    "refreshFeeds": "Làm mới nguồn cấp",
+    "manageFeeds": "Quản lý nguồn cấp",
+    "account": "Tài khoản & đồng bộ",
+    "more": "Thêm",
+    "openExpanded": "Mở trong tab mới",
+    "openYouTube": "Mở YouTube",
+    "openYouTubeMusic": "Mở YouTube Music",
+    "saveCurrentPage": "Lưu trang hiện tại"
+  },
+  "shortcuts": {
+    "title": "Phím tắt",
+    "hint": "Phím tắt chữ cái sẽ bị bỏ qua khi đang nhập vào trường văn bản.",
+    "newTab": "Tab mới",
+    "reopenClosedTab": "Mở lại tab đã đóng",
+    "closeTab": "Đóng tab",
+    "selectTab": "Chuyển sang tab 1-9",
+    "library": "Thư viện",
+    "history": "Lịch sử",
+    "openUrl": "Mở URL",
+    "download": "Tải xuống",
+    "settings": "Cài đặt",
+    "shortcuts": "Phím tắt",
+    "closeModal": "Đóng hộp thoại hoặc bảng điều khiển"
+  },
+  "taskbar": {
+    "previous": "Trước",
+    "play": "Phát",
+    "pause": "Tạm dừng",
+    "next": "Tiếp theo"
   }
 }

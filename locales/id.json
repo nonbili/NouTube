@@ -1,354 +1,13 @@
 {
   "about": {
+    "help": "Bantuan",
+    "faq": "FAQ",
+    "faqHint": "Jawaban untuk pertanyaan umum",
     "label": "Tentang",
-    "donate": "Donasi",
     "code": "Kode sumber",
-    "hint": "Info versi, pembaruan, kode sumber, dan tautan dukungan.",
-    "updates": "Pembaruan"
-  },
-  "buttons": {
-    "clear": "Hapus",
-    "import": "Impor",
-    "export": "Ekspor",
-    "open": "Buka",
-    "cancel": "Batal",
-    "openUrl": "Buka URL",
-    "move": "Pindah",
-    "save": "Simpan",
-    "signOut": "Keluar",
-    "clearAll": "Hapus semua",
-    "remove": "Hapus",
-    "unsubscribe": "Berhenti berlangganan",
-    "next": "Berikutnya",
-    "show": "Tampilkan",
-    "download": "Unduh",
-    "browse": "Telusuri",
-    "updateYtDlp": "Perbarui yt-dlp",
-    "updating": "Memperbarui...",
-    "ytDlpUpdated": "yt-dlp sudah versi terbaru",
-    "undo": "Batalkan",
-    "confirm": "Konfirmasi",
-    "retry": "Coba lagi"
-  },
-  "library": {
-    "videos": "Video",
-    "channels": "Channel",
-    "playlists": "Playlist",
-    "songs": "Lagu",
-    "artists": "Artis"
-  },
-  "menus": {
-    "edit": "Sunting",
-    "remove": "Hapus",
-    "reload": "Muat ulang",
-    "share": "Bagikan",
-    "unsubscribe": "Berhenti berlangganan",
-    "tools": "Alat",
-    "desktop": "Situs desktop",
-    "on": "Aktif",
-    "off": "Nonaktif",
-    "openInNewTab": "Buka di Tab Baru",
-    "pip": "Gambar dalam Gambar",
-    "duplicateTab": "Duplikasi Tab",
-    "close": "Tutup",
-    "moveTo": "Pindahkan ke…",
-    "star": "Tambahkan ke favorit",
-    "unstar": "Hapus dari favorit",
-    "download": "Unduh"
-  },
-  "modals": {
-    "editBookmark": "Sunting markah",
-    "title": "Judul",
-    "folder": "Folder",
-    "ungrouped": "Tidak dikelompokkan",
-    "feeds": "Feed",
-    "history": "Riwayat",
-    "queue": "Antrean",
-    "downloadVideo": "Unduh video",
-    "downloadsFolder": "Folder unduhan",
-    "activeDownloads": "Unduhan Aktif",
-    "downloadHistory": "Riwayat Unduhan",
-    "starting": "Memulai...",
-    "downloadComplete": "Unduhan selesai",
-    "downloadFailed": "Unduhan gagal",
-    "failedToLoadFormats": "Gagal memuat format",
-    "playbackSpeed": "Kecepatan pemutaran",
-    "playbackQuality": "Kualitas pemutaran",
-    "noFolder": "Tidak ada folder",
-    "downloadUseCookies": "Gunakan cookie saya",
-    "downloadUseCookiesHint": "Diperlukan untuk video yang dibatasi usia, khusus anggota, atau privat. Dapat membuat Anda keluar dari YouTube, dan menggunakan akun dengan cara ini berisiko ditandai.",
-    "downloadErrorBlocked": "YouTube menolak unduhan ini. Diperlukan token yang belum dapat dihasilkan yt-dlp, sehingga video ini tidak dapat diunduh untuk saat ini — sebagian besar video lain masih berfungsi.",
-    "downloadErrorSignIn": "YouTube memerlukan sesi yang masuk untuk video ini. Aktifkan \"Gunakan cookie saya\" dan coba lagi.",
-    "downloadErrorFormat": "Format tersebut tidak lagi tersedia. Muat ulang format dan pilih yang lain.",
-    "downloadErrorUnavailable": "Video ini tidak tersedia.",
-    "downloadErrorNetwork": "Tidak dapat menjangkau YouTube. Periksa koneksi Anda dan coba lagi.",
-    "showAllFormats": "Tampilkan semua format",
-    "showFewerFormats": "Tampilkan lebih sedikit format",
-    "pinnedFormat": "Disematkan",
-    "pinFormat": "Sematkan sebagai format default",
-    "unpinFormat": "Lepaskan sematan format default",
-    "sharePageUrl": "URL Halaman",
-    "shareVideoUrl": "URL Video",
-    "shareIncludePosition": "Sertakan posisi saat ini"
-  },
-  "settings": {
-    "label": "Pengaturan",
-    "general": "Umum",
-    "restoreOnStart": "Pulihkan sesi terakhir saat memulai",
-    "hideShorts": "Sembunyikan Shorts di linimasa",
-    "channelsFeed": "Feed channel",
-    "watchHistory": "Riwayat tontonan",
-    "theme": {
-      "label": "Tema",
-      "system": "Sistem",
-      "dark": "Gelap",
-      "light": "Terang",
-      "hint": "Berlaku untuk aplikasi dan YouTube. Mulai ulang secara manual jika perubahan tidak terlihat di webview."
-    },
-    "login": {
-      "label": "Coba ini jika tidak bisa login dari webview",
-      "button": "Login YouTube"
-    },
-    "openUrlLabel": "Buka URL yang didukung secara langsung",
-    "webview": {
-      "clearLabel": "Hapus data webview"
-    },
-    "importList": "Impor daftar tautan",
-    "importTakeout": "Impor dari YouTube Takeout",
-    "exportLabel": "Ekspor bookmark ke file CSV",
-    "injectCookie": "Sisipkan cookie jika tidak bisa login dari webview",
-    "injectCookieTitle": "Sisipkan cookie autentikasi ke dalam webview",
-    "injectCookieHint": "Salin nilai header Cookie dari browser PC Anda. Ini adalah solusi sementara saat Anda tidak bisa login dengan email/kata sandi.",
-    "userAgent": {
-      "title": "User agent kustom",
-      "default": "User agent default"
-    },
-    "hubHint": "Pemutaran, sinkronisasi, impor, dan alat webview di satu tempat.",
-    "generalHint": "Default pemutaran, tampilan, alat, dan transfer data.",
-    "preferences": "Preferensi",
-    "preferencesHint": "Perilaku pemutaran, feed, dan riwayat.",
-    "appearance": "Tampilan",
-    "appearanceHint": "Bilah alat, bahasa, dan tema.",
-    "tools": "Alat",
-    "toolsHint": "Kelola lingkungan webview dan alat lainnya.",
-    "transfer": "Impor & ekspor",
-    "transferHint": "Masukkan bookmark atau bawa bookmark Anda.",
-    "syncHintShort": "Akun, paket, dan sinkronisasi perangkat.",
-    "autoHideHeader": "Sembunyikan dan tampilkan toolbar berdasarkan arah gulir",
-    "hideToolbarWhenScrolled": "Sembunyikan toolbar saat halaman tidak berada di atas",
-    "hideShortsInNavbar": "Sembunyikan Shorts di navbar",
-    "hideMixPlaylist": "Sembunyikan playlist mix",
-    "miniPlayer": "Pemutar mini",
-    "preferH264": "Utamakan H.264 (blokir VP9/AV1)",
-    "clickbaitThumbnail": {
-      "label": "Hindari thumbnail clickbait",
-      "hint": "Ganti thumbnail kreator dengan frame video yang dibuat otomatis",
-      "optionDefault": "Default",
-      "optionFrame": "Bingkai {{n}}"
-    },
-    "userStyles": {
-      "label": "Gaya & Skrip Pengguna",
-      "hint": "CSS dan skrip pengguna khusus Anda yang spesifik untuk situs.",
-      "builtin": {
-        "label": "Gaya bawaan",
-        "hideShortsInNavbar": {
-          "label": "Sembunyikan Shorts di navbar"
-        },
-        "hideMixPlaylist": {
-          "label": "Sembunyikan playlist mix"
-        },
-        "hideCommunityPosts": {
-          "label": "Sembunyikan postingan komunitas"
-        },
-        "hideAskButton": {
-          "label": "Sembunyikan tombol Ask Gemini"
-        },
-        "hideHomeFeed": {
-          "label": "Sembunyikan beranda umpan"
-        },
-        "hideRelatedVideos": {
-          "label": "Sembunyikan video terkait"
-        },
-        "hideEndScreens": {
-          "label": "Sembunyikan layar akhir"
-        }
-      },
-      "custom": {
-        "label": "Gaya kustom",
-        "empty": "Belum ada gaya kustom."
-      },
-      "add": "Tambah gaya",
-      "addTitle": "Tambahkan gaya pengguna",
-      "editTitle": "Edit gaya pengguna",
-      "nameLabel": "Nama",
-      "namePlaceholder": "Gaya saya",
-      "validation": {
-        "css": "CSS tidak boleh kosong"
-      },
-      "deleteConfirm": "Hapus gaya kustom ini?",
-      "copyCss": "Salin CSS",
-      "cssCopied": "CSS disalin",
-      "copyFailed": "Gagal menyalin CSS",
-      "importFailed": "Gagal mengimpor CSS",
-      "scripts": {
-        "label": "Skrip kustom",
-        "empty": "Belum ada skrip kustom.",
-        "add": "Tambah skrip",
-        "addTitle": "Tambah skrip pengguna",
-        "editTitle": "Edit skrip pengguna",
-        "namePlaceholder": "Skrip saya",
-        "run": "Jalankan",
-        "runComplete": "Skrip dijalankan",
-        "runFailed": "Skrip gagal dijalankan",
-        "import": "Impor",
-        "importFailed": "Gagal mengimpor skrip",
-        "pinToHeader": "Sematkan ke toolbar",
-        "pinToHeaderHint": "Tampilkan skrip ini sebagai aksi toolbar.",
-        "pinnedToHeader": "Disematkan ke toolbar",
-        "deleteConfirm": "Hapus skrip kustom ini?",
-        "noActiveTab": "Tidak ada webview aktif",
-        "validation": {
-          "js": "JavaScript tidak boleh kosong"
-        },
-        "runAtStart": "Jalankan saat dokumen dimulai",
-        "runAtStartHint": "Jalankan sebelum DOM dibangun, bukan setelah DOMContentLoaded.",
-        "runAtStartDesktopHint": "Belum tersedia di desktop; skrip berjalan setelah DOM siap.",
-        "runAtStartBadge": "Berjalan saat dokumen dimulai"
-      }
-    },
-    "language": {
-      "label": "Bahasa",
-      "system": "Sistem",
-      "hint": "Pilih bahasa atau ikuti bahasa sistem."
-    },
-    "headerPosition": {
-      "label": "Posisi toolbar",
-      "top": "Atas",
-      "bottom": "Bawah"
-    },
-    "showHomeButtonInHeader": "Tampilkan tombol Beranda di toolbar",
-    "showBackButtonInHeader": "Tampilkan tombol Kembali di toolbar",
-    "showForwardButtonInHeader": "Tampilkan tombol Maju di toolbar",
-    "blocklist": {
-      "label": "Daftar blokir",
-      "hint": "Sembunyikan video YouTube berdasarkan channel atau kata kunci judul.",
-      "channels": "Channel",
-      "keywords": "Kata kunci",
-      "channelPlaceholder": "Nama channel, handle, atau URL",
-      "keywordPlaceholder": "Kata kunci judul",
-      "emptyChannels": "Belum ada channel yang diblokir.",
-      "emptyKeywords": "Belum ada kata kunci yang diblokir.",
-      "add": "Tambah",
-      "channelsNote": "Channel dicocokkan secara persis berdasarkan nama, handle, atau ID channel.",
-      "keywordsNote": "Kata kunci dicocokkan berdasarkan kemunculan (pencarian substring dalam judul)."
-    },
-    "autoHideSidebar": "Sembunyikan bilah samping secara otomatis dan tampilkan saat kursor diarahkan",
-    "showDislikes": "Tampilkan tidak suka",
-    "showOriginalVideoTitle": "Tampilkan judul video asli",
-    "preferencesContent": "Konten",
-    "preferencesPlayback": "Pemutaran & tampilan",
-    "preferencesGeneral": "Umum",
-    "pullToRefresh": "Tarik untuk menyegarkan",
-    "showReloadButtonInHeader": "Tampilkan tombol Muat Ulang di bilah alat",
-    "zoom": {
-      "label": "Perbesaran teks",
-      "defaultLabel": "Perbesaran teks",
-      "defaultHint": "Sesuaikan ukuran teks pada halaman web YouTube."
-    },
-    "proxy": {
-      "label": "Proksi",
-      "enabled": "Aktifkan proksi",
-      "type": "Jenis proksi",
-      "host": "Host proksi",
-      "port": "Port proksi",
-      "hostPlaceholder": "mis. 127.0.0.1 atau proxy.example.com",
-      "portPlaceholder": "mis. 1080"
-    },
-    "preferencesDistractionFree": "Bebas gangguan",
-    "toolbar": "Bilah alat",
-    "toolbarButtons": "Tombol bilah alat",
-    "showHistoryButtonInHeader": "Tampilkan tombol Riwayat di bilah alat",
-    "doubleTapToToggleHeader": "Ketuk dua kali halaman untuk menyembunyikan atau menampilkan bilah alat",
-    "translation": {
-      "enable": "Terjemahkan komentar",
-      "hint": "Tampilkan tombol terjemahkan pada komentar untuk menerjemahkannya di perangkat Anda.",
-      "targetLanguage": "Terjemahkan ke",
-      "appLanguage": "Aplikasi",
-      "systemLanguage": "Sistem",
-      "notSelected": "Pilih bahasa",
-      "chooseLanguage": "Pilih bahasa terjemahan terlebih dahulu",
-      "loading": "Menerjemahkan…",
-      "copy": "Salin terjemahan",
-      "copySource": "Salin sumber",
-      "pin": "Sematkan terjemahan",
-      "unpin": "Lepaskan sematan terjemahan",
-      "failed": "Tidak dapat menerjemahkan teks ini",
-      "unsupported": "Pasangan bahasa ini tidak tersedia di perangkat ini"
-    },
-    "systemCaptionStyle": {
-      "label": "Gunakan gaya takarir sistem",
-      "hint": "Menerapkan warna takarir, latar belakang, dan ukuran teks Android ke takarir YouTube.",
-      "openSystemSettings": "Pengaturan takarir sistem"
-    },
-    "replaceWatchNavigation": "Kembali melewati video yang sudah ditonton",
-    "importSettings": "Impor pengaturan",
-    "importSettingsDescription": "Pulihkan pengaturan dari file pengaturan NouTube",
-    "importSettingsConfirm": "Ini akan menggantikan pengaturan, daftar blokir, gaya pengguna, dan skrip kustom Anda saat ini. Lanjutkan?",
-    "importSettingsWithScriptsConfirm": "File ini berisi {{count}} skrip kustom yang diaktifkan, yang dapat menjalankan kode di dalam YouTube. Lanjutkan hanya jika Anda memercayai file ini. Pengaturan, daftar blokir, gaya pengguna, dan skrip kustom Anda saat ini akan diganti.",
-    "importSettingsDone": "Diimpor: {{sections}}",
-    "exportSettings": "Ekspor pengaturan",
-    "exportSettingsDescription": "Simpan pengaturan, daftar blokir, gaya pengguna, dan skrip kustom sebagai file JSON",
-    "groupYouTube": "YouTube",
-    "groupNouTube": "NouTube",
-    "preferencesComments": "Komentar",
-    "sidebar": "Bilah samping",
-    "preferencesYouTubeHint": "Preferensi YouTube",
-    "preferencesNouTubeHint": "Preferensi NouTube",
-    "showSleepTimerButtonInHeader": "Tampilkan tombol timer tidur di toolbar",
-    "showLibraryButtonInHeader": "Tampilkan tombol Library di toolbar",
-    "showStarButtonInHeader": "Tampilkan tombol favorit di toolbar",
-    "mediaNotificationButtons": "Tombol notifikasi media",
-    "showMediaNotificationPrevButton": "Tampilkan tombol Sebelumnya",
-    "showMediaNotificationNextButton": "Tampilkan tombol Berikutnya",
-    "showMediaNotificationRewindButton": "Tampilkan tombol Mundur",
-    "showMediaNotificationForwardButton": "Tampilkan tombol Maju",
-    "showMediaNotificationSpeedButton": "Tampilkan tombol kecepatan pemutaran",
-    "showMediaNotificationCloseButton": "Tampilkan tombol Tutup",
-    "mediaNotificationButtonsHint": "Android menampilkan paling banyak empat tombol ini di samping tombol putar, sesuai urutan yang tercantum di sini. Anda telah mengaktifkan {{selected}}.",
-    "miniPlayerHint": "Saat meninggalkan video, video akan tetap diputar di sudut halaman.",
-    "pictureInPicture": "Picture-in-picture",
-    "pictureInPictureHint": "Tetap putar video dalam jendela mengambang saat Anda keluar dari aplikasi.",
-    "blockAds": {
-      "label": "Blokir iklan",
-      "hint": "Nonaktifkan untuk mengizinkan iklan YouTube tampil dan mendukung kreator."
-    },
-    "dynamicColor": {
-      "label": "Warna dinamis",
-      "hint": "Gunakan palet warna sistem Anda."
-    }
-  },
-  "sync": {
-    "label": "Sinkronisasi",
-    "hint": "Sinkronkan bookmark di ponsel dan komputer Anda sebagai pengguna premium.",
-    "currentPlan": "Paket saat ini",
-    "managePlan": "Kelola paket",
-    "freePlan": "Gratis",
-    "deleteAccount": "Hapus akun",
-    "buy": "Berlangganan melalui App Store",
-    "restore": "Pulihkan pembelian",
-    "manageIos": "Kelola di App Store",
-    "purchaseTitle": "Tautkan langganan",
-    "purchaseConfirm": "Langganan ini akan ditautkan ke {{email}} dan membuka fitur sinkronisasi di mana pun Anda masuk ke akun NouTube ini.",
-    "priceLoading": "Memuat harga App Store...",
-    "purchasePending": "Pembelian menunggu persetujuan. Sinkronisasi akan terbuka setelah disetujui.",
-    "productUnavailable": "Produk App Store belum tersedia.",
-    "noPurchaseToRestore": "Tidak ditemukan pembelian NouTube Sync untuk dipulihkan.",
-    "activeViaIos": "Aktif melalui App Store",
-    "signOutSwitch": "Keluar dan ganti akun",
-    "expiresAt": "Diperpanjang atau berakhir: {{value}}",
-    "legalNotice": "Langganan diperpanjang secara otomatis kecuali dibatalkan. Dengan berlangganan, Anda menyetujui Ketentuan Penggunaan (EULA) dan Kebijakan Privasi.",
-    "termsOfUse": "Ketentuan Penggunaan (EULA)",
-    "privacyPolicy": "Kebijakan Privasi"
+    "donate": "Donasi",
+    "updates": "Pembaruan",
+    "hint": "Info versi, pembaruan, kode sumber, dan tautan dukungan."
   },
   "changelog": {
     "label": "Log perubahan",
@@ -359,6 +18,117 @@
     "empty": "Catatan rilis tidak ditemukan.",
     "current": "Saat ini",
     "noNotes": "Tidak ada catatan rilis yang disediakan untuk versi ini."
+  },
+  "buttons": {
+    "clear": "Hapus",
+    "clearAll": "Hapus semua",
+    "import": "Impor",
+    "export": "Ekspor",
+    "open": "Buka",
+    "cancel": "Batal",
+    "confirm": "Konfirmasi",
+    "openUrl": "Buka URL",
+    "move": "Pindah",
+    "undo": "Batalkan",
+    "save": "Simpan",
+    "remove": "Hapus",
+    "unsubscribe": "Berhenti berlangganan",
+    "signOut": "Keluar",
+    "next": "Berikutnya",
+    "show": "Tampilkan",
+    "download": "Unduh",
+    "browse": "Telusuri",
+    "updateYtDlp": "Perbarui yt-dlp",
+    "updating": "Memperbarui...",
+    "ytDlpUpdated": "yt-dlp sudah versi terbaru",
+    "retry": "Coba lagi"
+  },
+  "library": {
+    "videos": "Video",
+    "channels": "Channel",
+    "playlists": "Playlist",
+    "songs": "Lagu",
+    "artists": "Artis"
+  },
+  "menus": {
+    "openInNewTab": "Buka di Tab Baru",
+    "edit": "Sunting",
+    "moveTo": "Pindahkan ke…",
+    "star": "Tambahkan ke favorit",
+    "unstar": "Hapus dari favorit",
+    "download": "Unduh",
+    "remove": "Hapus",
+    "unsubscribe": "Berhenti berlangganan",
+    "reload": "Muat ulang",
+    "share": "Bagikan",
+    "pip": "Gambar dalam Gambar",
+    "duplicateTab": "Duplikasi Tab",
+    "close": "Tutup",
+    "tools": "Alat",
+    "desktop": "Situs desktop",
+    "on": "Aktif",
+    "off": "Nonaktif"
+  },
+  "bookmarks": {
+    "removed": "Bookmark dihapus",
+    "moved": "Dipindahkan ke {{folder}}",
+    "movedToRoot": "Dipindahkan keluar dari folder"
+  },
+  "folders": {
+    "removed": "Folder {{name}} dihapus"
+  },
+  "history": {
+    "cleared": "Riwayat dihapus"
+  },
+  "modals": {
+    "editBookmark": "Sunting markah",
+    "title": "Judul",
+    "folder": "Folder",
+    "noFolder": "Tidak ada folder",
+    "feeds": "Feed",
+    "history": "Riwayat",
+    "queue": "Antrean",
+    "downloadVideo": "Unduh video",
+    "downloadsFolder": "Folder unduhan",
+    "useDownloadsFolder": "Gunakan folder Unduhan",
+    "failedToSelectFolder": "Gagal memilih folder. Silakan coba lagi.",
+    "downloadUseCookies": "Gunakan cookie saya",
+    "downloadUseCookiesHint": "Diperlukan untuk video yang dibatasi usia, khusus anggota, atau privat. Dapat membuat Anda keluar dari YouTube, dan menggunakan akun dengan cara ini berisiko ditandai.",
+    "activeDownloads": "Unduhan Aktif",
+    "downloadHistory": "Riwayat Unduhan",
+    "starting": "Memulai...",
+    "downloadComplete": "Unduhan selesai",
+    "downloadIosHint": "Mengunduh satu file MP4 jika tersedia. Hanya unduh video yang Anda miliki izin untuk menyimpannya.",
+    "exportDownload": "Ekspor",
+    "downloadFailed": "Unduhan gagal",
+    "downloadErrorBlocked": "YouTube menolak unduhan ini. Diperlukan token yang belum dapat dihasilkan yt-dlp, sehingga video ini tidak dapat diunduh untuk saat ini — sebagian besar video lain masih berfungsi.",
+    "downloadErrorSignIn": "YouTube memerlukan sesi yang masuk untuk video ini. Aktifkan \"Gunakan cookie saya\" dan coba lagi.",
+    "downloadErrorSignInIos": "YouTube memerlukan sesi masuk untuk video ini, yang tidak didukung di iOS.",
+    "downloadErrorFormat": "Format tersebut tidak lagi tersedia. Muat ulang format dan pilih yang lain.",
+    "downloadErrorFormatIos": "Tidak ada format progressive MP4 yang kompatibel untuk video ini.",
+    "downloadErrorUnavailable": "Video ini tidak tersedia.",
+    "downloadErrorNetwork": "Tidak dapat menjangkau YouTube. Periksa koneksi Anda dan coba lagi.",
+    "failedToLoadFormats": "Gagal memuat format",
+    "showAllFormats": "Tampilkan semua format",
+    "showFewerFormats": "Tampilkan lebih sedikit format",
+    "pinnedFormat": "Disematkan",
+    "pinFormat": "Sematkan sebagai format default",
+    "unpinFormat": "Lepaskan sematan format default",
+    "playbackSpeed": "Kecepatan pemutaran",
+    "playbackQuality": "Kualitas pemutaran",
+    "sharePageUrl": "URL Halaman",
+    "shareVideoUrl": "URL Video",
+    "shareIncludePosition": "Sertakan posisi saat ini",
+    "ungrouped": "Tidak dikelompokkan"
+  },
+  "update": {
+    "check": "Periksa pembaruan",
+    "checkHint": "Lihat apakah versi yang lebih baru tersedia",
+    "upToDate": "Anda sudah menggunakan versi terbaru",
+    "downloading": "Mengunduh pembaruan v{{version}}…",
+    "error": "Gagal memeriksa pembaruan",
+    "downloadedTitle": "Pembaruan siap",
+    "downloadedHint": "Versi {{version}} telah diunduh. Mulai ulang sekarang untuk memasang?"
   },
   "sleepTimer": {
     "label": "Pengatur waktu tidur",
@@ -379,6 +149,12 @@
     "expiredToast": "Pengatur waktu tidur berakhir"
   },
   "feeds": {
+    "notificationTitle": "Video baru di feed Anda",
+    "communityPost": "Postingan komunitas",
+    "notificationSummary_one": "{{count}} video baru dari {{channels}} channel",
+    "notificationSummary_other": "{{count}} video baru dari {{channels}} channel",
+    "notificationBody_one": "{{count}} video baru dari {{channel}}",
+    "notificationBody_other": "{{count}} video baru dari {{channel}}",
     "updates": "Pembaruan",
     "manage": "Kelola",
     "sortLastVideo": "Video terakhir",
@@ -415,6 +191,285 @@
     "removeTitle": "Hapus {{title}}?",
     "removeMessage": "Ini akan menghapus channel dari Pustaka dan membersihkan video feed-nya."
   },
+  "settings": {
+    "label": "Pengaturan",
+    "hubHint": "Pemutaran, sinkronisasi, impor, dan alat webview di satu tempat.",
+    "preferences": "Preferensi",
+    "preferencesContent": "Konten",
+    "preferencesDistractionFree": "Bebas gangguan",
+    "preferencesPlayback": "Pemutaran & tampilan",
+    "preferencesGeneral": "Umum",
+    "zoom": {
+      "label": "Perbesaran teks",
+      "defaultLabel": "Perbesaran teks",
+      "defaultHint": "Sesuaikan ukuran teks pada halaman web YouTube."
+    },
+    "appearance": "Tampilan",
+    "appearanceHint": "Bilah alat, bahasa, dan tema.",
+    "tools": "Alat",
+    "toolsHint": "Kelola lingkungan webview dan alat lainnya.",
+    "transfer": "Impor & ekspor",
+    "transferHint": "Masukkan bookmark atau bawa bookmark Anda.",
+    "syncHintShort": "Akun, paket, dan sinkronisasi perangkat.",
+    "restoreOnStart": "Pulihkan sesi terakhir saat memulai",
+    "pullToRefresh": "Tarik untuk menyegarkan",
+    "proxy": {
+      "label": "Proksi",
+      "enabled": "Aktifkan proksi",
+      "type": "Jenis proksi",
+      "host": "Host proksi",
+      "port": "Port proksi",
+      "hostPlaceholder": "mis. 127.0.0.1 atau proxy.example.com",
+      "portPlaceholder": "mis. 1080",
+      "username": "Nama pengguna",
+      "password": "Kata sandi",
+      "credentialsHint": "Opsional. Perubahan diterapkan sesaat setelah Anda berhenti mengetik. Kredensial tetap berada di perangkat ini dan dikecualikan dari pencadangan serta sinkronisasi. Saat autentikasi diaktifkan, aplikasi lain di perangkat ini dapat menggunakan relai proksi lokal.",
+      "applyFailed": "Gagal menerapkan pengaturan proksi.",
+      "credentialsHintIos": "Opsional. Perubahan diterapkan sesaat setelah Anda berhenti mengetik. Kredensial tetap berada di perangkat ini dan dikecualikan dari pencadangan serta sinkronisasi.",
+      "iosRequires17": "Di iOS 16, proksi HTTP hanya dapat digunakan untuk feed. Proksi penjelajahan, SOCKS, dan autentikasi memerlukan iOS 17 atau versi lebih baru."
+    },
+    "discord": {
+      "label": "Discord",
+      "enabled": "Tampilkan yang sedang diputar di Discord",
+      "hint": "Masuk dengan akun Discord Anda dan menyetel video atau lagu yang sedang Anda putar sebagai aktivitas Anda. Discord tidak mendukung ini secara resmi.",
+      "login": "Masuk ke Discord",
+      "logout": "Keluar dari Discord"
+    },
+    "autoHideHeader": "Sembunyikan dan tampilkan toolbar berdasarkan arah gulir",
+    "autoHideSidebar": "Sembunyikan bilah samping secara otomatis dan tampilkan saat kursor diarahkan",
+    "hideToolbarWhenScrolled": "Sembunyikan toolbar saat halaman tidak berada di atas",
+    "toolbar": "Bilah alat",
+    "headerPosition": {
+      "label": "Posisi toolbar",
+      "top": "Atas",
+      "bottom": "Bawah"
+    },
+    "toolbarButtons": "Tombol bilah alat",
+    "toolbarButton": {
+      "library": "Koleksi",
+      "back": "Kembali",
+      "forward": "Maju",
+      "home": "Beranda",
+      "switchHome": "YouTube / YouTube Music",
+      "speed": "Kecepatan pemutaran",
+      "quality": "Kualitas video",
+      "sleepTimer": "Pengatur waktu tidur",
+      "queue": "Antrean",
+      "scripts": "Skrip yang disematkan",
+      "moveUp": "Pindah ke atas",
+      "moveDown": "Pindah ke bawah"
+    },
+    "showHomeButtonInHeader": "Tampilkan tombol Beranda di toolbar",
+    "showBackButtonInHeader": "Tampilkan tombol Kembali di toolbar",
+    "showForwardButtonInHeader": "Tampilkan tombol Maju di toolbar",
+    "showReloadButtonInHeader": "Tampilkan tombol Muat Ulang di bilah alat",
+    "showHistoryButtonInHeader": "Tampilkan tombol Riwayat di bilah alat",
+    "showSleepTimerButtonInHeader": "Tampilkan tombol timer tidur di toolbar",
+    "showLibraryButtonInHeader": "Tampilkan tombol Library di toolbar",
+    "showStarButtonInHeader": "Tampilkan tombol favorit di toolbar",
+    "mediaNotificationButtons": "Tombol notifikasi media",
+    "showMediaNotificationPrevButton": "Tampilkan tombol Sebelumnya",
+    "showMediaNotificationNextButton": "Tampilkan tombol Berikutnya",
+    "showMediaNotificationRewindButton": "Tampilkan tombol Mundur",
+    "showMediaNotificationForwardButton": "Tampilkan tombol Maju",
+    "showMediaNotificationSpeedButton": "Tampilkan tombol kecepatan pemutaran",
+    "showMediaNotificationCloseButton": "Tampilkan tombol Tutup",
+    "mediaNotificationButtonsHint": "Android menampilkan paling banyak empat tombol ini di samping tombol putar, sesuai urutan yang tercantum di sini. Anda telah mengaktifkan {{selected}}.",
+    "doubleTapToToggleHeader": "Ketuk dua kali halaman untuk menyembunyikan atau menampilkan bilah alat",
+    "translation": {
+      "enable": "Terjemahkan komentar",
+      "hint": "Tampilkan tombol terjemahkan pada komentar untuk menerjemahkannya di perangkat Anda.",
+      "targetLanguage": "Terjemahkan ke",
+      "appLanguage": "Aplikasi",
+      "systemLanguage": "Sistem",
+      "notSelected": "Pilih bahasa",
+      "chooseLanguage": "Pilih bahasa terjemahan terlebih dahulu",
+      "loading": "Menerjemahkan…",
+      "copy": "Salin terjemahan",
+      "copySource": "Salin sumber",
+      "pin": "Sematkan terjemahan",
+      "unpin": "Lepaskan sematan terjemahan",
+      "failed": "Tidak dapat menerjemahkan teks ini",
+      "unsupported": "Pasangan bahasa ini tidak tersedia di perangkat ini"
+    },
+    "hideShorts": "Sembunyikan Shorts di linimasa",
+    "hideShortsInNavbar": "Sembunyikan Shorts di navbar",
+    "hideMixPlaylist": "Sembunyikan playlist mix",
+    "miniPlayer": "Pemutar mini",
+    "miniPlayerHint": "Saat meninggalkan video, video akan tetap diputar di sudut halaman.",
+    "pictureInPicture": "Picture-in-picture",
+    "pictureInPictureHint": "Tetap putar video dalam jendela mengambang saat Anda keluar dari aplikasi.",
+    "preferH264": "Utamakan H.264 (blokir VP9/AV1)",
+    "disableAutoplay": "Nonaktifkan putar otomatis",
+    "disableAutoplayHint": "Biarkan tombol Putar Otomatis YouTube nonaktif untuk menghentikan rekomendasi video berikutnya. Antrean dan playlist akan terus diputar.",
+    "showDislikes": "Tampilkan tidak suka",
+    "showOriginalVideoTitle": "Tampilkan judul video asli",
+    "systemCaptionStyle": {
+      "label": "Gunakan gaya takarir sistem",
+      "hint": "Menerapkan warna takarir, latar belakang, dan ukuran teks Android ke takarir YouTube.",
+      "openSystemSettings": "Pengaturan takarir sistem"
+    },
+    "blockAds": {
+      "label": "Blokir iklan",
+      "hint": "Nonaktifkan untuk mengizinkan iklan YouTube tampil dan mendukung kreator."
+    },
+    "clickbaitThumbnail": {
+      "label": "Hindari thumbnail clickbait",
+      "hint": "Ganti thumbnail kreator dengan frame video yang dibuat otomatis",
+      "optionDefault": "Default",
+      "optionFrame": "Bingkai {{n}}"
+    },
+    "blocklist": {
+      "label": "Daftar blokir",
+      "hint": "Sembunyikan video YouTube berdasarkan channel atau kata kunci judul.",
+      "channels": "Channel",
+      "keywords": "Kata kunci",
+      "channelPlaceholder": "Nama channel, handle, atau URL",
+      "keywordPlaceholder": "Kata kunci judul",
+      "emptyChannels": "Belum ada channel yang diblokir.",
+      "emptyKeywords": "Belum ada kata kunci yang diblokir.",
+      "add": "Tambah",
+      "channelsNote": "Channel dicocokkan secara persis berdasarkan nama, handle, atau ID channel.",
+      "keywordsNote": "Kata kunci dicocokkan berdasarkan kemunculan (pencarian substring dalam judul)."
+    },
+    "userStyles": {
+      "label": "Gaya & Skrip Pengguna",
+      "hint": "CSS dan skrip pengguna khusus Anda yang spesifik untuk situs.",
+      "builtin": {
+        "hideShortsInNavbar": {
+          "label": "Sembunyikan Shorts di navbar"
+        },
+        "hideMixPlaylist": {
+          "label": "Sembunyikan playlist mix"
+        },
+        "hideCommunityPosts": {
+          "label": "Sembunyikan postingan komunitas"
+        },
+        "hideAskButton": {
+          "label": "Sembunyikan tombol Ask Gemini"
+        },
+        "hideHomeFeed": {
+          "label": "Sembunyikan beranda umpan"
+        },
+        "hideRelatedVideos": {
+          "label": "Sembunyikan video terkait"
+        },
+        "hideEndScreens": {
+          "label": "Sembunyikan layar akhir"
+        },
+        "hideComments": {
+          "label": "Sembunyikan komentar"
+        },
+        "label": "Gaya bawaan"
+      },
+      "custom": {
+        "label": "Gaya kustom",
+        "empty": "Belum ada gaya kustom."
+      },
+      "add": "Tambah gaya",
+      "addTitle": "Tambahkan gaya pengguna",
+      "editTitle": "Edit gaya pengguna",
+      "nameLabel": "Nama",
+      "namePlaceholder": "Gaya saya",
+      "validation": {
+        "css": "CSS tidak boleh kosong"
+      },
+      "deleteConfirm": "Hapus gaya kustom ini?",
+      "importFailed": "Gagal mengimpor CSS",
+      "scripts": {
+        "label": "Skrip kustom",
+        "empty": "Belum ada skrip kustom.",
+        "add": "Tambah skrip",
+        "addTitle": "Tambah skrip pengguna",
+        "editTitle": "Edit skrip pengguna",
+        "namePlaceholder": "Skrip saya",
+        "run": "Jalankan",
+        "runComplete": "Skrip dijalankan",
+        "runFailed": "Skrip gagal dijalankan",
+        "import": "Impor",
+        "importFailed": "Gagal mengimpor skrip",
+        "pinToHeader": "Sematkan ke toolbar",
+        "pinToHeaderHint": "Tampilkan skrip ini sebagai aksi toolbar.",
+        "pinnedToHeader": "Disematkan ke toolbar",
+        "runAtStart": "Jalankan saat dokumen dimulai",
+        "runAtStartHint": "Jalankan sebelum DOM dibangun, bukan setelah DOMContentLoaded.",
+        "runAtStartDesktopHint": "Belum tersedia di desktop; skrip berjalan setelah DOM siap.",
+        "runAtStartBadge": "Berjalan saat dokumen dimulai",
+        "deleteConfirm": "Hapus skrip kustom ini?",
+        "noActiveTab": "Tidak ada webview aktif",
+        "validation": {
+          "js": "JavaScript tidak boleh kosong"
+        }
+      },
+      "copyCss": "Salin CSS",
+      "cssCopied": "CSS disalin",
+      "copyFailed": "Gagal menyalin CSS"
+    },
+    "channelsFeed": "Feed channel",
+    "feedPosts": "Postingan komunitas di feed",
+    "feedPostsDescription": "Periksa juga tab Postingan dari setiap channel yang disimpan. Menyegarkan feed menggunakan lebih banyak data.",
+    "feedNotifications": "Notifikasi video baru di feed",
+    "feedNotificationsDescription": "Periksa channel yang disimpan di latar belakang. Pengiriman mungkin tertunda oleh sistem. Menutup paksa aplikasi akan menghentikan pemeriksaan hingga Anda membukanya kembali.",
+    "feedNotificationsUnavailable": "Izinkan notifikasi dan aktivitas latar belakang di pengaturan sistem untuk mengaktifkan peringatan feed.",
+    "feedNotificationsError": "Gagal mengaktifkan notifikasi feed. Silakan coba lagi.",
+    "watchHistory": "Riwayat tontonan",
+    "replaceWatchNavigation": "Kembali melewati video yang sudah ditonton",
+    "forceLandscape": "Paksa orientasi lanskap",
+    "forceLandscapeDescription": "Pertahankan aplikasi dalam mode lanskap di ponsel, bahkan saat putar otomatis nonaktif. Android mungkin mengabaikan ini pada tablet dan perangkat lipat yang terbuka.",
+    "theme": {
+      "label": "Tema",
+      "system": "Sistem",
+      "dark": "Gelap",
+      "light": "Terang",
+      "hint": "Berlaku untuk aplikasi dan YouTube. Mulai ulang secara manual jika perubahan tidak terlihat di webview."
+    },
+    "dynamicColor": {
+      "label": "Warna dinamis",
+      "hint": "Gunakan palet warna sistem Anda."
+    },
+    "language": {
+      "label": "Bahasa",
+      "system": "Sistem",
+      "hint": "Pilih bahasa atau ikuti bahasa sistem."
+    },
+    "login": {
+      "label": "Coba ini jika tidak bisa login dari webview",
+      "button": "Login YouTube"
+    },
+    "openUrlLabel": "Buka URL yang didukung secara langsung",
+    "webview": {
+      "clearLabel": "Hapus data webview"
+    },
+    "userAgent": {
+      "title": "User agent kustom",
+      "default": "User agent default"
+    },
+    "importList": "Impor daftar tautan",
+    "importTakeout": "Impor dari YouTube Takeout",
+    "exportLabel": "Ekspor bookmark ke file CSV",
+    "importSettings": "Impor pengaturan",
+    "importSettingsDescription": "Pulihkan pengaturan dari file pengaturan NouTube",
+    "importSettingsConfirm": "Ini akan menggantikan pengaturan, daftar blokir, gaya pengguna, dan skrip kustom Anda saat ini. Lanjutkan?",
+    "importSettingsWithScriptsConfirm": "File ini berisi {{count}} skrip kustom yang diaktifkan, yang dapat menjalankan kode di dalam YouTube. Lanjutkan hanya jika Anda memercayai file ini. Pengaturan, daftar blokir, gaya pengguna, dan skrip kustom Anda saat ini akan diganti.",
+    "importSettingsDone": "Diimpor: {{sections}}",
+    "exportSettings": "Ekspor pengaturan",
+    "exportSettingsDescription": "Simpan pengaturan, daftar blokir, gaya pengguna, dan skrip kustom sebagai file JSON",
+    "injectCookie": "Sisipkan cookie jika tidak bisa login dari webview",
+    "injectCookieTitle": "Sisipkan cookie autentikasi ke dalam webview",
+    "injectCookieHint": "Salin nilai header Cookie dari browser PC Anda. Ini adalah solusi sementara saat Anda tidak bisa login dengan email/kata sandi.",
+    "googleLoginCookieHint": "Login Google sering kali tidak berfungsi di webview. Anda mungkin perlu memasukkan cookie dari browser tempat Anda sudah masuk.",
+    "cookieFaq": "Cara memasukkan cookie",
+    "injectCookieAction": "Masukkan cookie",
+    "groupYouTube": "YouTube",
+    "groupNouTube": "NouTube",
+    "preferencesComments": "Komentar",
+    "sidebar": "Bilah samping",
+    "preferencesYouTubeHint": "Preferensi YouTube",
+    "preferencesNouTubeHint": "Preferensi NouTube",
+    "general": "Umum",
+    "generalHint": "Default pemutaran, tampilan, alat, dan transfer data.",
+    "preferencesHint": "Perilaku pemutaran, feed, dan riwayat."
+  },
   "native": {
     "format_bestQuality": "Kualitas terbaik",
     "format_bestQualityDesc": "Hingga video + audio {{height}}p",
@@ -427,25 +482,42 @@
     "download_complete": "Unduhan selesai",
     "download_failed": "Unduhan gagal"
   },
-  "update": {
-    "check": "Periksa pembaruan",
-    "checkHint": "Lihat apakah versi yang lebih baru tersedia",
-    "upToDate": "Anda sudah menggunakan versi terbaru",
-    "downloading": "Mengunduh pembaruan v{{version}}…",
-    "error": "Gagal memeriksa pembaruan",
-    "downloadedTitle": "Pembaruan siap",
-    "downloadedHint": "Versi {{version}} telah diunduh. Mulai ulang sekarang untuk memasang?"
-  },
-  "bookmarks": {
-    "removed": "Bookmark dihapus",
-    "moved": "Dipindahkan ke {{folder}}",
-    "movedToRoot": "Dipindahkan keluar dari folder"
-  },
-  "folders": {
-    "removed": "Folder {{name}} dihapus"
-  },
-  "history": {
-    "cleared": "Riwayat dihapus"
+  "sync": {
+    "label": "Sinkronisasi",
+    "hint": "Sinkronkan bookmark di ponsel dan komputer Anda sebagai pengguna premium.",
+    "currentPlan": "Paket saat ini",
+    "managePlan": "Kelola paket",
+    "freePlan": "Gratis",
+    "deleteAccount": "Hapus akun",
+    "buy": "Berlangganan melalui App Store",
+    "restore": "Pulihkan pembelian",
+    "manageIos": "Kelola di App Store",
+    "purchaseTitle": "Tautkan langganan",
+    "purchaseConfirm": "Langganan ini akan ditautkan ke {{email}} dan membuka fitur sinkronisasi di mana pun Anda masuk ke akun NouTube ini.",
+    "priceLoading": "Memuat harga App Store...",
+    "purchasePending": "Pembelian menunggu persetujuan. Sinkronisasi akan terbuka setelah disetujui.",
+    "productUnavailable": "Produk App Store belum tersedia.",
+    "noPurchaseToRestore": "Tidak ditemukan pembelian NouTube Sync untuk dipulihkan.",
+    "activeViaIos": "Aktif melalui App Store",
+    "signOutSwitch": "Keluar dan ganti akun",
+    "expiresAt": "Diperpanjang atau berakhir: {{value}}",
+    "legalNotice": "Langganan diperpanjang secara otomatis kecuali dibatalkan. Dengan berlangganan, Anda menyetujui Ketentuan Penggunaan (EULA) dan Kebijakan Privasi.",
+    "termsOfUse": "Ketentuan Penggunaan (EULA)",
+    "privacyPolicy": "Kebijakan Privasi",
+    "accountChoiceTitle": "Data dari akun lain",
+    "accountChoiceMessage": "Bookmark, folder, pengaturan, dan gaya di perangkat ini disinkronkan dengan akun NouTube lain. Sinkronisasi dijeda hingga Anda memilih tindakan yang akan dilakukan.",
+    "accountChoiceUseAccount": "Gunakan data akun ini",
+    "accountChoiceMerge": "Gabungkan perangkat ini ke akun",
+    "accountChoiceLater": "Nanti",
+    "accountChoiceHint": "Menggunakan data akun ini akan menggantikan data yang ada di perangkat ini. Menggabungkan akan menambahkan apa yang hanya ada di perangkat ini ke akun. Dalam kedua opsi, cadangan perangkat ini akan disimpan terlebih dahulu.",
+    "accountChoiceToast": "Sinkronisasi dijeda: perangkat ini memiliki data dari akun lain. Pilih tindakan di Pengaturan › Sinkronisasi.",
+    "accountChoiceFailed": "Gagal mengalihkan data ke akun ini: {{message}}",
+    "exportSwitchBackup": "Ekspor data sebelum pengalihan",
+    "exportSwitchBackupHint": "Disimpan {{date}}. Menyimpan bookmark sebagai CSV dan pengaturan sebagai file cadangan, untuk diimpor di Pengaturan.",
+    "mergeBackupHint": "Perangkat lain mengubah beberapa hal yang sama seperti perangkat ini, dan perubahannya dipertahankan. Anda dapat mengembalikan apa yang dimiliki perangkat ini sebelumnya.",
+    "restoreMergeBackup": "Pulihkan {{name}} dari {{date}}",
+    "backupSettings": "pengaturan",
+    "backupUserStyles": "gaya dan skrip"
   },
   "pageLoadError": {
     "title": "Tidak dapat memuat halaman ini",
@@ -469,5 +541,26 @@
     "openYouTube": "Buka YouTube",
     "openYouTubeMusic": "Buka YouTube Music",
     "saveCurrentPage": "Simpan halaman saat ini"
+  },
+  "shortcuts": {
+    "title": "Pintasan keyboard",
+    "hint": "Pintasan huruf diabaikan saat mengetik di kolom teks.",
+    "newTab": "Tab baru",
+    "reopenClosedTab": "Buka kembali tab yang ditutup",
+    "closeTab": "Tutup tab",
+    "selectTab": "Beralih ke tab 1-9",
+    "library": "Koleksi",
+    "history": "Histori",
+    "openUrl": "Buka URL",
+    "download": "Unduh",
+    "settings": "Pengaturan",
+    "shortcuts": "Pintasan keyboard",
+    "closeModal": "Tutup dialog atau panel"
+  },
+  "taskbar": {
+    "previous": "Sebelumnya",
+    "play": "Putar",
+    "pause": "Jeda",
+    "next": "Berikutnya"
   }
 }

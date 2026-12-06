@@ -1,13 +1,13 @@
 {
   "about": {
+    "help": "Допомога",
+    "faq": "ЧаПи",
+    "faqHint": "Відповіді на найчастіші питання",
     "label": "Про програму",
     "code": "Початковий код",
     "donate": "Пожертвувати",
     "updates": "Оновлення",
-    "hint": "Інформація про версію, оновлення, початковий код, та підтримка.",
-    "help": "Допомога",
-    "faq": "ЧаПи",
-    "faqHint": "Відповіді на найчастіші питання"
+    "hint": "Інформація про версію, оновлення, початковий код, та підтримка."
   },
   "changelog": {
     "label": "Зміни",
@@ -26,7 +26,10 @@
     "export": "Експортувати",
     "open": "Відкрити",
     "cancel": "Відмінити",
+    "confirm": "Підтвердити",
     "openUrl": "Відкрити URL",
+    "move": "Перемістити",
+    "undo": "Відмінити",
     "save": "Зберегти",
     "remove": "Прибрати",
     "unsubscribe": "Відписатись",
@@ -38,10 +41,7 @@
     "updateYtDlp": "Оновити yt-dlp",
     "updating": "Оновлення...",
     "ytDlpUpdated": "yt-dlp оновлено",
-    "move": "Перемістити",
-    "undo": "Відмінити",
-    "retry": "Ще раз",
-    "confirm": "Підтвердити"
+    "retry": "Ще раз"
   },
   "library": {
     "videos": "Відео",
@@ -53,6 +53,10 @@
   "menus": {
     "openInNewTab": "Відкрити в новій вкладці",
     "edit": "Редагувати",
+    "moveTo": "Перенести до…",
+    "star": "Поставити зірку",
+    "unstar": "Зняти зірку",
+    "download": "Завантажити",
     "remove": "Прибрати",
     "unsubscribe": "Відписатись",
     "reload": "Перезавантажити",
@@ -63,50 +67,59 @@
     "tools": "Розширення",
     "desktop": "Десктопний вид",
     "on": "Вкл",
-    "off": "Вимк",
-    "moveTo": "Перенести до…",
-    "star": "Поставити зірку",
-    "unstar": "Зняти зірку",
-    "download": "Завантажити"
+    "off": "Вимк"
+  },
+  "bookmarks": {
+    "removed": "Закладку видалено",
+    "moved": "Перенесено до {{folder}}",
+    "movedToRoot": "Перенесено з теки"
+  },
+  "folders": {
+    "removed": "Теку {{name}} видалено"
+  },
+  "history": {
+    "cleared": "Історію очищено"
   },
   "modals": {
     "editBookmark": "Редагувати закладку",
     "title": "Назва",
     "folder": "Тека",
-    "ungrouped": "Незгруповані",
+    "noFolder": "Немає теки",
     "feeds": "Стрічки",
     "history": "Історія",
     "queue": "Черга",
     "downloadVideo": "Завантажити відео",
     "downloadsFolder": "Тека завантаження",
+    "useDownloadsFolder": "Обрати теку завантажень",
+    "failedToSelectFolder": "Не вдалось обрати теку. Спробуйте ще раз.",
+    "downloadUseCookies": "Використовувати мої кукі",
+    "downloadUseCookiesHint": "Необхідно для відео з віковим обмеженням, лише для зареєстрованих користувачів або приватних відео. Може призвести до виходу з вашого YouTube. Подібне використання акаунту несе ризики викриття.",
     "activeDownloads": "Поточні завантаження",
     "downloadHistory": "Історія завантажень",
     "starting": "Початок...",
     "downloadComplete": "Завантаження завершено",
+    "downloadIosHint": "Завантажує окремий файл MP4, якщо доступно. Завантажуйте лише ті відео, на збереження яких у вас є дозвіл.",
+    "exportDownload": "Експорт",
     "downloadFailed": "Не вдалось завантажити",
-    "failedToLoadFormats": "Помилка завантаження форматів",
-    "playbackSpeed": "Швидкість відтворення",
-    "playbackQuality": "Якість відтворення",
-    "sharePageUrl": "URL сторінки",
-    "shareVideoUrl": "URL відео",
-    "shareIncludePosition": "Включаючи поточне положення",
-    "noFolder": "Немає теки",
-    "downloadUseCookies": "Використовувати мої кукі",
-    "downloadUseCookiesHint": "Необхідно для відео з віковим обмеженням, лише для зареєстрованих користувачів або приватних відео. Може призвести до виходу з вашого YouTube. Подібне використання акаунту несе ризики викриття.",
     "downloadErrorBlocked": "YouTube відхилив завантаження. Потрібен токенб котрий yt-dlp поки неможе надати, тож поки відео неможливо завантажити - більшість інших працює нормально.",
     "downloadErrorSignIn": "Дляцього відео YouTube просить увйти в акаунт. Увімкніть \"Використовувати мої кукі\" та спробуйте ще раз.",
+    "downloadErrorSignInIos": "YouTube запитує авторизацію для доступу до цього відео, не підтримується на iOS.",
     "downloadErrorFormat": "Цей формат більше недоступний. Перезавантажте формати та оберіть інший.",
+    "downloadErrorFormatIos": "Для цього відео немає сумісного прогресивного формату MP4.",
     "downloadErrorUnavailable": "Це відео недоступне.",
     "downloadErrorNetwork": "Не вдалось зв'язатись з YouTube. Перевірте з'єднання та спробуйте знов.",
+    "failedToLoadFormats": "Помилка завантаження форматів",
     "showAllFormats": "Показати всі формати",
     "showFewerFormats": "Показати менше форматів",
     "pinnedFormat": "Закріплене",
     "pinFormat": "Закріпити як стандартний формат",
     "unpinFormat": "Відкріпити стандартний формат",
-    "useDownloadsFolder": "Обрати теку завантажень",
-    "failedToSelectFolder": "Не вдалось обрати теку. Спробуйте ще раз.",
-    "exportDownload": "Експорт",
-    "downloadErrorSignInIos": "YouTube запитує авторизацію для доступу до цього відео, не підтримується на iOS."
+    "playbackSpeed": "Швидкість відтворення",
+    "playbackQuality": "Якість відтворення",
+    "sharePageUrl": "URL сторінки",
+    "shareVideoUrl": "URL відео",
+    "shareIncludePosition": "Включаючи поточне положення",
+    "ungrouped": "Незгруповані"
   },
   "update": {
     "check": "Перевірити оновлення",
@@ -136,6 +149,12 @@
     "expiredToast": "Таймер сну вичерпано"
   },
   "feeds": {
+    "notificationTitle": "Нові відео у вашій стрічці",
+    "communityPost": "Пост спільноти",
+    "notificationSummary_one": "{{count}} нове відео з {{channels}} каналів",
+    "notificationSummary_other": "{{count}} нових відео з {{channels}} каналів",
+    "notificationBody_one": "{{count}} нове відео з {{channel}}",
+    "notificationBody_other": "{{count}} нові відео з {{channel}}",
     "updates": "Оновлення",
     "manage": "Керування",
     "sortLastVideo": "Нові відео",
@@ -156,6 +175,8 @@
     "updatesEmpty": "Нема відео зі стрічки відповідних фільтру в теці.",
     "filterDropdownPlaceholder": "Фільтрувати теки та канали",
     "filterDropdownEmpty": "Нема відповідних тек чи каналів.",
+    "emptyTitleNoChannels": "Нема відмічених каналів",
+    "emptyBodyNoChannels": "Тут відображатимуться оновлення з відмічених YouTube каналів.",
     "emptyTitleFolder": "Нема оновлень в {{folder}}",
     "emptyTitleChannel": "Нема оновлень з {{channel}}",
     "emptyBodyFiltered": "Зараз тут немає нових відео. Перевірте пізніше або перемкніть на Всі.",
@@ -168,22 +189,15 @@
     "emptyTitleWaiting": "Очікується оновлення стрічки",
     "emptyBodyWaiting": "Ваші збережені канали готові. Не закривайте програму або відкрийте пізніше, і ви побачите нові пости.",
     "removeTitle": "Видалити {{title}}?",
-    "removeMessage": "Бібліотеку каналу буде видалено а стрічку відео очищено.",
-    "emptyTitleNoChannels": "Нема відмічених каналів",
-    "emptyBodyNoChannels": "Тут відображатимуться оновлення з відмічених YouTube каналів.",
-    "notificationTitle": "Нові відео у вашій стрічці",
-    "notificationSummary_one": "{{count}} нове відео з {{channels}} каналів",
-    "notificationSummary_other": "{{count}} нових відео з {{channels}} каналів",
-    "notificationBody_one": "{{count}} нове відео з {{channel}}",
-    "notificationBody_other": "{{count}} нові відео з {{channel}}",
-    "communityPost": "Пост спільноти"
+    "removeMessage": "Бібліотеку каналу буде видалено а стрічку відео очищено."
   },
   "settings": {
     "label": "Налаштування",
     "hubHint": "Відтворення, синхронізація, імпорт, webview всі інструменти в одному місці.",
-    "general": "Загальні",
     "preferences": "Бажані",
     "preferencesContent": "Контент",
+    "preferencesDistractionFree": "Без відволікань",
+    "preferencesPlayback": "Відтворення та відораження",
     "preferencesGeneral": "Загальні",
     "zoom": {
       "label": "Зум тексту",
@@ -195,6 +209,7 @@
     "tools": "Розширення",
     "toolsHint": "Керування оточенням webview та іншими інструментами.",
     "transfer": "Імпорт й експорт",
+    "transferHint": "Імпорт закладок для перенесення з собою.",
     "syncHintShort": "Акаунт, тариф та синхронізація девайсів.",
     "restoreOnStart": "Відновлювати останню сесію при запуску",
     "pullToRefresh": "Потягнути для оновлення",
@@ -208,10 +223,20 @@
       "portPlaceholder": "н. п. 1080",
       "username": "Ім'я користувача",
       "password": "Пароль",
+      "credentialsHint": "Необов'язково. Зміни застосовуються невдовзі після завершення введення. Облікові дані залишаються на цьому пристрої та виключаються з резервних копій і синхронізації. Поки ввімкнено автентифікацію, інші програми на цьому пристрої можуть використовувати локальний ретранслятор проксі.",
       "applyFailed": "Не вдалось застосувати налаштування proxy.",
+      "credentialsHintIos": "Необов'язково. Зміни застосовуються невдовзі після завершення введення. Облікові дані залишаються на цьому пристрої та виключаються з резервних копій і синхронізації.",
       "iosRequires17": "На iOS 16, HTTP proxy можна використовувати лише для стрічки. Для proxying браузингу, SOCKS та аутентифікації необхідна iOS 17 чи новіша."
     },
+    "discord": {
+      "label": "Discord",
+      "enabled": "Показувати трансляції в Discord",
+      "hint": "Виконує вхід за допомогою вашого облікового запису Discord і встановлює відтворюване відео або пісню як вашу активність. Discord офіційно це не підтримує.",
+      "login": "Увійти в Discord",
+      "logout": "Вийти з Discord"
+    },
     "autoHideHeader": "Приховати панель, показувати при скролі",
+    "autoHideSidebar": "Авто приховування та поява панелі при наведенні",
     "hideToolbarWhenScrolled": "Приховувати панель коли сторінка не вгорі",
     "toolbar": "Панель",
     "headerPosition": {
@@ -220,138 +245,37 @@
       "bottom": "Внизу"
     },
     "toolbarButtons": "Кнопки панелі",
+    "toolbarButton": {
+      "library": "Бібліотека",
+      "back": "Назад",
+      "forward": "Вперед",
+      "home": "Головна",
+      "switchHome": "YouTube / YouTube Music",
+      "speed": "Швидкість відтворення",
+      "quality": "Якість відео",
+      "sleepTimer": "Таймер сну",
+      "queue": "Черга",
+      "scripts": "Закріплені скрипти",
+      "moveUp": "Перемістити вгору",
+      "moveDown": "Перемістити вниз"
+    },
     "showHomeButtonInHeader": "Показувати кнопку Додому на панелі",
     "showBackButtonInHeader": "Показувати кнопку Назад на панелі",
     "showForwardButtonInHeader": "Показувати кнопку Вперед на панелі",
     "showReloadButtonInHeader": "Показувати кнопку Перезавантаження на панелі",
     "showHistoryButtonInHeader": "Показувати кнопку Історія на панелі",
+    "showSleepTimerButtonInHeader": "Показувати кнопку Таймер сну на панелі",
+    "showLibraryButtonInHeader": "Показувати кнопку Бібіліотека на панелі",
+    "showStarButtonInHeader": "Показувати кнопку «Зірка» на панелі інструментів",
+    "mediaNotificationButtons": "Кнопка медіа сповіщень",
+    "showMediaNotificationPrevButton": "Показувати кнопку Попередне",
+    "showMediaNotificationNextButton": "Показувати кнопку Наступне",
+    "showMediaNotificationRewindButton": "Показувати кнопку Перемотка",
+    "showMediaNotificationForwardButton": "Показувати кнопку Вперед",
+    "showMediaNotificationSpeedButton": "Показувати кнопку Швидкість відтворення",
+    "showMediaNotificationCloseButton": "Показувати кнопку Закрити",
+    "mediaNotificationButtonsHint": "Android показує максимум чотири кнопки поряд з кнопкою відтворення, у вказаному порядку. Ви увімкнули {{selected}}.",
     "doubleTapToToggleHeader": "Подвійне натискання показує/ховає панель",
-    "hideShorts": "Приховати шортси зі стрічки",
-    "hideShortsInNavbar": "Приховати шортси з панелі навігації",
-    "hideMixPlaylist": "Приховати змішані плейлисти",
-    "miniPlayer": "YouTube міні плеєр",
-    "preferH264": "Надавати перевагу H.264 (блокувати VP9/AV1)",
-    "showDislikes": "Показувати дизлайки",
-    "showOriginalVideoTitle": "Показувати оригінальну назву відео",
-    "clickbaitThumbnail": {
-      "label": "Уникати клікбейтних прев'ю",
-      "hint": "Заміняти авторські прев'ю автоматичними кадрами з відео",
-      "optionDefault": "За замовчуванням",
-      "optionFrame": "Кадр {{n}}"
-    },
-    "blocklist": {
-      "label": "Блоклист",
-      "channels": "Канали",
-      "emptyChannels": "Ще жодних заблокованих каналів.",
-      "add": "Додати",
-      "hint": "Приховувати відео з YouTube каналу, чи за ключовим словом.",
-      "keywords": "Ключові слова",
-      "channelPlaceholder": "Назва каналу, псевдонім чиURL",
-      "keywordPlaceholder": "Ключове слово назви",
-      "emptyKeywords": "Ще жодних заблокованих ключових слів.",
-      "channelsNote": "Повний збіг каналів за назвою, псевдонімом чи ID каналу.",
-      "keywordsNote": "Ключові слова сходяться за включенням (пошук за рядками у назвах)."
-    },
-    "userStyles": {
-      "label": "Стилі і скрипти користувача",
-      "builtin": {
-        "hideShortsInNavbar": {
-          "label": "Приховати Шортси з панелі навігації"
-        },
-        "hideMixPlaylist": {
-          "label": "Приховати змішані плейлисти"
-        },
-        "hideCommunityPosts": {
-          "label": "Приховати пости спільноти"
-        },
-        "label": "Вбудовані стилі",
-        "hideAskButton": {
-          "label": "Приховати кнопку Спитати Gemini"
-        },
-        "hideRelatedVideos": {
-          "label": "Приховати схожі відео"
-        },
-        "hideComments": {
-          "label": "Приховати коментарі"
-        }
-      },
-      "custom": {
-        "label": "Особисті стилі",
-        "empty": "Ще жодних власних стилів."
-      },
-      "add": "Додати стиль",
-      "nameLabel": "Назва",
-      "validation": {
-        "css": "CSS не може бути порожнім"
-      },
-      "copyCss": "Копіювати CSS",
-      "cssCopied": "CSS скопійовано",
-      "copyFailed": "Невдалось копіювати CSS",
-      "importFailed": "Невдалось імпортувати CSS",
-      "scripts": {
-        "label": "Особисті скрипти",
-        "add": "Додати скрипт",
-        "namePlaceholder": "Мій скрипт",
-        "run": "Запуск",
-        "runComplete": "Запустити скрипт",
-        "runFailed": "Помилка скрипта",
-        "import": "Імпорт",
-        "importFailed": "Невдалось імпортувати скрипт",
-        "pinToHeader": "Закріпити на панелі",
-        "empty": "Ще жодних власних скриптів.",
-        "addTitle": "Додати власний скрипт",
-        "editTitle": "Редагувати власний скрипт",
-        "pinToHeaderHint": "Показувати цей скрип на панелі як дію.",
-        "pinnedToHeader": "Закріплені на панелі",
-        "deleteConfirm": "Видалити цей власний скрипт?",
-        "noActiveTab": "Нема активних webview",
-        "validation": {
-          "js": "JavaScript не може бути порожнім"
-        }
-      },
-      "hint": "Вбудовані CSS твіки та власні CSS, специфічні для сайту.",
-      "addTitle": "Додати власний стиль",
-      "editTitle": "Редагувати власний стиль",
-      "namePlaceholder": "Мій стиль",
-      "deleteConfirm": "Видалити цей власний стиль?"
-    },
-    "watchHistory": "Історія перегляду",
-    "theme": {
-      "label": "Тема YouTube",
-      "system": "Системна",
-      "dark": "Темна",
-      "light": "Світла",
-      "hint": "Перезавантажте власноруч, якщо зміни не відобразились уwebview."
-    },
-    "language": {
-      "label": "Мова",
-      "system": "Системна",
-      "hint": "Оберіть мову або залиште як в системі."
-    },
-    "userAgent": {
-      "title": "Власний User Agent",
-      "default": "Стандартний user agent"
-    },
-    "exportLabel": "Експортувати закладки у список",
-    "generalHint": "Налаштування відтворення, зовнішності, розширення та передача даних.",
-    "preferencesHint": "Відтворення, стрічка та історія.",
-    "preferencesPlayback": "Відтворення та відораження",
-    "transferHint": "Імпорт закладок для перенесення з собою.",
-    "autoHideSidebar": "Авто приховування та поява панелі при наведенні",
-    "channelsFeed": "Стрічка каналів",
-    "login": {
-      "label": "Спробуйте це, якщо не вдається увійти через webview",
-      "button": "Вхід в YouTube"
-    },
-    "openUrlLabel": "Напряму відкривати підтримувані URL",
-    "webview": {
-      "clearLabel": "Очистити дані webview"
-    },
-    "importList": "Імпортувати список посилань",
-    "importTakeout": "Імпорт з YouTube витягу",
-    "injectCookie": "Ввести кукі, якщо не вдається увійти через webview",
-    "injectCookieTitle": "Ввести кукі аутентифікації у webview",
-    "injectCookieHint": "Копіювати значення заголовків кукі з браузера ПК. Це обхід, в разі, якщо вам не вдається увійти з email/паролем.",
     "translation": {
       "enable": "Перекласти коментарі",
       "hint": "Показувати кнопку перекладу на коментарях, для перекладу на вашому пристрою.",
@@ -368,34 +292,185 @@
       "failed": "Не вдалось перекласти цей текст",
       "unsupported": "Ця мовна пара не доступна на цьому приладі"
     },
-    "discord": {
-      "label": "Discord",
-      "enabled": "Показувати трансляції в Discord",
-      "login": "Увійти в Discord",
-      "logout": "Вийти з Discord"
-    },
-    "showSleepTimerButtonInHeader": "Показувати кнопку Таймер сну на панелі",
-    "showLibraryButtonInHeader": "Показувати кнопку Бібіліотека на панелі",
-    "mediaNotificationButtons": "Кнопка медіа сповіщень",
-    "showMediaNotificationPrevButton": "Показувати кнопку Попередне",
-    "showMediaNotificationNextButton": "Показувати кнопку Наступне",
-    "showMediaNotificationRewindButton": "Показувати кнопку Перемотка",
-    "showMediaNotificationForwardButton": "Показувати кнопку Вперед",
-    "showMediaNotificationSpeedButton": "Показувати кнопку Швидкість відтворення",
-    "showMediaNotificationCloseButton": "Показувати кнопку Закрити",
-    "mediaNotificationButtonsHint": "Android показує максимум чотири кнопки поряд з кнопкою відтворення, у вказаному порядку. Ви увімкнули {{selected}}.",
+    "hideShorts": "Приховати шортси зі стрічки",
+    "hideShortsInNavbar": "Приховати шортси з панелі навігації",
+    "hideMixPlaylist": "Приховати змішані плейлисти",
+    "miniPlayer": "YouTube міні плеєр",
+    "miniPlayerHint": "При переході з відео воно продовжує відтворюватися в кутку сторінки.",
     "pictureInPicture": "Картинка в картинці",
     "pictureInPictureHint": "Відео продовжиться у вільному вікні, коли застосунок працюватиме фоново.",
+    "preferH264": "Надавати перевагу H.264 (блокувати VP9/AV1)",
     "disableAutoplay": "Вимкнути автовідтворення",
+    "disableAutoplayHint": "Тримайте автоперемикач YouTube вимкненим, щоб зупинити рекомендації наступних відео. Черги та списки відтворення продовжать відтворюватися.",
+    "showDislikes": "Показувати дизлайки",
+    "showOriginalVideoTitle": "Показувати оригінальну назву відео",
+    "systemCaptionStyle": {
+      "label": "Використовувати системний стиль субтитрів",
+      "hint": "Застосовує колір субтитрів Android, фон і розмір тексту до субтитрів YouTube.",
+      "openSystemSettings": "Системні налаштування субтитрів"
+    },
     "blockAds": {
       "label": "Блокувати рекламу",
       "hint": "Вимкніть щоб дозволити YouTube показ реклами, для підтримки авторів."
     },
-    "feedPosts": "Пости спільноти в стрічці"
+    "clickbaitThumbnail": {
+      "label": "Уникати клікбейтних прев'ю",
+      "hint": "Заміняти авторські прев'ю автоматичними кадрами з відео",
+      "optionDefault": "За замовчуванням",
+      "optionFrame": "Кадр {{n}}"
+    },
+    "blocklist": {
+      "label": "Блоклист",
+      "hint": "Приховувати відео з YouTube каналу, чи за ключовим словом.",
+      "channels": "Канали",
+      "keywords": "Ключові слова",
+      "channelPlaceholder": "Назва каналу, псевдонім чиURL",
+      "keywordPlaceholder": "Ключове слово назви",
+      "emptyChannels": "Ще жодних заблокованих каналів.",
+      "emptyKeywords": "Ще жодних заблокованих ключових слів.",
+      "add": "Додати",
+      "channelsNote": "Повний збіг каналів за назвою, псевдонімом чи ID каналу.",
+      "keywordsNote": "Ключові слова сходяться за включенням (пошук за рядками у назвах)."
+    },
+    "userStyles": {
+      "label": "Стилі і скрипти користувача",
+      "hint": "Вбудовані CSS твіки та власні CSS, специфічні для сайту.",
+      "builtin": {
+        "hideShortsInNavbar": {
+          "label": "Приховати Шортси з панелі навігації"
+        },
+        "hideMixPlaylist": {
+          "label": "Приховати змішані плейлисти"
+        },
+        "hideCommunityPosts": {
+          "label": "Приховати пости спільноти"
+        },
+        "hideAskButton": {
+          "label": "Приховати кнопку Спитати Gemini"
+        },
+        "hideHomeFeed": {
+          "label": "Приховати головну стрічку"
+        },
+        "hideRelatedVideos": {
+          "label": "Приховати схожі відео"
+        },
+        "hideEndScreens": {
+          "label": "Приховати кінцеві заставки"
+        },
+        "hideComments": {
+          "label": "Приховати коментарі"
+        },
+        "label": "Вбудовані стилі"
+      },
+      "custom": {
+        "label": "Особисті стилі",
+        "empty": "Ще жодних власних стилів."
+      },
+      "add": "Додати стиль",
+      "addTitle": "Додати власний стиль",
+      "editTitle": "Редагувати власний стиль",
+      "nameLabel": "Назва",
+      "namePlaceholder": "Мій стиль",
+      "validation": {
+        "css": "CSS не може бути порожнім"
+      },
+      "deleteConfirm": "Видалити цей власний стиль?",
+      "importFailed": "Невдалось імпортувати CSS",
+      "scripts": {
+        "label": "Особисті скрипти",
+        "empty": "Ще жодних власних скриптів.",
+        "add": "Додати скрипт",
+        "addTitle": "Додати власний скрипт",
+        "editTitle": "Редагувати власний скрипт",
+        "namePlaceholder": "Мій скрипт",
+        "run": "Запуск",
+        "runComplete": "Запустити скрипт",
+        "runFailed": "Помилка скрипта",
+        "import": "Імпорт",
+        "importFailed": "Невдалось імпортувати скрипт",
+        "pinToHeader": "Закріпити на панелі",
+        "pinToHeaderHint": "Показувати цей скрип на панелі як дію.",
+        "pinnedToHeader": "Закріплені на панелі",
+        "runAtStart": "Запускати на початку документа",
+        "runAtStartHint": "Запускати до побудови DOM замість очікування DOMContentLoaded.",
+        "runAtStartDesktopHint": "Ще недоступно на комп'ютері; скрипти запускаються після готовності DOM.",
+        "runAtStartBadge": "Запускається на початку документа",
+        "deleteConfirm": "Видалити цей власний скрипт?",
+        "noActiveTab": "Нема активних webview",
+        "validation": {
+          "js": "JavaScript не може бути порожнім"
+        }
+      },
+      "copyCss": "Копіювати CSS",
+      "cssCopied": "CSS скопійовано",
+      "copyFailed": "Невдалось копіювати CSS"
+    },
+    "channelsFeed": "Стрічка каналів",
+    "feedPosts": "Пости спільноти в стрічці",
+    "feedPostsDescription": "Також перевіряти вкладку «Дописи» для кожного збереженого каналу. Оновлення стрічок витрачає більше даних.",
+    "feedNotifications": "Сповіщення про нові відео у стрічці",
+    "feedNotificationsDescription": "Перевіряти збережені канали у фоновому режимі. Доставка може затримуватися системою. Примусове закриття зупиняє перевірки, доки ви знову не відкриєте програму.",
+    "feedNotificationsUnavailable": "Дозвольте сповіщення та фонову активність у системних налаштуваннях, щоб увімкнути сповіщення стрічки.",
+    "feedNotificationsError": "Не вдалося увімкнути сповіщення стрічки. Спробуйте ще раз.",
+    "watchHistory": "Історія перегляду",
+    "replaceWatchNavigation": "«Назад» пропускає переглянуті відео",
+    "forceLandscape": "Примусова альбомна орієнтація",
+    "forceLandscapeDescription": "Утримувати програму в альбомній орієнтації на телефонах, навіть якщо автоповорот вимкнено. Android може ігнорувати це на планшетах і розгорнутих складних пристроях.",
+    "theme": {
+      "label": "Тема YouTube",
+      "system": "Системна",
+      "dark": "Темна",
+      "light": "Світла",
+      "hint": "Перезавантажте власноруч, якщо зміни не відобразились уwebview."
+    },
+    "dynamicColor": {
+      "label": "Динамічний колір",
+      "hint": "Використовувати системну колірну палітру."
+    },
+    "language": {
+      "label": "Мова",
+      "system": "Системна",
+      "hint": "Оберіть мову або залиште як в системі."
+    },
+    "login": {
+      "label": "Спробуйте це, якщо не вдається увійти через webview",
+      "button": "Вхід в YouTube"
+    },
+    "openUrlLabel": "Напряму відкривати підтримувані URL",
+    "webview": {
+      "clearLabel": "Очистити дані webview"
+    },
+    "userAgent": {
+      "title": "Власний User Agent",
+      "default": "Стандартний user agent"
+    },
+    "importList": "Імпортувати список посилань",
+    "importTakeout": "Імпорт з YouTube витягу",
+    "exportLabel": "Експортувати закладки у список",
+    "importSettings": "Імпортувати налаштування",
+    "importSettingsDescription": "Відновити налаштування з файлу налаштувань NouTube",
+    "importSettingsConfirm": "Це замінить ваші поточні налаштування, список блокування, стилі користувача та власні скрипти. Продовжити?",
+    "importSettingsWithScriptsConfirm": "Цей файл містить {{count}} увімкнений(х) власний(х) скрипт(ів), які можуть виконувати код усередині YouTube. Продовжуйте, лише якщо довіряєте цьому файлу. Ваші поточні налаштування, список блокування, стилі користувача та власні скрипти буде замінено.",
+    "importSettingsDone": "Імпортовано: {{sections}}",
+    "exportSettings": "Експортувати налаштування",
+    "exportSettingsDescription": "Зберегти налаштування, список блокування, стилі користувача та власні скрипти у форматі JSON",
+    "injectCookie": "Ввести кукі, якщо не вдається увійти через webview",
+    "injectCookieTitle": "Ввести кукі аутентифікації у webview",
+    "injectCookieHint": "Копіювати значення заголовків кукі з браузера ПК. Це обхід, в разі, якщо вам не вдається увійти з email/паролем.",
+    "googleLoginCookieHint": "Вхід через Google часто не працює у webview. Можливо, знадобиться вставити файли cookie з браузера, у якому ви ввійшли.",
+    "cookieFaq": "Як вставити файли cookie",
+    "injectCookieAction": "Вставити cookie",
+    "groupYouTube": "YouTube",
+    "groupNouTube": "NouTube",
+    "preferencesComments": "Коментарі",
+    "sidebar": "Бічна панель",
+    "preferencesYouTubeHint": "Налаштування YouTube",
+    "preferencesNouTubeHint": "Налаштування NouTube",
+    "general": "Загальні",
+    "generalHint": "Налаштування відтворення, зовнішності, розширення та передача даних.",
+    "preferencesHint": "Відтворення, стрічка та історія."
   },
   "native": {
-    "download_complete": "Завантаження завершено",
-    "download_failed": "Не вдалось завантажити",
     "format_bestQuality": "Найкраща якість",
     "format_bestQualityDesc": "До {{height}}p відео + аудіо",
     "format_1080pDesc": "1080p відео + аудіо",
@@ -403,23 +478,89 @@
     "format_audioOnly": "Лише аудіо",
     "format_audio": "Аудіо ({{ext}})",
     "format_audioStreamDesc": "Найкраща якість аудіопотоку",
-    "format_audioMp3Desc": "Найкраща якість конвертації аудіо в MP3"
+    "format_audioMp3Desc": "Найкраща якість конвертації аудіо в MP3",
+    "download_complete": "Завантаження завершено",
+    "download_failed": "Не вдалось завантажити"
   },
   "sync": {
     "label": "Синхронізувати",
+    "hint": "Синхронізувати закладки вашого телефону з комп'ютерами, як преміум користувач.",
     "currentPlan": "Поточний тариф",
     "managePlan": "Керування тарифом",
-    "hint": "Синхронізувати закладки вашого телефону з комп'ютерами, як преміум користувач."
+    "freePlan": "Безкоштовний",
+    "deleteAccount": "Видалити обліковий запис",
+    "buy": "Оформити підписку через App Store",
+    "restore": "Відновити покупки",
+    "manageIos": "Керувати в App Store",
+    "purchaseTitle": "Прив'язати підписку",
+    "purchaseConfirm": "Цю підписку буде прив'язано до {{email}}, і вона розблокує синхронізацію всюди, де ви входите в цей обліковий запис NouTube.",
+    "priceLoading": "Завантаження ціни з App Store...",
+    "purchasePending": "Покупка очікує на підтвердження. Синхронізація розблокується після схвалення.",
+    "productUnavailable": "Товар в App Store наразі недоступний.",
+    "noPurchaseToRestore": "Покупок NouTube Sync для відновлення не знайдено.",
+    "activeViaIos": "Активно через App Store",
+    "signOutSwitch": "Вийти та змінити обліковий запис",
+    "expiresAt": "Поновлення або завершення: {{value}}",
+    "legalNotice": "Підписки оновлюються автоматично, якщо їх не скасовано. Оформлюючи підписку, ви погоджуєтеся з Умовами використання (EULA) та Політикою конфіденційності.",
+    "termsOfUse": "Умови використання (EULA)",
+    "privacyPolicy": "Політика конфіденційності",
+    "accountChoiceTitle": "Дані з іншого облікового запису",
+    "accountChoiceMessage": "Закладки, папки, налаштування та стилі на цьому пристрої синхронізовано з іншим обліковим записом NouTube. Синхронізацію призупинено, доки ви не виберете, що з ними робити.",
+    "accountChoiceUseAccount": "Використовувати дані цього облікового запису",
+    "accountChoiceMerge": "Об'єднати цей пристрій з обліковим записом",
+    "accountChoiceLater": "Пізніше",
+    "accountChoiceHint": "Використання даних цього облікового запису замінює те, що є на цьому пристрої. Об'єднання додає до цього облікового запису те, що є лише на цьому пристрої. У будь-якому разі спочатку зберігається резервна копія цього пристрою.",
+    "accountChoiceToast": "Синхронізацію призупинено: цей пристрій містить дані з іншого облікового запису. Виберіть, що робити, у меню Налаштування › Синхронізація.",
+    "accountChoiceFailed": "Не вдалося перемкнути дані на цей обліковий запис: {{message}}",
+    "exportSwitchBackup": "Експортувати дані до перемикання",
+    "exportSwitchBackupHint": "Збережено {{date}}. Зберігає закладки як CSV, а налаштування як файл резервної копії для імпорту в Налаштуваннях.",
+    "mergeBackupHint": "Інший пристрій змінив частину тих самих даних, що й цей пристрій, і його зміни було збережено. Ви можете повернути те, що було на цьому пристрої.",
+    "restoreMergeBackup": "Відновити {{name}} від {{date}}",
+    "backupSettings": "налаштування",
+    "backupUserStyles": "стилі та скрипти"
   },
-  "bookmarks": {
-    "removed": "Закладку видалено",
-    "moved": "Перенесено до {{folder}}",
-    "movedToRoot": "Перенесено з теки"
+  "pageLoadError": {
+    "title": "Не вдається завантажити цю сторінку",
+    "description": "Перевірте підключення та спробуйте ще раз."
   },
-  "folders": {
-    "removed": "Теку {{name}} видалено"
+  "extension": {
+    "openOptions": "Список блокування та стилі користувача",
+    "reloadTabs": "Перезавантажити вкладки YouTube",
+    "applyHint": "Деякі параметри набирають сили лише під час наступного завантаження сторінки.",
+    "userScriptsUnavailable": "Користувацьким скриптам потрібен дозвіл браузера на використання скриптів користувача. У Chrome відкрийте сторінку відомостей про розширення та дозвольте скрипти користувача.",
+    "feeds": "Стрічки",
+    "library": "Бібліотека",
+    "signIn": "Увійти",
+    "signedOut": "Не ввійшли",
+    "syncNow": "Синхронізувати зараз",
+    "refreshFeeds": "Оновити стрічки",
+    "manageFeeds": "Керувати стрічками",
+    "account": "Обліковий запис і синхронізація",
+    "more": "Більше",
+    "openExpanded": "Відкрити в новій вкладці",
+    "openYouTube": "Відкрити YouTube",
+    "openYouTubeMusic": "Відкрити YouTube Music",
+    "saveCurrentPage": "Зберегти поточну сторінку"
   },
-  "history": {
-    "cleared": "Історію очищено"
+  "shortcuts": {
+    "title": "Гарячі клавіші",
+    "hint": "Буквені комбінації клавіш ігноруються під час введення тексту в текстове поле.",
+    "newTab": "Нова вкладка",
+    "reopenClosedTab": "Знову відкрити закриту вкладку",
+    "closeTab": "Закрити вкладку",
+    "selectTab": "Перейти на вкладку 1–9",
+    "library": "Бібліотека",
+    "history": "Історія",
+    "openUrl": "Відкрити URL",
+    "download": "Завантажити",
+    "settings": "Налаштування",
+    "shortcuts": "Гарячі клавіші",
+    "closeModal": "Закрити діалог або панель"
+  },
+  "taskbar": {
+    "previous": "Попередній",
+    "play": "Відтворити",
+    "pause": "Пауза",
+    "next": "Далі"
   }
 }

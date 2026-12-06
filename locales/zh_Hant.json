@@ -1,8 +1,12 @@
 {
   "about": {
+    "help": "說明",
+    "faq": "常見問題",
+    "faqHint": "常見問題解答",
     "label": "關於",
     "code": "原始碼",
     "donate": "捐贈",
+    "updates": "更新",
     "hint": "版本資訊、原始碼與支援連結。"
   },
   "changelog": {
@@ -22,8 +26,10 @@
     "export": "匯出",
     "open": "打開",
     "cancel": "取消",
+    "confirm": "確認",
     "openUrl": "打開連結",
     "move": "移動",
+    "undo": "復原",
     "save": "儲存",
     "remove": "刪除",
     "unsubscribe": "退訂",
@@ -34,7 +40,8 @@
     "browse": "瀏覽",
     "updateYtDlp": "更新 yt-dlp",
     "updating": "更新中...",
-    "ytDlpUpdated": "yt-dlp 已是最新"
+    "ytDlpUpdated": "yt-dlp 已是最新",
+    "retry": "重試"
   },
   "library": {
     "videos": "影片",
@@ -44,33 +51,84 @@
     "artists": "藝術家"
   },
   "menus": {
+    "openInNewTab": "在新分頁中打開",
     "edit": "編輯",
+    "moveTo": "移動至…",
+    "star": "加入星號",
+    "unstar": "移除星號",
+    "download": "下載",
     "remove": "刪除",
     "unsubscribe": "退訂",
     "reload": "重新載入",
     "share": "分享",
+    "pip": "子母畫面",
+    "duplicateTab": "複製分頁",
+    "close": "關閉",
     "tools": "工具",
     "desktop": "桌面版網站",
     "on": "開啟",
     "off": "關閉"
   },
+  "bookmarks": {
+    "removed": "已移除書籤",
+    "moved": "已移動至 {{folder}}",
+    "movedToRoot": "已移出資料夾"
+  },
+  "folders": {
+    "removed": "已移除資料夾 {{name}}"
+  },
+  "history": {
+    "cleared": "已清除歷史記錄"
+  },
   "modals": {
     "editBookmark": "編輯書籤",
     "title": "標題",
     "folder": "資料夾",
-    "ungrouped": "未分組",
+    "noFolder": "無資料夾",
     "feeds": "訂閱源",
     "history": "觀看記錄",
     "queue": "佇列",
     "downloadVideo": "下載影片",
     "downloadsFolder": "下載資料夾",
+    "useDownloadsFolder": "使用下載資料夾",
+    "failedToSelectFolder": "無法選擇資料夾。請重試。",
+    "downloadUseCookies": "使用我的 cookies",
+    "downloadUseCookiesHint": "適用於年齡限制、僅限會員或私人影片。這可能會讓您從 YouTube 登出，且以這種方式使用帳號存在被標記的風險。",
     "activeDownloads": "活躍下載數量",
     "downloadHistory": "下載歷史記錄",
     "starting": "正在開始...",
     "downloadComplete": "下載完成",
+    "downloadIosHint": "在可用時下載單個 MP4。請僅下載您有權儲存的影片。",
+    "exportDownload": "匯出",
     "downloadFailed": "下載失敗",
+    "downloadErrorBlocked": "YouTube 拒絕了此下載。其需要 yt-dlp 尚無法產生的權杖，因此目前無法下載此影片 — 大多數其他影片仍可正常下載。",
+    "downloadErrorSignIn": "YouTube 需要已登入工作階段才能下載此影片。請開啟「使用我的 cookies」並重試。",
+    "downloadErrorSignInIos": "YouTube 需要已登入工作階段才能下載此影片，iOS 上不支援此功能。",
+    "downloadErrorFormat": "該格式已不再可用。請重新載入格式並選擇其他格式。",
+    "downloadErrorFormatIos": "此影片沒有相容的漸進式 MP4 格式可用。",
+    "downloadErrorUnavailable": "此影片不可用。",
+    "downloadErrorNetwork": "無法連線至 YouTube。請檢查您的網路連線並重試。",
     "failedToLoadFormats": "無法載入格式",
-    "playbackSpeed": "播放速度"
+    "showAllFormats": "顯示所有格式",
+    "showFewerFormats": "顯示較少格式",
+    "pinnedFormat": "已釘選",
+    "pinFormat": "釘選為預設格式",
+    "unpinFormat": "取消釘選預設格式",
+    "playbackSpeed": "播放速度",
+    "playbackQuality": "播放畫質",
+    "sharePageUrl": "頁面 URL",
+    "shareVideoUrl": "影片 URL",
+    "shareIncludePosition": "包含當前位置",
+    "ungrouped": "未分組"
+  },
+  "update": {
+    "check": "檢查更新",
+    "checkHint": "查看是否有新版本可用",
+    "upToDate": "目前已是最新版本",
+    "downloading": "正在下載更新 v{{version}}…",
+    "error": "檢查更新失敗",
+    "downloadedTitle": "更新已就緒",
+    "downloadedHint": "版本 {{version}} 已下載完成。是否立即重新啟動以安裝？"
   },
   "sleepTimer": {
     "label": "睡眠計時器",
@@ -91,6 +149,12 @@
     "expiredToast": "睡眠計時器已過期"
   },
   "feeds": {
+    "notificationTitle": "動態消息中有新影片",
+    "communityPost": "社群貼文",
+    "notificationSummary_one": "來自 {{channels}} 個頻道的 {{count}} 部新影片",
+    "notificationSummary_other": "來自 {{channels}} 個頻道的 {{count}} 部新影片",
+    "notificationBody_one": "來自 {{channel}} 的 {{count}} 部新影片",
+    "notificationBody_other": "來自 {{channel}} 的 {{count}} 部新影片",
     "updates": "更新",
     "manage": "管理",
     "sortLastVideo": "最後一個影片",
@@ -126,5 +190,370 @@
     "emptyBodyWaiting": "您儲存的頻道已準備就緒。 將應用程式保持開啟狀態一段時間或稍後重新打開，最近上傳的內容將顯示在此。",
     "removeTitle": "刪除 {{title}}？",
     "removeMessage": "這將從資料庫中刪除該頻道並清除其訂閱源影片。"
+  },
+  "settings": {
+    "label": "設定",
+    "hubHint": "播放、同步、匯入與 webview 工具集中於此。",
+    "preferences": "偏好設定",
+    "preferencesContent": "內容",
+    "preferencesDistractionFree": "無干擾",
+    "preferencesPlayback": "播放與顯示",
+    "preferencesGeneral": "一般",
+    "zoom": {
+      "label": "文字縮放",
+      "defaultLabel": "文字縮放",
+      "defaultHint": "調整 YouTube 網頁的文字大小。"
+    },
+    "appearance": "外觀",
+    "appearanceHint": "工具列、語言與主題。",
+    "tools": "工具",
+    "toolsHint": "管理 webview 環境與其他工具。",
+    "transfer": "匯入與匯出",
+    "transferHint": "匯入或匯出您的書籤。",
+    "syncHintShort": "帳號、方案與裝置同步。",
+    "restoreOnStart": "啟動時還原上次工作階段",
+    "pullToRefresh": "下拉重新整理",
+    "proxy": {
+      "label": "Proxy",
+      "enabled": "啟用 Proxy",
+      "type": "Proxy 類型",
+      "host": "Proxy 主機",
+      "port": "Proxy 連接埠",
+      "hostPlaceholder": "例如 127.0.0.1 或 proxy.example.com",
+      "portPlaceholder": "例如 1080",
+      "username": "使用者名稱",
+      "password": "密碼",
+      "credentialsHint": "選填。停止輸入後不久即會套用變更。憑證僅保留在此裝置上，並會排除在備份與同步之外。啟用驗證時，此裝置上的其他應用程式可以使用本機 Proxy 中繼。",
+      "applyFailed": "無法套用 Proxy 設定。",
+      "credentialsHintIos": "選填。停止輸入後不久即會套用變更。憑證僅保留在此裝置上，並會排除在備份與同步之外。",
+      "iosRequires17": "在 iOS 16 上，HTTP Proxy 僅可用於動態消息。瀏覽代理、SOCKS 與驗證功能需要 iOS 17 或更新版本。"
+    },
+    "discord": {
+      "label": "Discord",
+      "enabled": "在 Discord 上顯示正在播放的內容",
+      "hint": "使用您的 Discord 帳號登入，並將您正在播放的影片或歌曲設定為您的動態。Discord 官方未正式支援此功能。",
+      "login": "登入 Discord",
+      "logout": "登出 Discord"
+    },
+    "autoHideHeader": "根據捲動方向隱藏與顯示工具列",
+    "autoHideSidebar": "自動隱藏側邊欄並在懸停時顯示",
+    "hideToolbarWhenScrolled": "當頁面不在頂部時隱藏工具列",
+    "toolbar": "工具列",
+    "headerPosition": {
+      "label": "工具列位置",
+      "top": "頂部",
+      "bottom": "底部"
+    },
+    "toolbarButtons": "工具列按鈕",
+    "toolbarButton": {
+      "library": "媒體庫",
+      "back": "返回",
+      "forward": "前進",
+      "home": "首頁",
+      "switchHome": "YouTube / YouTube Music",
+      "speed": "播放速度",
+      "quality": "影片畫質",
+      "sleepTimer": "睡眠定時器",
+      "queue": "播放佇列",
+      "scripts": "已釘選指令碼",
+      "moveUp": "上移",
+      "moveDown": "下移"
+    },
+    "showHomeButtonInHeader": "在工具列顯示首頁按鈕",
+    "showBackButtonInHeader": "在工具列顯示返回按鈕",
+    "showForwardButtonInHeader": "在工具列顯示前進按鈕",
+    "showReloadButtonInHeader": "在工具列顯示重新載入按鈕",
+    "showHistoryButtonInHeader": "在工具列顯示歷史記錄按鈕",
+    "showSleepTimerButtonInHeader": "在工具列顯示睡眠定時器按鈕",
+    "showLibraryButtonInHeader": "在工具列顯示媒體庫按鈕",
+    "showStarButtonInHeader": "在工具列顯示星號按鈕",
+    "mediaNotificationButtons": "媒體通知按鈕",
+    "showMediaNotificationPrevButton": "顯示「上一個」按鈕",
+    "showMediaNotificationNextButton": "顯示「下一個」按鈕",
+    "showMediaNotificationRewindButton": "顯示倒轉按鈕",
+    "showMediaNotificationForwardButton": "顯示快轉按鈕",
+    "showMediaNotificationSpeedButton": "顯示播放速度按鈕",
+    "showMediaNotificationCloseButton": "顯示關閉按鈕",
+    "mediaNotificationButtonsHint": "Android 最多會在播放按鈕旁顯示其中的四個按鈕，並依照此處列出的順序排列。您目前已開啟 {{selected}} 個。",
+    "doubleTapToToggleHeader": "輕觸兩下頁面以隱藏或顯示工具列",
+    "translation": {
+      "enable": "翻譯留言",
+      "hint": "在留言旁顯示翻譯按鈕，以便直接在裝置上翻譯。",
+      "targetLanguage": "翻譯為",
+      "appLanguage": "應用程式",
+      "systemLanguage": "系統",
+      "notSelected": "選擇語言",
+      "chooseLanguage": "請先選擇翻譯語言",
+      "loading": "正在翻譯…",
+      "copy": "複製翻譯",
+      "copySource": "複製原文",
+      "pin": "釘選翻譯",
+      "unpin": "取消釘選翻譯",
+      "failed": "無法翻譯此文字",
+      "unsupported": "此裝置不支援此語言組合"
+    },
+    "hideShorts": "在動態時報中隱藏 Shorts",
+    "hideShortsInNavbar": "在導覽列中隱藏 Shorts",
+    "hideMixPlaylist": "隱藏合輯播放清單",
+    "miniPlayer": "迷你播放器",
+    "miniPlayerHint": "離開影片時，繼續在頁面角落播放。",
+    "pictureInPicture": "子母畫面",
+    "pictureInPictureHint": "離開應用程式時，在浮動視窗中繼續播放影片。",
+    "preferH264": "偏好 H.264 (阻擋 VP9/AV1)",
+    "disableAutoplay": "停用自動播放",
+    "disableAutoplayHint": "保持關閉 YouTube 的自動播放開關，以停止推薦下一部影片。佇列與播放清單將繼續播放。",
+    "showDislikes": "顯示不喜歡人數",
+    "showOriginalVideoTitle": "顯示影片原始標題",
+    "systemCaptionStyle": {
+      "label": "使用系統字幕樣式",
+      "hint": "將 Android 的字幕顏色、背景和文字大小套用至 YouTube 字幕。",
+      "openSystemSettings": "系統字幕設定"
+    },
+    "blockAds": {
+      "label": "阻擋廣告",
+      "hint": "關閉以允許 YouTube 廣告通過並支持創作者。"
+    },
+    "clickbaitThumbnail": {
+      "label": "避免標題黨縮圖",
+      "hint": "使用自動產生的影片畫面影格取代創作者縮圖",
+      "optionDefault": "預設",
+      "optionFrame": "影格 {{n}}"
+    },
+    "blocklist": {
+      "label": "封鎖名單",
+      "hint": "依頻道或標題關鍵字隱藏 YouTube 影片。",
+      "channels": "頻道",
+      "keywords": "關鍵字",
+      "channelPlaceholder": "頻道名稱、代稱或網址",
+      "keywordPlaceholder": "標題關鍵字",
+      "emptyChannels": "尚無已封鎖的頻道。",
+      "emptyKeywords": "尚無已封鎖的關鍵字。",
+      "add": "新增",
+      "channelsNote": "頻道比對方式為完全相符（名稱、代稱或頻道 ID）。",
+      "keywordsNote": "關鍵字比對方式為部分相符（搜尋標題中的字串）。"
+    },
+    "userStyles": {
+      "label": "使用者樣式與腳本",
+      "hint": "您自訂的網站專用 CSS 與使用者腳本。",
+      "builtin": {
+        "hideShortsInNavbar": {
+          "label": "在導覽列中隱藏 Shorts"
+        },
+        "hideMixPlaylist": {
+          "label": "隱藏合輯播放清單"
+        },
+        "hideCommunityPosts": {
+          "label": "隱藏社群貼文"
+        },
+        "hideAskButton": {
+          "label": "隱藏「詢問 Gemini」按鈕"
+        },
+        "hideHomeFeed": {
+          "label": "隱藏首頁動態"
+        },
+        "hideRelatedVideos": {
+          "label": "隱藏相關影片"
+        },
+        "hideEndScreens": {
+          "label": "隱藏片尾畫面"
+        },
+        "hideComments": {
+          "label": "隱藏留言"
+        }
+      },
+      "custom": {
+        "label": "自訂樣式",
+        "empty": "尚無自訂樣式。"
+      },
+      "add": "新增樣式",
+      "addTitle": "新增使用者樣式",
+      "editTitle": "編輯使用者樣式",
+      "nameLabel": "名稱",
+      "namePlaceholder": "我的樣式",
+      "validation": {
+        "css": "CSS 不能為空"
+      },
+      "deleteConfirm": "要刪除此自訂樣式嗎？",
+      "importFailed": "匯入 CSS 失敗",
+      "scripts": {
+        "label": "自訂腳本",
+        "empty": "尚無自訂腳本。",
+        "add": "新增腳本",
+        "addTitle": "新增使用者腳本",
+        "editTitle": "編輯使用者腳本",
+        "namePlaceholder": "我的腳本",
+        "run": "執行",
+        "runComplete": "腳本已執行",
+        "runFailed": "腳本執行失敗",
+        "import": "匯入",
+        "importFailed": "匯入腳本失敗",
+        "pinToHeader": "釘選至工具列",
+        "pinToHeaderHint": "將此腳本顯示為工具列動作按鈕。",
+        "pinnedToHeader": "已釘選至工具列",
+        "runAtStart": "在文件載入初期執行",
+        "runAtStartHint": "在建置 DOM 之前執行，而非在 DOMContentLoaded 之後。",
+        "runAtStartDesktopHint": "桌面版尚未支援；腳本會在 DOM 準備就緒後執行。",
+        "runAtStartBadge": "在文件開始時執行",
+        "deleteConfirm": "要刪除此自訂腳本嗎？",
+        "noActiveTab": "沒有作用中的 webview",
+        "validation": {
+          "js": "JavaScript 不能為空"
+        }
+      }
+    },
+    "channelsFeed": "頻道動態",
+    "feedPosts": "動態中的社群貼文",
+    "feedPostsDescription": "同時檢查每個已儲存頻道的「貼文」分頁。重新整理動態將消耗更多數據流量。",
+    "feedNotifications": "動態新影片通知",
+    "feedNotificationsDescription": "在背景檢查已儲存的頻道。系統可能會延遲傳送通知。強制關閉應用程式將停止檢查，直到重新開啟應用程式。",
+    "feedNotificationsUnavailable": "請在系統設定中允許通知與背景活動，以啟用動態通知。",
+    "feedNotificationsError": "無法啟用動態通知。請再試一次。",
+    "watchHistory": "觀看紀錄",
+    "replaceWatchNavigation": "返回時略過已觀看的影片",
+    "forceLandscape": "強制橫向螢幕",
+    "forceLandscapeDescription": "在手機上保持橫向顯示，即使自動旋轉已關閉。在平板電腦與展開的折疊裝置上，Android 可能會忽略此設定。",
+    "theme": {
+      "label": "主題",
+      "system": "系統",
+      "dark": "深色",
+      "light": "淺色",
+      "hint": "套用至應用程式與 YouTube。若 webview 未反映變更，請手動重新啟動。"
+    },
+    "dynamicColor": {
+      "label": "動態色彩",
+      "hint": "使用系統調色盤色彩。"
+    },
+    "language": {
+      "label": "語言",
+      "system": "系統",
+      "hint": "選擇語言或遵循系統語言。"
+    },
+    "login": {
+      "label": "若無法從 webview 登入，請嘗試此方式",
+      "button": "登入 YouTube"
+    },
+    "openUrlLabel": "直接打開支援的 URL",
+    "webview": {
+      "clearLabel": "清除 webview 資料"
+    },
+    "userAgent": {
+      "title": "自訂 User Agent",
+      "default": "預設 User Agent"
+    },
+    "importList": "匯入連結清單",
+    "importTakeout": "從 YouTube Takeout 匯入",
+    "exportLabel": "將書籤匯出為 CSV 檔案",
+    "importSettings": "匯入設定",
+    "importSettingsDescription": "從 NouTube 設定檔還原設定",
+    "importSettingsConfirm": "這將會取代您目前的設定、封鎖名單、使用者樣式與自訂腳本。是否繼續？",
+    "importSettingsWithScriptsConfirm": "此檔案包含 {{count}} 個已啟用的自訂腳本，可能會在 YouTube 內執行程式碼。僅在您信任此檔案時繼續。您目前的設定、封鎖名單、使用者樣式與自訂腳本將被取代。",
+    "importSettingsDone": "已匯入：{{sections}}",
+    "exportSettings": "匯出設定",
+    "exportSettingsDescription": "將設定、封鎖名單、使用者樣式與自訂腳本儲存為 JSON 檔案",
+    "injectCookie": "若無法從 webview 登入，請注入 Cookie",
+    "injectCookieTitle": "將驗證 Cookie 注入 webview",
+    "injectCookieHint": "從您的電腦瀏覽器複製 Cookie 標頭值。這是無法透過電子郵件/密碼登入時的解決方法。",
+    "googleLoginCookieHint": "Google 登入通常無法在 webview 中運作。您可能需要從已登入的瀏覽器中注入 Cookie。",
+    "cookieFaq": "如何注入 Cookie",
+    "injectCookieAction": "注入 Cookie",
+    "groupYouTube": "YouTube",
+    "groupNouTube": "NouTube",
+    "preferencesComments": "留言",
+    "sidebar": "側邊欄",
+    "preferencesYouTubeHint": "YouTube 偏好設定",
+    "preferencesNouTubeHint": "NouTube 偏好設定"
+  },
+  "native": {
+    "format_bestQuality": "最佳畫質",
+    "format_bestQualityDesc": "最高 {{height}}p 影片 + 音訊",
+    "format_1080pDesc": "1080p 影片 + 音訊",
+    "format_720pDesc": "720p 影片 + 音訊",
+    "format_audioOnly": "僅音訊",
+    "format_audio": "音訊 ({{ext}})",
+    "format_audioStreamDesc": "最佳音訊串流",
+    "format_audioMp3Desc": "轉碼為 MP3 的最佳音訊",
+    "download_complete": "下載完成",
+    "download_failed": "下載失敗"
+  },
+  "sync": {
+    "label": "同步",
+    "hint": "作為進階使用者，在手機與電腦之間同步書籤。",
+    "currentPlan": "目前方案",
+    "managePlan": "管理方案",
+    "freePlan": "免費",
+    "deleteAccount": "刪除帳號",
+    "buy": "透過 App Store 訂閱",
+    "restore": "還原購買項目",
+    "manageIos": "在 App Store 中管理",
+    "purchaseTitle": "綁定訂閱",
+    "purchaseConfirm": "此訂閱將會連結至 {{email}}，並在您登入此 NouTube 帳號的任何裝置上解鎖同步功能。",
+    "priceLoading": "正在載入 App Store 價格...",
+    "purchasePending": "購買等待核准中。核准後將會解鎖同步功能。",
+    "productUnavailable": "App Store 產品尚不可用。",
+    "noPurchaseToRestore": "找不到可還原的 NouTube Sync 購買項目。",
+    "activeViaIos": "已透過 App Store 啟用",
+    "signOutSwitch": "登出並切換帳號",
+    "expiresAt": "續訂或到期日：{{value}}",
+    "legalNotice": "除非取消，否則訂閱將自動續訂。訂閱即表示您同意使用條款 (EULA) 與隱私權政策。",
+    "termsOfUse": "使用條款 (EULA)",
+    "privacyPolicy": "隱私權政策",
+    "accountChoiceTitle": "來自其他帳號的資料",
+    "accountChoiceMessage": "此裝置上的書籤、資料夾、設定與樣式曾與另一個 NouTube 帳號同步。同步已暫停，直到您選擇如何處理這些資料。",
+    "accountChoiceUseAccount": "使用此帳號的資料",
+    "accountChoiceMerge": "將此裝置的資料合併至帳號",
+    "accountChoiceLater": "稍後",
+    "accountChoiceHint": "使用此帳號的資料將會取代此裝置上的內容。合併則會將此裝置獨有的內容新增至此帳號。無論選擇哪種方式，都會先保留此裝置的備份。",
+    "accountChoiceToast": "同步已暫停：此裝置包含來自其他帳號的資料。請在「設定 › 同步」中選擇處理方式。",
+    "accountChoiceFailed": "無法將資料切換至此帳號：{{message}}",
+    "exportSwitchBackup": "匯出切換前的資料",
+    "exportSwitchBackupHint": "儲存於 {{date}}。將書籤儲存為 CSV，並將設定儲存為備份檔案，以便在「設定」中匯入。",
+    "mergeBackupHint": "另一部裝置變更了與此裝置相同的部分內容，且其變更已被保留。您可以還原此裝置原本的內容。",
+    "restoreMergeBackup": "還原 {{date}} 的 {{name}}",
+    "backupSettings": "設定",
+    "backupUserStyles": "樣式與腳本"
+  },
+  "pageLoadError": {
+    "title": "無法載入此頁面",
+    "description": "請檢查您的連線，然後重試。"
+  },
+  "extension": {
+    "openOptions": "封鎖名單與使用者樣式",
+    "reloadTabs": "重新載入 YouTube 分頁",
+    "applyHint": "部分選項僅在下次載入頁面時生效。",
+    "userScriptsUnavailable": "使用者腳本需要瀏覽器的使用者腳本權限。在 Chrome 中，請開啟擴充功能詳細資訊頁面並允許使用者腳本。",
+    "feeds": "動態",
+    "library": "媒體庫",
+    "signIn": "登入",
+    "signedOut": "未登入",
+    "syncNow": "立即同步",
+    "refreshFeeds": "重新整理動態",
+    "manageFeeds": "管理動態",
+    "account": "帳號與同步",
+    "more": "更多",
+    "openExpanded": "在新分頁中打開",
+    "openYouTube": "打開 YouTube",
+    "openYouTubeMusic": "打開 YouTube Music",
+    "saveCurrentPage": "儲存目前頁面"
+  },
+  "shortcuts": {
+    "title": "鍵盤快速鍵",
+    "hint": "在文字欄位中輸入時，將忽略字母快速鍵。",
+    "newTab": "新分頁",
+    "reopenClosedTab": "重新打開關閉的分頁",
+    "closeTab": "關閉分頁",
+    "selectTab": "切換至分頁 1-9",
+    "library": "媒體庫",
+    "history": "歷史紀錄",
+    "openUrl": "打開 URL",
+    "download": "下載",
+    "settings": "設定",
+    "shortcuts": "鍵盤快速鍵",
+    "closeModal": "關閉對話框或面板"
+  },
+  "taskbar": {
+    "previous": "上一個",
+    "play": "播放",
+    "pause": "暫停",
+    "next": "下一個"
   }
 }

@@ -90,16 +90,22 @@
     "queue": "Cola",
     "downloadVideo": "Descargar vídeo",
     "downloadsFolder": "Cartafol de descargas",
+    "useDownloadsFolder": "Usar o cartafol Descargas",
+    "failedToSelectFolder": "Non foi posible seleccionar un cartafol. Inténtao de novo.",
     "downloadUseCookies": "Usa as miñas cookies",
     "downloadUseCookiesHint": "Necesario para vídeos con restrición de idade, exclusivos para membros ou privados. Pode pechar a túa sesión en YouTube e, ao usar unha conta deste xeito, existe o risco de que sexa sinalada.",
     "activeDownloads": "Descargas activas",
     "downloadHistory": "Historial de descargas",
     "starting": "Comezando ...",
     "downloadComplete": "Descarga completa",
+    "downloadIosHint": "Descarga un único MP4 cando estea dispoñible. Descarga só vídeos que teñas permiso para gardar.",
+    "exportDownload": "Exportar",
     "downloadFailed": "A descarga fallou",
     "downloadErrorBlocked": "YouTube rexeitou esta descarga. Require un token que yt-dlp aínda non pode xerar, polo que, polo de agora, non é posible descargar este vídeo; a maioría dos demais vídeos seguen funcionando.",
     "downloadErrorSignIn": "YouTube require unha sesión iniciada para este vídeo. Activa a opción \"Usar as miñas cookies\" e téntao de novo.",
+    "downloadErrorSignInIos": "YouTube require iniciar sesión para este vídeo, o cal non é compatible en iOS.",
     "downloadErrorFormat": "Ese formato xa non está dispoñible. Carga os formatos de novo e escolle outro.",
+    "downloadErrorFormatIos": "Non hai dispoñible ningún formato MP4 progresivo compatible para este vídeo.",
     "downloadErrorUnavailable": "Este vídeo non está dispoñible.",
     "downloadErrorNetwork": "Non foi posible conectar con YouTube. Comproba a túa conexión e téntao de novo.",
     "failedToLoadFormats": "Produciuse un erro ao cargar os formatos",
@@ -143,6 +149,7 @@
   },
   "feeds": {
     "notificationTitle": "Novos vídeos no teu feed",
+    "communityPost": "Publicación da comunidade",
     "notificationSummary_one": "{{count}} novo vídeo de {{channels}} canles",
     "notificationSummary_other": "{{count}} novos vídeos de {{channels}} canles",
     "notificationBody_one": "{{count}} novo vídeo de {{channel}}",
@@ -237,6 +244,20 @@
       "bottom": "Parte inferior"
     },
     "toolbarButtons": "Botóns da barra de ferramentas",
+    "toolbarButton": {
+      "library": "Biblioteca",
+      "back": "Atrás",
+      "forward": "Adiante",
+      "home": "Inicio",
+      "switchHome": "YouTube / YouTube Music",
+      "speed": "Velocidade de reprodución",
+      "quality": "Calidade do vídeo",
+      "sleepTimer": "Temporizador de apagado",
+      "queue": "Cola",
+      "scripts": "Scripts fixados",
+      "moveUp": "Mover cara arriba",
+      "moveDown": "Mover cara abaixo"
+    },
     "showHomeButtonInHeader": "Amosar o botón Inicio na barra de ferramentas",
     "showBackButtonInHeader": "Amosar o botón Atrás na barra de ferramentas",
     "showForwardButtonInHeader": "Amosar o botón Adiante na barra de ferramentas",
@@ -278,6 +299,8 @@
     "pictureInPicture": "Imaxe-en-imaxe",
     "pictureInPictureHint": "Mantén o vídeo en reprodución nunha xanela flotante cando saias da aplicación.",
     "preferH264": "Preferir H.264 (block VP9/AV1)",
+    "disableAutoplay": "Desactivar a reprodución automática",
+    "disableAutoplayHint": "Mantén desactivada a opción de reprodución automática de YouTube para evitar que se reproduzan os seguintes vídeos recomendados. As colas e as listas de reprodución seguirán reproducíndose.",
     "showDislikes": "Amosar os «non me gusta»",
     "showOriginalVideoTitle": "Amosar o título orixinal do vídeo",
     "systemCaptionStyle": {
@@ -332,6 +355,9 @@
         },
         "hideEndScreens": {
           "label": "Agochar pantallas finais"
+        },
+        "hideComments": {
+          "label": "Ocultar comentarios"
         }
       },
       "custom": {
@@ -375,12 +401,16 @@
       }
     },
     "channelsFeed": "Feeds das canles",
+    "feedPosts": "Publicacións da comunidade no feed",
+    "feedPostsDescription": "Comproba tamén a lapela Publicacións de cada canle gardada. Actualizar as fontes consume máis datos.",
     "feedNotifications": "Notificacións de vídeos novos no feed",
     "feedNotificationsDescription": "As canles gardadas compróbanse en segundo plano. O sistema pode atrasar a entrega. Se pechas a aplicación de forma forzada, as comprobacións deteranse ata que a volvas abrir.",
     "feedNotificationsUnavailable": "Permite as notificacións e a actividade en segundo plano na configuración do sistema para activar as alertas do feed.",
     "feedNotificationsError": "Non foi posible activar as notificacións da fonte. Téntao de novo.",
     "watchHistory": "Ver historial",
     "replaceWatchNavigation": "Retroceder omite os vídeos vistos",
+    "forceLandscape": "Forzar a orientación horizontal",
+    "forceLandscapeDescription": "Mantén a aplicación en orientación horizontal nos teléfonos, mesmo cando a rotación automática estea desactivada. É posible que Android ignore isto nas tabletas e nos dispositivos pregables despregados.",
     "theme": {
       "label": "Tema",
       "system": "Sistema",
@@ -430,11 +460,7 @@
     "preferencesComments": "Comentarios",
     "sidebar": "Barra lateral",
     "preferencesYouTubeHint": "Preferencias de YouTube",
-    "preferencesNouTubeHint": "Preferencias de Noutube",
-    "disableAutoplay": "Desactivar a reprodución automática",
-    "disableAutoplayHint": "Mantén desactivada a opción de reprodución automática de YouTube para evitar que se reproduzan os seguintes vídeos recomendados. As colas e as listas de reprodución seguirán reproducíndose.",
-    "forceLandscape": "Forzar a orientación horizontal",
-    "forceLandscapeDescription": "Mantén a aplicación en orientación horizontal nos teléfonos, mesmo cando a rotación automática estea desactivada. É posible que Android ignore isto nas tabletas e nos dispositivos pregables despregados."
+    "preferencesNouTubeHint": "Preferencias de Noutube"
   },
   "native": {
     "format_bestQuality": "Mellor calidade",
@@ -507,5 +533,26 @@
     "openYouTube": "Abrir YouTube",
     "openYouTubeMusic": "Abrir YouTube Music",
     "saveCurrentPage": "Gardar a páxina actual"
+  },
+  "shortcuts": {
+    "title": "Atallos de teclado",
+    "hint": "Os atallos con letras ignóranse mentres se escribe nun campo de texto.",
+    "newTab": "Nova lapela",
+    "reopenClosedTab": "Reabrir a lapela pechada",
+    "closeTab": "Pechar lapela",
+    "selectTab": "Cambiar á lapela 1-9",
+    "library": "Biblioteca",
+    "history": "Historial",
+    "openUrl": "Abrir URL",
+    "download": "Descargar",
+    "settings": "Axustes",
+    "shortcuts": "Atallos de teclado",
+    "closeModal": "Pechar diálogo ou panel"
+  },
+  "taskbar": {
+    "previous": "Anterior",
+    "play": "Reproducir",
+    "pause": "Pausar",
+    "next": "Seguinte"
   }
 }
