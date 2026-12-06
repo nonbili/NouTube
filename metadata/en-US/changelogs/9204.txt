@@ -1,0 +1,8 @@
+- Move playback controls to the scrolling toolbar with faded edges on Android
+- Embed metadata and cover art in Opus downloads
+- Apply channel blocklist to community posts and polls
+- Keep like/dislike buttons visible when hiding the Ask button
+- Fix swipe-to-fullscreen handling on Android
+- Fix invisible input text in cookie and sleep timer dialogs
+- Fix Save to Photos crash on iOS and keep toolbar clear of iPadOS window controls
+- Add Arabic, Greek, Estonian, Hungarian, Korean, Latvian, Dutch, Swedish, and Thai locales and update translations
