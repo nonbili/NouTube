@@ -2,6 +2,35 @@ require "shellwords"
 
 default_platform(:ios)
 
+# altool can report this missing resume file as an error after a successful upload.
+def altool_resume_file_warning_only?(message)
+  header, marker, output = message.partition("[Application Loader Error Output]:")
+  return false unless header.strip == "Error uploading ipa file:" && !marker.empty?
+
+  lines = output.lines.map(&:strip).reject(&:empty?)
+  !lines.empty? && lines.all? { |line| line.include?("Failed to create URL for 'CDUploaderStateInfoResumeFilePath'") }
+end
+
+def wait_for_ios_build(app_identifier, app_version, build_number, wait_for_beta_detail: false)
+  app = Spaceship::ConnectAPI::App.find(app_identifier)
+  UI.user_error!("App not found: #{app_identifier}") unless app
+
+  build = FastlaneCore::BuildWatcher.wait_for_build_processing_to_be_complete(
+    app_id: app.id,
+    platform: Spaceship::ConnectAPI::Platform::IOS,
+    app_version: app_version,
+    build_version: build_number,
+    poll_interval: 15,
+    return_spaceship_testflight_build: false,
+    select_latest: app_version.to_s.empty?,
+    wait_for_build_beta_detail_processing: wait_for_beta_detail
+  )
+  unless build.processing_state == Spaceship::ConnectAPI::Build::ProcessingState::VALID
+    UI.user_error!("App Store Connect could not process iOS build #{build_number}: #{build.processing_state}")
+  end
+  build
+end
+
 platform :ios do
   private_lane :asc_api_key do
     key_id = ENV["APP_STORE_KEY_ID"]
@@ -95,16 +124,28 @@ platform :ios do
         uses_non_exempt_encryption: ENV["IOS_USES_ENCRYPTION"] == "1"
       }
 
+      distribute_options = testflight_options.merge(distribute_only: true, app_platform: "ios")
+
       if skip_binary_upload
-        testflight_options[:distribute_only] = true
-        testflight_options[:app_platform] = "ios"
-        testflight_options[:app_version] = app_version
-        testflight_options[:build_number] = build_number
-      else
-        testflight_options[:ipa] = ipa_path
+        upload_to_testflight(distribute_options.merge(app_version: app_version, build_number: build_number))
+        next
       end
 
-      upload_to_testflight(testflight_options)
+      begin
+        upload_to_testflight(testflight_options.merge(ipa: ipa_path))
+      rescue FastlaneCore::Interface::FastlaneError => e
+        raise unless altool_resume_file_warning_only?(e.message)
+        UI.important("Continuing after altool's missing resume-file warning")
+
+        # The binary is uploaded, but pilot aborted before distributing it.
+        build = wait_for_ios_build(
+          app_identifier,
+          FastlaneCore::IpaFileAnalyser.fetch_app_version(ipa_path),
+          FastlaneCore::IpaFileAnalyser.fetch_app_build(ipa_path),
+          wait_for_beta_detail: true
+        )
+        upload_to_testflight(distribute_options.merge(app_version: build.app_version, build_number: build.version))
+      end
       next
     end
 
@@ -132,12 +173,34 @@ platform :ios do
     }
 
     if skip_binary_upload
-      upload_options[:build_number] = build_number
-    else
-      upload_options[:ipa] = ipa_path
+      if submit_for_review && !build_number.to_s.empty? && build_number != "latest"
+        build = wait_for_ios_build(app_identifier, app_version, build_number)
+        build_number = build.version
+      end
+      upload_to_app_store(upload_options.merge(build_number: build_number))
+      next
     end
 
-    upload_to_app_store(upload_options)
+    begin
+      upload_to_app_store(upload_options.merge(ipa: ipa_path, submit_for_review: false))
+    rescue FastlaneCore::Interface::FastlaneError => e
+      raise unless altool_resume_file_warning_only?(e.message)
+      UI.important("Continuing after altool's missing resume-file warning")
+    end
+
+    if submit_for_review
+      app_version ||= FastlaneCore::IpaFileAnalyser.fetch_app_version(ipa_path)
+      build_number = FastlaneCore::IpaFileAnalyser.fetch_app_build(ipa_path)
+      build = wait_for_ios_build(app_identifier, app_version, build_number)
+      upload_to_app_store(upload_options.merge(
+        app_version: build.app_version,
+        build_number: build.version,
+        skip_binary_upload: true,
+        skip_metadata: true,
+        skip_app_version_update: true,
+        reject_if_possible: false
+      ))
+    end
   end
 
   desc "Upload screenshots to App Store Connect"
