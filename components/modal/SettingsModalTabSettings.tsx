@@ -375,13 +375,16 @@ export const SettingsPreferencesContent = () => {
             value={settings.restoreOnStart}
             onPress={() => settings$.restoreOnStart.set(!settings.restoreOnStart)}
           />
-          <SettingsToggleRow
-            label={t('settings.autoplayQueueOnLaunch')}
-            description={t('settings.autoplayQueueOnLaunchHint')}
-            icon="play-circle"
-            value={settings.autoplayQueueOnLaunch}
-            onPress={() => settings$.autoplayQueueOnLaunch.set(!settings.autoplayQueueOnLaunch)}
-          />
+          {nIf(
+            !isWeb,
+            <SettingsToggleRow
+              label={t('settings.autoplayQueueOnLaunch')}
+              description={t('settings.autoplayQueueOnLaunchHint')}
+              icon="play-circle"
+              value={settings.autoplayQueueOnLaunch}
+              onPress={() => settings$.autoplayQueueOnLaunch.set(!settings.autoplayQueueOnLaunch)}
+            />,
+          )}
           {nIf(
             !isWeb,
             <SettingsToggleRow

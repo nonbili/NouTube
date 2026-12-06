@@ -10,8 +10,8 @@ import { createLogger } from '@/lib/log'
 import { EmbedVideoModal } from '@/components/modal/EmbedVideoModal'
 import NouTubeViewModule, { NouTubeView } from '@/modules/nou-tube-view'
 import { AppState, StyleSheet, View } from 'react-native'
-import { setPageUrl } from '@/lib/page'
-import { advanceQueue, trackQueuePlaying } from '@/lib/queue'
+import { setPageUrl, getVideoId } from '@/lib/page'
+import { advanceQueue, trackQueuePlaying, getQueueResumeUrl } from '@/lib/queue'
 import { getLastPlaying } from '@/lib/last-playing'
 import { normalizeUrl } from '@/lib/url'
 import { showToast } from '@/lib/toast'
@@ -660,29 +660,22 @@ export const MainPageContent: React.FC<{ contentJs: string }> = ({ contentJs }) 
     const home = isYTMusic ? 'https://music.youtube.com' : 'https://m.youtube.com'
 
     // Autoplay queue on launch: resume queue where it was left off
+    // fall through if queue empty or fully played
     const autoplayQueue = settings$.autoplayQueueOnLaunch.get()
-    const queueItems = queue$.bookmarks.get()
-    if (autoplayQueue && queueItems.length > 0) {
-      restored = true
-      const lastPlayedUrl = queue$.lastPlayedUrl.get()
-      const lastPlayedEnded = queue$.lastPlayedEnded.get()
-      const lastPlayedId = getVideoId(lastPlayedUrl)
-      const lastPlayedIndex = lastPlayedId ? queueItems.findIndex((x) => getVideoId(x.url) == lastPlayedId) : -1
-      let url: string
-      if (lastPlayedIndex < 0) {
-        url = queueItems[0].url
-      } else {
-        url = lastPlayedEnded ? queueItems[lastPlayedIndex + 1]?.url || queueItems[lastPlayedIndex].url : queueItems[lastPlayedIndex].url
-      }
-      url = normalizeUrl(url)
-      if (isSplitWatchEnabled() && isWatchUrl(url)) {
-        skipFirstUrlObserve.current = true
-        ui$.url.set(home)
-        openInPlayer(url)
+    if (autoplayQueue) {
+      const resume = getQueueResumeUrl()
+      if (resume) {
+        restored = true
+        const url = normalizeUrl(resume.url)
+        if (isSplitWatchEnabled() && isWatchUrl(url)) {
+          skipFirstUrlObserve.current = true
+          ui$.url.set(home)
+          openInPlayer(url)
+          return
+        }
+        ui$.url.set(url)
         return
       }
-      ui$.url.set(url)
-      return
     }
 
     // Start straight on the last playing video with its position in the url:
