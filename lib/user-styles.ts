@@ -106,9 +106,20 @@ export const builtinUserStyleDefinitions: BuiltinUserStyleDefinition[] = [
     id: 'hide-ask-button',
     labelKey: 'settings.userStyles.builtin.hideAskButton.label',
     css: css`
-      .you-chat-entrypoint-button,
+      .you-chat-entrypoint-button:not(.ytCompactifyVideoActionBarViewModelActionButton),
       yt-button-view-model:has(> .you-chat-entrypoint-button) {
         display: none !important;
+      }
+
+      /*
+       * The compact watch action bar keeps all its buttons at opacity 0 until
+       * every one of them measures wider than 0, so display:none here would hide
+       * like, dislike and share too. Take it out of the row but keep its size.
+       */
+      .ytCompactifyVideoActionBarViewModelActionButton.you-chat-entrypoint-button {
+        position: absolute !important;
+        visibility: hidden !important;
+        pointer-events: none !important;
       }
     `,
   },
