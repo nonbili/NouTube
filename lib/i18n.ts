@@ -13,6 +13,7 @@ import plText from '@/locales/pl.json'
 import ptText from '@/locales/pt.json'
 import ptBRText from '@/locales/pt_BR.json'
 import ruText from '@/locales/ru.json'
+import thText from '@/locales/th.json'
 import trText from '@/locales/tr.json'
 import ukText from '@/locales/uk.json'
 import viText from '@/locales/vi.json'
@@ -20,7 +21,7 @@ import zhHansText from '@/locales/zh_Hans.json'
 import zhHantText from '@/locales/zh_Hant.json'
 import type { Locale } from 'expo-localization'
 
-export const supportedI18nLanguages = ['de', 'en', 'es', 'fr', 'gl', 'id', 'it', 'ja', 'pl', 'pt', 'pt_BR', 'ru', 'tr', 'uk', 'vi', 'zh_Hans', 'zh_Hant'] as const
+export const supportedI18nLanguages = ['de', 'en', 'es', 'fr', 'gl', 'id', 'it', 'ja', 'pl', 'pt', 'pt_BR', 'ru', 'th', 'tr', 'uk', 'vi', 'zh_Hans', 'zh_Hant'] as const
 export type SupportedI18nLanguage = (typeof supportedI18nLanguages)[number]
 
 export const i18nLanguageNativeNames: Record<SupportedI18nLanguage, string> = {
@@ -36,6 +37,7 @@ export const i18nLanguageNativeNames: Record<SupportedI18nLanguage, string> = {
   pt: 'Português',
   pt_BR: 'Português (Brasil)',
   ru: 'Русский',
+  th: 'ไทย',
   tr: 'Türkçe',
   uk: 'Українська',
   vi: 'Tiếng Việt',
@@ -79,6 +81,9 @@ const resources: Resource = {
   },
   ru: {
     translation: ruText,
+  },
+  th: {
+    translation: thText,
   },
   tr: {
     translation: trText,
