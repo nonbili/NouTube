@@ -4,7 +4,7 @@ import { BaseCenterModal } from './BaseCenterModal'
 import { NouText } from '../NouText'
 import { TextInput, View } from 'react-native'
 import { useEffect, useState } from 'react'
-import { gray } from '@radix-ui/colors'
+import { useTwColor } from '@/lib/theme'
 import { NouButton } from '../button/NouButton'
 import { t } from 'i18next'
 import { showToast } from '@/lib/toast'
@@ -27,6 +27,7 @@ export const SleepTimerModal = () => {
   const supported = hasSleepTimerNativeSupport()
   const { active, remainingMs } = useSleepTimerStatus(sleepTimerModalOpen)
   const [text, setText] = useState('')
+  const tw = useTwColor()
   const [replaceMode, setReplaceMode] = useState(false)
   const onClose = () => ui$.sleepTimerModalOpen.set(false)
 
@@ -79,11 +80,11 @@ export const SleepTimerModal = () => {
 
   return (
     <BaseCenterModal onClose={onClose}>
-      <View className="p-5">
-        <NouText className="mb-2 text-lg font-semibold">{t('sleepTimer.label')}</NouText>
+      <View className="p-6">
+        <NouText className="mb-3 text-xl font-semibold">{t('sleepTimer.label')}</NouText>
         {showingActiveState ? (
           <>
-            <NouText className="mb-3 text-sm leading-5 text-gray-400">{t('sleepTimer.activeHint')}</NouText>
+            <NouText className="mb-3 text-sm leading-5 text-zinc-600 dark:text-zinc-400">{t('sleepTimer.activeHint')}</NouText>
             <NouText className="mb-6 text-4xl font-semibold tracking-tight">
               {formatSleepTimerRemaining(remainingMs)}
             </NouText>
@@ -98,7 +99,7 @@ export const SleepTimerModal = () => {
           </>
         ) : (
           <>
-            <NouText className="mb-5 text-sm leading-5 text-gray-400">{t('sleepTimer.hint')}</NouText>
+            <NouText className="mb-5 text-sm leading-5 text-zinc-600 dark:text-zinc-400">{t('sleepTimer.hint')}</NouText>
 
             <View className="mb-5 flex-row flex-wrap gap-2">
               {SLEEP_TIMER_MINUTES_PRESETS.map((minutes) => (
@@ -109,11 +110,11 @@ export const SleepTimerModal = () => {
             </View>
 
             <TextInput
-              className="mb-6 rounded border border-gray-600 p-3 text-white text-sm"
+              className="mb-6 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-4 py-3 text-sm text-zinc-900 dark:text-white"
               value={text}
               onChangeText={setText}
               placeholder={t('sleepTimer.customPlaceholder')}
-              placeholderTextColor={gray.gray11}
+              placeholderTextColor={tw('zinc-500')}
               keyboardType="number-pad"
             />
 
