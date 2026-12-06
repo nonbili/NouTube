@@ -1,7 +1,7 @@
-YouTube und YouTube Music in einer einzigen App. Keine Werbung, Wiedergabe im Hintergrund.
-<ul><li>Merkliste und Musikbibliothek verwalten (ohne Anmeldung)</li><li>Wiedergabeverlauf verwalten (ohne Anmeldung)</li><li>Videos herunterladen</li><li>RSS-Feed-Reader für YouTube-Kanäle</li><li>Kurzvideos ausblenden</li><li>Live-Chat</li><li>Originalton abspielen</li><li>Mit CSS anpassen</li></ul>
-<h2>So funktioniert's</h2>
-<ul><li>https://m.youtube.com und https://music.youtube.com in die Android-Webansicht einbinden</li><li>Code zum Blockieren von Werbung einfügen</li><li>Wiedergabesteuerung integrieren und Hintergrundwiedergabe unterstützen</li></ul>
-<h2>Desktop-Version</h2>
-Die Desktop-Version basiert auf demselben Code wie die mobile Version.
-Lade die Linux-/macOS-/Windows-Version von <a href="https://github.com/nonbili/NouTube-Desktop/releases">NouTube-Desktop</a> herunter.
+YouTube und YouTube Music in einer App. Werbefrei, läuft im Hintergrund.
+<ul><li>Werbefreie Wiedergabe und Hintergrundwiedergabe mit Bild-im-Bild und Sleep-Timer</li><li>SponsorBlock</li><li>Merkliste, Musikbibliothek und Wiedergabeverlauf ohne Anmeldung verwalten</li><li>Videos herunterladen</li><li>RSS-Feed-Reader für YouTube-Kanäle</li><li>Ablenkungen reduzieren (Shorts, Kommentare und mehr ausblenden)</li><li>Sperrliste für Kanäle und Keywords</li><li>Live-Chat, Original-Tonspur und Kommentarübersetzung direkt auf dem Gerät</li><li>Mit CSS und User-Skripten anpassen</li></ul>
+<h2>So funktioniert es</h2>
+<ul><li>Bettet https://m.youtube.com und https://music.youtube.com in Android WebView ein</li><li>Injiziert Skripte, um Werbung zu blockieren und die Wiedergabe zu verbessern</li><li>Bindet die Mediensteuerung an, um Hintergrundwiedergabe zu unterstützen</li></ul>
+<h2>Weitere Plattformen</h2>
+NouTube nutzt dieselbe Codebasis für Android, iOS, Desktop und Browser-Erweiterungen.
+Lade Versionen für Linux/macOS/Windows von <a href="https://github.com/nonbili/NouTube-Desktop/releases">NouTube-Desktop</a> herunter.

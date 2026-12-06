@@ -1,0 +1,7 @@
+YouTube ve YouTube Music tek bir uygulamada. Reklamsız, arka planda oynatır.
+<ul><li>Resim İçinde Resim ve uyku zamanlayıcısı ile reklamsız ve arka planda oynatma</li><li>SponsorBlock</li><li>Giriş yapmadan izleme listesini, müzik kitaplığını ve izleme geçmişini yönetme</li><li>Videoları indirme</li><li>YouTube kanalları için RSS akış okuyucusu</li><li>Dikkat dağıtıcı kontrolleri (Shorts, yorumlar ve daha fazlasını gizleme)</li><li>Kanal ve anahtar kelime engelleme listesi</li><li>Canlı sohbet, orijinal ses parçası ve cihaz içi yorum çevirisi</li><li>CSS ve kullanıcı betikleri ile özelleştirme</li></ul>
+<h2>Nasıl çalışır</h2>
+<ul><li>https://m.youtube.com ve https://music.youtube.com adreslerini Android WebView içinde sarmalar</li><li>Reklamları engellemek ve oynatmayı geliştirmek için betikler enjekte eder</li><li>Arka planda oynatmayı desteklemek için medya kontrollerini bağlar</li></ul>
+<h2>Diğer platformlar</h2>
+NouTube; Android, iOS, Masaüstü ve tarayıcı uzantıları genelinde aynı kod tabanını paylaşır.
+Linux/macOS/Windows sürümlerini <a href="https://github.com/nonbili/NouTube-Desktop/releases">NouTube-Desktop</a> üzerinden indirin.

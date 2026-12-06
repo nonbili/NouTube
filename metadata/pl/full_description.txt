@@ -1,0 +1,7 @@
+YouTube i YouTube Music w jednej aplikacji. Bez reklam, odtwarzanie w tle.
+<ul><li>Odtwarzanie bez reklam i w tle, z Picture-in-Picture i wyłącznikiem czasowym</li><li>SponsorBlock</li><li>Zarządzanie listą do obejrzenia, biblioteką muzyczną i historią oglądania bez logowania</li><li>Pobieranie filmów</li><li>Czytnik kanałów RSS dla kanałów YouTube</li><li>Kontrola elementów rozpraszających (ukrywanie Shorts, komentarzy i więcej)</li><li>Czarna lista kanałów i słów kluczowych</li><li>Czat na żywo, oryginalna ścieżka dźwiękowa i tłumaczenie komentarzy na urządzeniu</li><li>Personalizacja za pomocą CSS i skryptów użytkownika</li></ul>
+<h2>Jak to działa</h2>
+<ul><li>Opakowanie https://m.youtube.com i https://music.youtube.com w Android WebView</li><li>Wstrzykiwanie skryptów w celu blokowania reklam i ulepszania odtwarzania</li><li>Przechwytywanie elementów sterowania multimediami do obsługi odtwarzania w tle</li></ul>
+<h2>Inne platformy</h2>
+NouTube współdzieli tę samą bazę kodu na platformach Android, iOS, Desktop i w rozszerzeniach przeglądarek.
+Pobierz wersje na Linux/macOS/Windows z <a href="https://github.com/nonbili/NouTube-Desktop/releases">NouTube-Desktop</a>.

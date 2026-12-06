@@ -1,7 +1,7 @@
 YouTube and YouTube Music in a single app. No ads, plays in the background.
-<ul><li>Manage watchlist, music library without login</li><li>Manage watch history without login</li><li>Download video</li><li>RSS feed reader for YouTube channels</li><li>Hide shorts</li><li>Live chat</li><li>Play original audio</li><li>Customize with CSS</li></ul>
+<ul><li>Ad-free and background playback, with Picture-in-Picture and sleep timer</li><li>SponsorBlock</li><li>Manage watchlist, music library, and watch history without login</li><li>Download videos</li><li>RSS feed reader for YouTube channels</li><li>Distraction controls (hide Shorts, comments, and more)</li><li>Channel and keyword blocklist</li><li>Live chat, original audio track, and on-device comment translation</li><li>Customize with CSS and user scripts</li></ul>
 <h2>How it works</h2>
-<ul><li>Wrap https://m.youtube.com and https://music.youtube.com in Android webview</li><li>Inject code to block ads</li><li>Hook playback controls and support playing in background</li></ul>
-<h2>Desktop version</h2>
-Desktop version shares the same code base with mobile version.
-Download Linux/macOS/Windows version from <a href="https://github.com/nonbili/NouTube-Desktop/releases">NouTube-Desktop</a>.
+<ul><li>Wrap https://m.youtube.com and https://music.youtube.com in Android WebView</li><li>Inject scripts to block ads and enhance playback</li><li>Hook media controls to support background playback</li></ul>
+<h2>Other platforms</h2>
+NouTube shares the same codebase across Android, iOS, Desktop, and browser extensions.
+Download Linux/macOS/Windows versions from <a href="https://github.com/nonbili/NouTube-Desktop/releases">NouTube-Desktop</a>.

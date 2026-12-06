@@ -1,0 +1,7 @@
+YouTube och YouTube Music i en app. Inga annonser, spelas i bakgrunden.
+<ul><li>Reklamfri uppspelning och bakgrundsuppspelning, med bild-i-bild och insomningstimer</li><li>SponsorBlock</li><li>Hantera visningslista, musikbibliotek och visningshistorik utan inloggning</li><li>Ladda ner videor</li><li>RSS-läsare för YouTube-kanaler</li><li>Distraktionskontroller (dölj Shorts, kommentarer och mer)</li><li>Blockeringslista för kanaler och nyckelord</li><li>Livechatt, originalljudspår och kommentaröversättning på enheten</li><li>Anpassa med CSS och användarskript</li></ul>
+<h2>Hur det fungerar</h2>
+<ul><li>Kapsla in https://m.youtube.com och https://music.youtube.com i Android WebView</li><li>Injicera skript för att blockera annonser och förbättra uppspelningen</li><li>Koppla mediakontroller för att stödja bakgrundsuppspelning</li></ul>
+<h2>Andra plattformar</h2>
+NouTube delar samma kodbas över Android, iOS, Desktop och webbläsartillägg.
+Ladda ner versioner för Linux/macOS/Windows från <a href="https://github.com/nonbili/NouTube-Desktop/releases">NouTube-Desktop</a>.

@@ -1,0 +1,7 @@
+YouTube와 YouTube Music을 하나의 앱에서. 광고 없는 백그라운드 재생.
+<ul><li>광고 없는 백그라운드 재생, PIP(Picture-in-Picture) 및 수면 타이머 지원</li><li>SponsorBlock</li><li>로그인 없이 시청 목록, 음악 보관함, 시청 기록 관리</li><li>동영상 다운로드</li><li>YouTube 채널용 RSS 피드 리더</li><li>방해 요소 제어 (Shorts, 댓글 등 숨기기)</li><li>채널 및 키워드 차단 목록</li><li>실시간 채팅, 원본 오디오 트랙 및 기기 내 댓글 번역</li><li>CSS 및 유저 스크립트로 맞춤 설정</li></ul>
+<h2>작동 방식</h2>
+<ul><li>Android WebView로 https://m.youtube.com 및 https://music.youtube.com 래핑</li><li>스크립트를 삽입하여 광고 차단 및 재생 기능 향상</li><li>미디어 컨트롤을 후킹하여 백그라운드 재생 지원</li></ul>
+<h2>기타 플랫폼</h2>
+NouTube는 Android, iOS, Desktop 및 브라우저 확장 프로그램 전반에서 동일한 코드베이스를 공유합니다.
+Linux/macOS/Windows 버전은 <a href="https://github.com/nonbili/NouTube-Desktop/releases">NouTube-Desktop</a>에서 다운로드하세요.

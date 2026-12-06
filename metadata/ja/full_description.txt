@@ -1,0 +1,7 @@
+YouTubeとYouTube Musicを1つのアプリで。広告なし、バックグラウンド再生対応。
+<ul><li>広告なし・バックグラウンド再生、ピクチャーインピクチャーやスリープタイマーに対応</li><li>SponsorBlock</li><li>ログイン不要でウォッチリスト、音楽ライブラリ、再生履歴を管理</li><li>動画のダウンロード</li><li>YouTubeチャンネル向けRSSフィードリーダー</li><li>気を散らす要素の非表示（Shortsやコメントなどの非表示）</li><li>チャンネルおよびキーワードのブロックリスト</li><li>ライブチャット、オリジナル音声トラック、デバイス上でのコメント翻訳</li><li>CSSやユーザースクリプトによるカスタマイズ</li></ul>
+<h2>仕組み</h2>
+<ul><li>Android WebViewでhttps://m.youtube.comとhttps://music.youtube.comをラッピング</li><li>スクリプトを挿入して広告をブロックし、再生機能を拡張</li><li>メディアコントロールをフックしてバックグラウンド再生をサポート</li></ul>
+<h2>その他のプラットフォーム</h2>
+NouTubeはAndroid、iOS、Desktop、ブラウザ拡張機能で同一のコードベースを共有しています。
+Linux/macOS/Windows版は<a href="https://github.com/nonbili/NouTube-Desktop/releases">NouTube-Desktop</a>からダウンロードできます。

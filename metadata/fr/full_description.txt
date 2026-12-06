@@ -1,7 +1,7 @@
 YouTube et YouTube Music dans une seule application. Sans publicité, lecture en arrière-plan.
-<ul><li>Gérez votre playlist et votre bibliothèque musicale sans vous connecter</li><li>Gérez votre historique de lecture sans vous connecter</li><li>Télécharger la vidéo</li><li>Lecteur de flux RSS pour les chaînes YouTube</li><li>Masquez les courts métrages</li><li>Chat en direct</li><li>Lisez l'audio original</li><li>Personnaliser avec CSS</li></ul>
-<h2>Comment ça marche</h2>
-<ul><li>Intégrer https://m.youtube.com et https://music.youtube.com dans Android Webview</li><li>Injecter du code pour bloquer les publicités</li><li>Connecter les commandes de lecture et prendre en charge la lecture en arrière-plan</li></ul>
-<h2>Version bureau</h2>
-La version bureau partage la même base de code que la version mobile.
-Téléchargez la version Linux/macOS/Windows depuis <a href="https://github.com/nonbili/NouTube-Desktop/releases">NouTube-Desktop</a>.
+<ul><li>Lecture sans publicité et en arrière-plan, avec Picture-in-Picture et minuteur de veille</li><li>SponsorBlock</li><li>Gérer la liste de visionnage, la bibliothèque musicale et l'historique sans connexion</li><li>Télécharger des vidéos</li><li>Lecteur de flux RSS pour les chaînes YouTube</li><li>Contrôle des distractions (masquer les Shorts, les commentaires et plus)</li><li>Liste de blocage de chaînes et de mots-clés</li><li>Chat en direct, piste audio originale et traduction des commentaires sur l'appareil</li><li>Personnaliser avec CSS et scripts utilisateur</li></ul>
+<h2>Comment ça fonctionne</h2>
+<ul><li>Encapsuler https://m.youtube.com et https://music.youtube.com dans Android WebView</li><li>Injecter des scripts pour bloquer les publicités et améliorer la lecture</li><li>Intercepter les contrôles multimédias pour prendre en charge la lecture en arrière-plan</li></ul>
+<h2>Autres plateformes</h2>
+NouTube partage la même base de code sur Android, iOS, Desktop et les extensions de navigateur.
+Téléchargez les versions Linux/macOS/Windows depuis <a href="https://github.com/nonbili/NouTube-Desktop/releases">NouTube-Desktop</a>.

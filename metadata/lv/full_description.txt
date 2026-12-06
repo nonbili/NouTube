@@ -1,0 +1,7 @@
+YouTube un YouTube Music vienā lietotnē. Bez reklāmām, atskaņo fonā.
+<ul><li>Atskaņošana bez reklāmām un fonā ar attēls attēlā režīmu un miega taimeri</li><li>SponsorBlock</li><li>Pārvaldiet skatīšanās sarakstu, mūzikas bibliotēku un skatīšanās vēsturi bez pieteikšanās</li><li>Lejupielādējiet video</li><li>RSS plūsmas lasītājs YouTube kanāliem</li><li>Uzmanības novēršanas kontrole (paslēpt Shorts, komentārus un daudz ko citu)</li><li>Kanālu un atslēgvārdu bloķēšanas saraksts</li><li>Tiešraides tērzēšana, oriģinālais audio celiņš un komentāru tulkošana ierīcē</li><li>Pielāgojiet ar CSS un lietotāja skriptiem</li></ul>
+<h2>Kā tas darbojas</h2>
+<ul><li>Ietver https://m.youtube.com un https://music.youtube.com Android WebView</li><li>Ievada skriptus, lai bloķētu reklāmas un uzlabotu atskaņošanu</li><li>Pārtver multivides vadīklas, lai nodrošinātu atskaņošanu fonā</li></ul>
+<h2>Citas platformas</h2>
+NouTube izmanto to pašu kodu bāzi operētājsistēmās Android, iOS, Desktop un pārlūka paplašinājumos.
+Lejupielādējiet Linux/macOS/Windows versijas no <a href="https://github.com/nonbili/NouTube-Desktop/releases">NouTube-Desktop</a>.

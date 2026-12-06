@@ -1,0 +1,7 @@
+YouTube és YouTube Music egyetlen alkalmazásban. Reklámmentes, a háttérben is lejátszik.
+<ul><li>Reklámmentes és háttérlejátszás Kép a képben funkcióval és elalvásidőzítővel</li><li>SponsorBlock</li><li>Megnézendő videók, zenei könyvtár és előzmények kezelése bejelentkezés nélkül</li><li>Videók letöltése</li><li>RSS-hírolvasó YouTube-csatornákhoz</li><li>Zavaró tényezők szabályozása (Shorts, hozzászólások és egyebek elrejtése)</li><li>Csatorna- és kulcsszó-tiltólista</li><li>Élő csevegés, eredeti hangsáv és eszközön történő hozzászólás-fordítás</li><li>Testreszabás CSS és felhasználói scriptek segítségével</li></ul>
+<h2>Hogyan működik</h2>
+<ul><li>A https://m.youtube.com és a https://music.youtube.com beágyazása Android WebView-ba</li><li>Scriptek beillesztése a reklámok blokkolásához és a lejátszás javításához</li><li>Médiavezérlők bekötése a háttérlejátszás támogatásához</li></ul>
+<h2>Egyéb platformok</h2>
+A NouTube ugyanazt a kódbázist használja Androidon, iOS-en, Desktopon és a böngészőbővítményekben.
+Töltsd le a Linux/macOS/Windows verziókat innen: <a href="https://github.com/nonbili/NouTube-Desktop/releases">NouTube-Desktop</a>.

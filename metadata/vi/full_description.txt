@@ -1,0 +1,7 @@
+YouTube và YouTube Music trong một ứng dụng. Không quảng cáo, phát trong nền.
+<ul><li>Không quảng cáo và phát trong nền, cùng Picture-in-Picture và hẹn giờ ngủ</li><li>SponsorBlock</li><li>Quản lý danh sách xem, thư viện nhạc và lịch sử xem mà không cần đăng nhập</li><li>Tải xuống video</li><li>Trình đọc RSS cho các kênh YouTube</li><li>Kiểm soát nội dung gây xao nhãng (ẩn Shorts, bình luận và nhiều hơn nữa)</li><li>Danh sách chặn kênh và từ khóa</li><li>Trò chuyện trực tiếp, bản âm thanh gốc và dịch bình luận trên thiết bị</li><li>Tùy biến với CSS và user script</li></ul>
+<h2>Cách thức hoạt động</h2>
+<ul><li>Nhúng https://m.youtube.com và https://music.youtube.com trong Android WebView</li><li>Chèn tập lệnh để chặn quảng cáo và cải thiện trải nghiệm phát</li><li>Liên kết trình điều khiển đa phương tiện để hỗ trợ phát trong nền</li></ul>
+<h2>Các nền tảng khác</h2>
+NouTube dùng chung mã nguồn trên Android, iOS, Desktop và tiện ích mở rộng trình duyệt.
+Tải xuống các phiên bản Linux/macOS/Windows từ <a href="https://github.com/nonbili/NouTube-Desktop/releases">NouTube-Desktop</a>.

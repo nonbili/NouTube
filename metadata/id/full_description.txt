@@ -1,7 +1,7 @@
-YouTube dan YouTube Music dalam satu aplikasi. Tanpa iklan, pemutaran di latar belakang.
-<ul><li>Kelola daftar tontonan, pustaka musik tanpa perlu login</li><li>Kelola riwayat tontonan tanpa masuk</li><li>Unduh video</li><li>Pembaca umpan RSS untuk saluran YouTube</li><li>Sembunyikan shorts</li><li>Obrolan langsung</li><li>Putar audio asli</li><li>Sesuaikan dengan CSS</li></ul>
-<h2>Bagaimana itu bekerja</h2>
-<ul><li>Membungkus https://m.youtube.com dan https://music.youtube.com di dalam Android webview</li><li>Memasukkan kode untuk memblokir iklan</li><li>Mengaitkan kontrol pemutaran dan dukungan pemutaran di latar belakang</li></ul>
-<h2>Versi desktop</h2>
-Versi desktop menggunakan kode dasar yang sama dengan versi seluler.
+YouTube dan YouTube Music dalam satu aplikasi. Tanpa iklan, putar di latar belakang.
+<ul><li>Pemutaran bebas iklan dan di latar belakang, dengan Picture-in-Picture dan pengatur waktu tidur</li><li>SponsorBlock</li><li>Kelola daftar tontonan, koleksi musik, dan riwayat tontonan tanpa login</li><li>Unduh video</li><li>Pembaca feed RSS untuk channel YouTube</li><li>Kontrol distraksi (sembunyikan Shorts, komentar, dan lainnya)</li><li>Daftar blokir channel dan kata kunci</li><li>Live chat, trek audio asli, dan terjemahan komentar di perangkat</li><li>Kustomisasi dengan CSS dan skrip pengguna</li></ul>
+<h2>Cara kerja</h2>
+<ul><li>Membungkus https://m.youtube.com dan https://music.youtube.com dalam Android WebView</li><li>Menyuntikkan skrip untuk memblokir iklan dan meningkatkan pemutaran</li><li>Mengaitkan kontrol media untuk mendukung pemutaran di latar belakang</li></ul>
+<h2>Platform lain</h2>
+NouTube menggunakan basis kode yang sama di Android, iOS, Desktop, dan ekstensi browser.
 Unduh versi Linux/macOS/Windows dari <a href="https://github.com/nonbili/NouTube-Desktop/releases">NouTube-Desktop</a>.
