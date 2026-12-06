@@ -146,7 +146,13 @@ function sync(): void {
   void mainClient.setTaskbarControls(next)
 }
 
-i18next.on?.('languageChanged', sync)
+// The listener outlives any renderer that set up the Electron bridge (e.g. other test files
+// sharing the i18next instance), so only relabel the taskbar while the bridge exists.
+i18next.on?.('languageChanged', () => {
+  if ((globalThis as any).window?.electron) {
+    sync()
+  }
+})
 
 function findTabIndex(tabId: string): number {
   return tabs$.tabs.get().findIndex((tab) => tab.id === tabId)

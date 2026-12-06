@@ -105,8 +105,8 @@ android {
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 91
         versionName "0.7.11"
-// @generated begin expo-localization-supported-locales - expo prebuild (DO NOT MODIFY) sync-dc5ed700d09005d223ef73e3239d93342523e2c9
-        resourceConfigurations += ["b+en", "b+de", "b+es", "b+fr", "b+gl", "b+in", "b+it", "b+ja", "b+pl", "b+pt", "b+pt+BR", "b+ru", "b+th", "b+tr", "b+uk", "b+vi", "b+zh+Hans", "zh-rCN", "b+zh+Hant", "zh-rTW", "zh-rHK"]
+// @generated begin expo-localization-supported-locales - expo prebuild (DO NOT MODIFY) sync-92e116f13c5749ba02408b7a20687ccf6d5023de
+        resourceConfigurations += ["b+en", "b+ar", "b+de", "b+el", "b+es", "b+et", "b+fr", "b+gl", "b+hu", "b+in", "b+it", "b+ja", "b+ko", "b+lv", "b+nl", "b+pl", "b+pt", "b+pt+BR", "b+ru", "b+sv", "b+th", "b+tr", "b+uk", "b+vi", "b+zh+Hans", "zh-rCN", "b+zh+Hant", "zh-rTW", "zh-rHK"]
 // @generated end expo-localization-supported-locales
 
         buildConfigField "String", "REACT_NATIVE_RELEASE_LEVEL", "\"${findProperty('reactNativeReleaseLevel') ?: 'stable'}\""

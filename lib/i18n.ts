@@ -1,18 +1,26 @@
 import i18n from 'i18next'
 import type { Resource } from 'i18next'
 import { initReactI18next } from 'react-i18next'
-import enText from '@/locales/en.json'
+import arText from '@/locales/ar.json'
 import deText from '@/locales/de.json'
+import elText from '@/locales/el.json'
+import enText from '@/locales/en.json'
 import esText from '@/locales/es.json'
+import etText from '@/locales/et.json'
 import frText from '@/locales/fr.json'
 import glText from '@/locales/gl.json'
+import huText from '@/locales/hu.json'
 import idText from '@/locales/id.json'
 import itText from '@/locales/it.json'
 import jaText from '@/locales/ja.json'
+import koText from '@/locales/ko.json'
+import lvText from '@/locales/lv.json'
+import nlText from '@/locales/nl.json'
 import plText from '@/locales/pl.json'
 import ptText from '@/locales/pt.json'
 import ptBRText from '@/locales/pt_BR.json'
 import ruText from '@/locales/ru.json'
+import svText from '@/locales/sv.json'
 import thText from '@/locales/th.json'
 import trText from '@/locales/tr.json'
 import ukText from '@/locales/uk.json'
@@ -21,22 +29,57 @@ import zhHansText from '@/locales/zh_Hans.json'
 import zhHantText from '@/locales/zh_Hant.json'
 import type { Locale } from 'expo-localization'
 
-export const supportedI18nLanguages = ['de', 'en', 'es', 'fr', 'gl', 'id', 'it', 'ja', 'pl', 'pt', 'pt_BR', 'ru', 'th', 'tr', 'uk', 'vi', 'zh_Hans', 'zh_Hant'] as const
+export const supportedI18nLanguages = [
+  'ar',
+  'de',
+  'el',
+  'en',
+  'es',
+  'et',
+  'fr',
+  'gl',
+  'hu',
+  'id',
+  'it',
+  'ja',
+  'ko',
+  'lv',
+  'nl',
+  'pl',
+  'pt',
+  'pt_BR',
+  'ru',
+  'sv',
+  'th',
+  'tr',
+  'uk',
+  'vi',
+  'zh_Hans',
+  'zh_Hant',
+] as const
 export type SupportedI18nLanguage = (typeof supportedI18nLanguages)[number]
 
 export const i18nLanguageNativeNames: Record<SupportedI18nLanguage, string> = {
+  ar: 'العربية',
   de: 'Deutsch',
+  el: 'Ελληνικά',
   en: 'English',
   es: 'Español',
+  et: 'Eesti',
   fr: 'Français',
   gl: 'Galego',
+  hu: 'Magyar',
   id: 'Bahasa Indonesia',
   it: 'Italiano',
   ja: '日本語',
+  ko: '한국어',
+  lv: 'Latviešu',
+  nl: 'Nederlands',
   pl: 'Polski',
   pt: 'Português',
   pt_BR: 'Português (Brasil)',
   ru: 'Русский',
+  sv: 'Svenska',
   th: 'ไทย',
   tr: 'Türkçe',
   uk: 'Українська',
@@ -46,20 +89,32 @@ export const i18nLanguageNativeNames: Record<SupportedI18nLanguage, string> = {
 }
 
 const resources: Resource = {
-  en: {
-    translation: enText,
+  ar: {
+    translation: arText,
   },
   de: {
     translation: deText,
   },
+  el: {
+    translation: elText,
+  },
+  en: {
+    translation: enText,
+  },
   es: {
     translation: esText,
+  },
+  et: {
+    translation: etText,
   },
   fr: {
     translation: frText,
   },
   gl: {
     translation: glText,
+  },
+  hu: {
+    translation: huText,
   },
   id: {
     translation: idText,
@@ -69,6 +124,15 @@ const resources: Resource = {
   },
   ja: {
     translation: jaText,
+  },
+  ko: {
+    translation: koText,
+  },
+  lv: {
+    translation: lvText,
+  },
+  nl: {
+    translation: nlText,
   },
   pl: {
     translation: plText,
@@ -81,6 +145,9 @@ const resources: Resource = {
   },
   ru: {
     translation: ruText,
+  },
+  sv: {
+    translation: svText,
   },
   th: {
     translation: thText,
