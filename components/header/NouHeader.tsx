@@ -1,4 +1,4 @@
-import { ActivityIndicator, Pressable, ScrollView, useColorScheme, useWindowDimensions, View } from 'react-native'
+import { ActivityIndicator, I18nManager, Pressable, ScrollView, useColorScheme, useWindowDimensions, View } from 'react-native'
 import { useValue } from '@legendapp/state/react'
 import { settings$ } from '@/states/settings'
 import { colors } from '@/lib/colors'
@@ -48,6 +48,7 @@ import { navigateHistory } from '@/lib/history-navigation'
 import { togglePictureInPicture } from '@/lib/picture-in-picture'
 import { useTwColor } from '@/lib/theme'
 import { useWindowControlsInsets } from '@/lib/hooks/useWindowControlsInsets'
+import { useToolbarBesideWindowControls } from '@/lib/hooks/useToolbarBesideWindowControls'
 
 const getTabLabel = (tab: { title?: string; pageUrl?: string; url?: string }) => {
   if (tab.title) {
@@ -208,11 +209,17 @@ export const NouHeader: React.FC<{ getNoutube: () => any }> = ({ getNoutube }) =
   }
 
   const windowControls = useWindowControlsInsets()
-  // At the top the bar slides right of the iPadOS window controls; at the
-  // bottom the root layout pushes the page below them instead.
+  const toolbarBesideControls = useToolbarBesideWindowControls()
+  // Beside the iPadOS window controls the bar slides clear of them; otherwise the
+  // root layout starts the page below them instead. UIKit reports physical edges,
+  // and React Native swaps left and right in RTL.
+  const swapEdges = I18nManager.isRTL && I18nManager.getConstants().doLeftAndRightSwapInRTL
   const windowControlsPadding =
-    headerPosition === 'top' && (windowControls.left > 0 || windowControls.right > 0)
-      ? { paddingLeft: 8 + windowControls.left, paddingRight: 8 + windowControls.right }
+    toolbarBesideControls && (windowControls.left > 0 || windowControls.right > 0)
+      ? {
+          paddingLeft: 8 + (swapEdges ? windowControls.right : windowControls.left),
+          paddingRight: 8 + (swapEdges ? windowControls.left : windowControls.right),
+        }
       : null
 
   const { Root, style: animatedStyle } = useHeaderAnimation({

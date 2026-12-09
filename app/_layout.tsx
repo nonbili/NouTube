@@ -15,6 +15,7 @@ import { applyPalette, getDynamicPalette } from '@/lib/dynamic-palette'
 import { dynamicPalette$ } from '@/lib/theme'
 import { syncFeedNotificationTask } from '@/lib/feed-notifications'
 import { useWindowControlsInsets } from '@/lib/hooks/useWindowControlsInsets'
+import { useToolbarBesideWindowControls } from '@/lib/hooks/useToolbarBesideWindowControls'
 
 function RootLayoutContent() {
   const feedsEnabled = useValue(settings$.feedsEnabled)
@@ -61,11 +62,15 @@ function RootLayoutContent() {
   const colorScheme = useColorScheme()
   const isDark = colorScheme !== 'light'
   const pictureInPicture = useValue(ui$.pictureInPicture)
-  const headerPosition = useValue(settings$.headerPosition)
   const windowControls = useWindowControlsInsets()
-  // With the toolbar at the top, NouHeader moves its buttons right of the
-  // iPadOS window controls; otherwise the page itself has to start below them.
-  const topInset = insets.top + (headerPosition === 'top' ? 0 : windowControls.top)
+  const headerHeight = useValue(ui$.headerHeight)
+  // A toolbar beside the iPadOS window controls moves up so its center lines up
+  // with theirs: the controls sit centered in the `top` band below the safe area.
+  // Anything else (bottom or hideable toolbar) starts below them.
+  const toolbarBesideControls = useToolbarBesideWindowControls()
+  const topInset = toolbarBesideControls
+    ? Math.max(0, insets.top - (windowControls.left > 0 ? Math.max(0, (headerHeight - windowControls.top) / 2) : 0))
+    : insets.top + windowControls.top
 
   return (
     <View
