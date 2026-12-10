@@ -501,7 +501,10 @@ document.addEventListener(
 // backgrounded attaches the player to a stopped activity and playback stops
 // (#402).
 screen.orientation.addEventListener('change', (event) => {
+  // WKWebView can report a false portrait orientation on fullscreen entry.
+  // Leave element fullscreen on iOS to the player controls.
   if (
+    (window.NouTubeIOS && document.fullscreenEnabled) ||
     window.NouTubePip ||
     window.NouTubeBackground ||
     document.location.pathname != '/watch' ||
