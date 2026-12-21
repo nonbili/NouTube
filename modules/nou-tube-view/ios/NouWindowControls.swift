@@ -68,8 +68,16 @@ private final class NouWindowControlsProbe: UIView {
     let safe = safeAreaInsets
     let horizontal = edgeInsets(for: .safeArea(cornerAdaptation: .horizontal))
     let vertical = edgeInsets(for: .safeArea(cornerAdaptation: .vertical))
+    let top = max(0, vertical.top - safe.top)
+    // Full screen still adapts a few points sideways for the rounded display
+    // corners. Only the window controls add a band at the top, so without one
+    // there is nothing to clear.
+    guard top > 0 else {
+      onChange?(["top": 0, "left": 0, "right": 0])
+      return
+    }
     onChange?([
-      "top": Double(max(0, vertical.top - safe.top)),
+      "top": Double(top),
       "left": Double(max(0, horizontal.left - safe.left)),
       "right": Double(max(0, horizontal.right - safe.right)),
     ])

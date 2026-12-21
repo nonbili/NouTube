@@ -20,11 +20,36 @@ final class NouNowPlaying {
   // command reads: the page has no getter to ask.
   private var playing = false
   private var artworkTask: URLSessionDataTask?
+  // The lock screen has one slot on each side of play: iOS puts the skip
+  // button there when it is enabled, the previous/next track button otherwise.
+  private var showPrev = true
+  private var showNext = true
+  private var showRewind = true
+  private var showForward = true
 
   func claim(_ view: NouTubeView) {
     guard owner !== view else { return }
     owner = view
     playing = false
+  }
+
+  // setSettings arrives on the JS thread; the commands are read on main.
+  func setButtons(prev: Bool, next: Bool, rewind: Bool, forward: Bool) {
+    DispatchQueue.main.async {
+      self.showPrev = prev
+      self.showNext = next
+      self.showRewind = rewind
+      self.showForward = forward
+      self.applyButtons()
+    }
+  }
+
+  private func applyButtons() {
+    let center = MPRemoteCommandCenter.shared()
+    center.previousTrackCommand.isEnabled = showPrev
+    center.nextTrackCommand.isEnabled = showNext
+    center.skipBackwardCommand.isEnabled = showRewind
+    center.skipForwardCommand.isEnabled = showForward
   }
 
   func pause() {
@@ -139,5 +164,7 @@ final class NouNowPlaying {
       guard let event = event as? MPChangePlaybackPositionCommandEvent else { return .commandFailed }
       return self?.run("NouTube.seekTo(\(event.positionTime))") ?? .noSuchContent
     }
+    // addTarget enables each command, so the settings go on afterwards.
+    applyButtons()
   }
 }

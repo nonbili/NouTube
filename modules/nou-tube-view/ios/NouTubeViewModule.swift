@@ -89,6 +89,12 @@ public final class NouTubeViewModule: Module {
         port: settings.proxyPort.trimmingCharacters(in: .whitespacesAndNewlines),
         username: settings.proxyUsername, password: settings.proxyPassword
       ))
+      NouNowPlaying.shared.setButtons(
+        prev: settings.showMediaNotificationPrevButton,
+        next: settings.showMediaNotificationNextButton,
+        rewind: settings.showMediaNotificationRewindButton,
+        forward: settings.showMediaNotificationForwardButton
+      )
     }
 
     Function("setLocaleStrings") { (strings: [String: String]) in

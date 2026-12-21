@@ -19,6 +19,7 @@ import { installIOSFullscreen } from './ios-fullscreen'
 import { installSystemCaptionStyle } from './captions'
 import { installEncodedAuthorNameFix } from './author-names'
 import { guardMediaSessionHandlers, installBackgroundGuard } from './background-guard'
+import { installIOSMediaSession } from './ios-media-session'
 import { installSplitView, navigateWatch, setMuted, setNativeMini } from './split-view'
 import { installPlayerGestures } from './player-gestures'
 
@@ -40,6 +41,7 @@ try {
   }
 
   window.NouTube = initNouTube()
+  installIOSMediaSession()
   installIOSFullscreen()
   if ((window as any).NouTubeNoAdRequests) installNoAdWatchLinks()
   ;(window.NouTube as any).setMuted = setMuted

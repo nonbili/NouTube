@@ -274,6 +274,8 @@
     "showMediaNotificationSpeedButton": "Show Playback speed button",
     "showMediaNotificationCloseButton": "Show Close button",
     "mediaNotificationButtonsHint": "Android draws at most four of these buttons next to the play button, in the order listed here. You have {{selected}} turned on.",
+    "lockScreenButtons": "Lock screen buttons",
+    "lockScreenButtonsHint": "The lock screen has one button on each side of play. Rewind and Forward take those places when they are on; turn them off to show Previous and Next instead.",
     "doubleTapToToggleHeader": "Double-tap page to hide or show toolbar",
     "translation": {
       "enable": "Translate comments",
