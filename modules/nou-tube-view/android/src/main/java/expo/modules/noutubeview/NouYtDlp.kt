@@ -339,6 +339,12 @@ internal class NouYtDlp(private val context: Context) {
     } else if (isCuratedFormat) {
       request.addOption("--merge-output-format", "mp4")
     }
+    if (isMp3 || isOpus) {
+      // Most videos have no album, and Android's media library then groups every file of a
+      // folder into one album that shows the first file's cover. Fall back to the title so
+      // each download keeps its own cover.
+      request.addOption("--parse-metadata", "%(album,title)s:%(meta_album)s")
+    }
     var lastLine = ""
 
     try {

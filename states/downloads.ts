@@ -10,6 +10,8 @@ export interface DownloadState {
   progressLine: string
   errorMsg: string
   savedPath: string
+  // Name of the folder the file is saved to, empty for the default Downloads folder.
+  folderLabel?: string
 }
 
 export const downloads$ = observable<Record<string, DownloadState>>({})

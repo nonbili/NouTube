@@ -49,7 +49,9 @@ export const ToolsModal = () => {
   const downloadFolderLabel = (() => {
     if (!isAndroid || !effectiveDownloadPath.startsWith('content://')) return effectiveDownloadPath
     try {
-      return decodeURIComponent(effectiveDownloadPath.split('/tree/')[1]?.split('/')[0] || effectiveDownloadPath)
+      // Tree document ids look like "primary:Music/Sub", drop the storage volume part.
+      const docId = decodeURIComponent(effectiveDownloadPath.split('/tree/')[1]?.split('/')[0] || '')
+      return docId.slice(docId.indexOf(':') + 1) || docId || effectiveDownloadPath
     } catch {
       return effectiveDownloadPath
     }
@@ -138,6 +140,7 @@ export const ToolsModal = () => {
       progressLine: '',
       errorMsg: '',
       savedPath: '',
+      folderLabel: downloadPath ? downloadFolderLabel : '',
     })
 
     // The progress card sits above the format list, which can be long enough that the card is
@@ -243,11 +246,13 @@ export const ToolsModal = () => {
               <NouText className="text-xs text-zinc-400 dark:text-zinc-500">{t('buttons.browse')}</NouText>
             </Pressable>
             {nIf(isAndroid && !!downloadPath,
-              <Pressable onPress={() => {
+              <Pressable className="self-start py-1" onPress={() => {
                 settings$.downloadPath.set('')
                 setFolderError('')
               }}>
-                <NouText className="text-sm text-zinc-500 dark:text-zinc-400">{t('modals.useDownloadsFolder')}</NouText>
+                <NouText className="text-sm font-semibold text-indigo-600 dark:text-indigo-400">
+                  {t('modals.useDownloadsFolder')}
+                </NouText>
               </Pressable>,
             )}
             {nIf(!!folderError,
@@ -305,8 +310,8 @@ export const ToolsModal = () => {
               }
             }}
           >
-            <View className="flex-row items-center justify-between">
-              <NouText className="text-sm font-bold uppercase tracking-widest text-zinc-500">
+            <View className="flex-row items-center justify-between gap-3">
+              <NouText className="flex-1 text-sm font-bold uppercase tracking-widest text-zinc-500">
                 {t('modals.downloadHistory')}
               </NouText>
               <Pressable
@@ -317,9 +322,9 @@ export const ToolsModal = () => {
                     }
                   }
                 }}
-                className="px-2 py-1 rounded-md active:bg-zinc-200 dark:active:bg-zinc-800"
+                className="shrink-0 px-3 py-2 rounded-md active:bg-zinc-200 dark:active:bg-zinc-800"
               >
-                <NouText className="text-xs text-zinc-500 font-medium">{t('buttons.clearAll')}</NouText>
+                <NouText className="text-sm text-zinc-500 font-medium">{t('buttons.clearAll')}</NouText>
               </Pressable>
             </View>
             {activeDownloadUrls.map((dUrl) => {
@@ -373,7 +378,9 @@ export const ToolsModal = () => {
                         <View className="flex-1 shrink flex-row items-center gap-2 mr-auto">
                           <MaterialIcons name="check-circle" size={18} color={isDark ? '#86efac' : '#16a34a'} />
                           <NouText className="flex-1 text-xs text-zinc-500 dark:text-zinc-400" numberOfLines={2}>
-                            {isAndroid ? 'Saved to the Downloads folder' : t('modals.downloadComplete')}
+                            {isAndroid
+                              ? t('modals.savedToFolder', { folder: d.folderLabel || t('modals.downloadsFolder') })
+                              : t('modals.downloadComplete')}
                           </NouText>
                         </View>
                         {!!d.savedPath && (
