@@ -378,6 +378,16 @@ export const SettingsPreferencesContent = () => {
           {nIf(
             !isWeb,
             <SettingsToggleRow
+              label={t('settings.openQueueOnLaunch')}
+              description={t('settings.openQueueOnLaunchHint')}
+              icon="play-circle"
+              value={settings.openQueueOnLaunch}
+              onPress={() => settings$.openQueueOnLaunch.set(!settings.openQueueOnLaunch)}
+            />,
+          )}
+          {nIf(
+            !isWeb,
+            <SettingsToggleRow
               label={t('settings.pullToRefresh')}
               icon="refresh"
               value={settings.pullToRefreshEnabled}

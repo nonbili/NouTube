@@ -2,6 +2,7 @@ import { ui$ } from '@/states/ui'
 import { settings$ } from '@/states/settings'
 import { getVideoId } from './page'
 import { queue$ } from '@/states/queue'
+import { getLastPlaying } from './last-playing'
 import { useValue } from '@legendapp/state/react'
 
 export function usePlayingQueueIndex() {
@@ -45,14 +46,41 @@ export function getNextQueueUrl(
     return bookmarks[index + 1]?.url
   }
   if (!resumeUnrelated || ytMusic) return
+  return getQueueResumePoint()?.url
+}
+
+/**
+ * The queue video to pick up where the queue was left off: the last queue
+ * video that was opened, or the entry after it when that one already played to
+ * the end. Undefined when the queue is empty or was played through.
+ */
+function getQueueResumePoint() {
+  const bookmarks = queue$.bookmarks.get()
+  if (!bookmarks.length) return
 
   const lastPlayedId = getVideoId(queue$.lastPlayedUrl.get())
   const lastPlayedIndex = lastPlayedId ? bookmarks.findIndex((x) => getVideoId(x.url) == lastPlayedId) : -1
   if (lastPlayedIndex < 0) {
     // Nothing from the queue was played yet, so start at the top.
-    return bookmarks[0].url
+    return bookmarks[0]
   }
-  return queue$.lastPlayedEnded.get() ? bookmarks[lastPlayedIndex + 1]?.url : bookmarks[lastPlayedIndex].url
+  return queue$.lastPlayedEnded.get() ? bookmarks[lastPlayedIndex + 1] : bookmarks[lastPlayedIndex]
+}
+
+/**
+ * The queue url to open on launch, or undefined when the queue is empty or was
+ * played through. An unfinished video keeps its position from last-playing.
+ */
+export function getQueueLaunchUrl(): string | undefined {
+  const bookmark = getQueueResumePoint()
+  if (!bookmark) return
+  // Shorts and other urls without ?v= carry no id to match on.
+  const videoId = getVideoId(bookmark.url)
+  const lastPlaying = videoId ? getLastPlaying() : undefined
+  if (lastPlaying && getVideoId(lastPlaying.url) == videoId) {
+    return lastPlaying.url
+  }
+  return bookmark.url
 }
 
 /**

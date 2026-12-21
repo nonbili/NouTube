@@ -45,6 +45,7 @@ export interface SettingsSnapshot {
   loopVideo: boolean
   disableAutoplay: boolean
   restoreOnStart: boolean
+  openQueueOnLaunch: boolean
   pullToRefreshEnabled: boolean
   sponsorBlock: boolean
   blockAds: boolean
@@ -290,6 +291,7 @@ export const getSettingsSnapshot = (value: Partial<Store> | undefined = settings
   playbackQuality: typeof value?.playbackQuality === 'string' ? value.playbackQuality : 'auto',
   disableAutoplay: typeof value?.disableAutoplay === 'boolean' ? value.disableAutoplay : false,
   restoreOnStart: typeof value?.restoreOnStart === 'boolean' ? value.restoreOnStart : false,
+  openQueueOnLaunch: typeof value?.openQueueOnLaunch === 'boolean' ? value.openQueueOnLaunch : false,
   pullToRefreshEnabled: typeof value?.pullToRefreshEnabled === 'boolean' ? value.pullToRefreshEnabled : true,
   sponsorBlock: typeof value?.sponsorBlock === 'boolean' ? value.sponsorBlock : true,
   blockAds: typeof value?.blockAds === 'boolean' ? value.blockAds : true,
@@ -372,6 +374,7 @@ export const settings$ = observable<Store>({
   playbackQuality: 'auto',
   disableAutoplay: false,
   restoreOnStart: false,
+  openQueueOnLaunch: false,
   pullToRefreshEnabled: true,
   sponsorBlock: true,
   blockAds: true,

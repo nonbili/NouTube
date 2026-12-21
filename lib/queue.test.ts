@@ -1,7 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it } from 'bun:test'
 import { queue$ } from '@/states/queue'
 import { newBookmark } from '@/states/bookmarks'
-import { getNextQueueUrl, trackQueueEnded } from './queue'
+import { history$ } from '@/states/history'
+import { getNextQueueUrl, getQueueLaunchUrl, trackQueueEnded } from './queue'
 
 const first = 'https://m.youtube.com/watch?v=YE7VzlLtp-4'
 const second = 'https://m.youtube.com/watch?v=aqz-KE-bpKQ'
@@ -73,5 +74,72 @@ describe('getNextQueueUrl for media Next', () => {
     expect(getNextQueueUrl(second)).toBeUndefined()
     queue$.bookmarks.set([])
     expect(getNextQueueUrl(first)).toBeUndefined()
+  })
+})
+
+describe('getQueueLaunchUrl', () => {
+  const watched = (url: string, current: number) =>
+    history$.bookmarks.set([
+      {
+        id: 'last',
+        videoId: new URL(url).searchParams.get('v') || new URL(url).pathname.split('/').pop()!,
+        url,
+        title: 'last',
+        duration: 600,
+        current,
+        updatedAt: Date.now(),
+      },
+    ])
+
+  beforeEach(() => {
+    queue$.bookmarks.set([newBookmark({ url: first }), newBookmark({ url: second })])
+    queue$.lastPlayedUrl.set('')
+    queue$.lastPlayedEnded.set(false)
+    history$.bookmarks.set([])
+  })
+
+  afterEach(() => {
+    queue$.bookmarks.set([])
+    queue$.lastPlayedUrl.set('')
+    queue$.lastPlayedEnded.set(false)
+    history$.bookmarks.set([])
+  })
+
+  it('opens nothing for an empty queue', () => {
+    queue$.bookmarks.set([])
+    expect(getQueueLaunchUrl()).toBeUndefined()
+  })
+
+  it('starts at the top when nothing from the queue was played', () => {
+    expect(getQueueLaunchUrl()).toBe(first)
+  })
+
+  it('moves on when the last queue video ended', () => {
+    queue$.markEnded(first)
+    expect(getQueueLaunchUrl()).toBe(second)
+  })
+
+  it('opens nothing when the queue was played through', () => {
+    queue$.markEnded(second)
+    expect(getQueueLaunchUrl()).toBeUndefined()
+  })
+
+  it('resumes an unfinished queue video at its last position', () => {
+    queue$.markPlaying(second)
+    watched(second, 120)
+    expect(getQueueLaunchUrl()).toBe(`${second}&t=120s`)
+  })
+
+  it('reopens an unfinished queue video from the start when last playing is another video', () => {
+    queue$.markPlaying(second)
+    watched('https://m.youtube.com/watch?v=h_D3VFfhvs4', 120)
+    expect(getQueueLaunchUrl()).toBe(second)
+  })
+  it('does not mistake one short for another', () => {
+    const short = 'https://m.youtube.com/shorts/AAAAAAAAAAA'
+    queue$.bookmarks.set([newBookmark({ url: short })])
+    queue$.markPlaying(short)
+    watched('https://m.youtube.com/shorts/BBBBBBBBBBB', 120)
+    expect(getQueueLaunchUrl()).toBe(short)
   })
 })
