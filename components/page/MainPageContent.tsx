@@ -10,8 +10,8 @@ import { createLogger } from '@/lib/log'
 import { EmbedVideoModal } from '@/components/modal/EmbedVideoModal'
 import NouTubeViewModule, { NouTubeView } from '@/modules/nou-tube-view'
 import { AppState, StyleSheet, View } from 'react-native'
-import { setPageUrl, getVideoId } from '@/lib/page'
-import { advanceQueue, trackQueuePlaying, getQueueResumeUrl } from '@/lib/queue'
+import { setPageUrl } from '@/lib/page'
+import { advanceQueue, trackQueuePlaying, getQueueLaunchUrl } from '@/lib/queue'
 import { getLastPlaying } from '@/lib/last-playing'
 import { normalizeUrl } from '@/lib/url'
 import { showToast } from '@/lib/toast'
@@ -657,39 +657,23 @@ export const MainPageContent: React.FC<{ contentJs: string }> = ({ contentJs }) 
     if (isWeb || ui$.url.get()) {
       return
     }
-    const home = isYTMusic ? 'https://music.youtube.com' : 'https://m.youtube.com'
-
-    // Autoplay queue on launch: resume queue where it was left off
-    // fall through if queue empty or fully played
-    const autoplayQueue = settings$.autoplayQueueOnLaunch.get()
-    if (autoplayQueue) {
-      const resume = getQueueResumeUrl()
-      if (resume) {
-        restored = true
-        const url = normalizeUrl(resume.url)
-        if (isSplitWatchEnabled() && isWatchUrl(url)) {
-          skipFirstUrlObserve.current = true
-          ui$.url.set(home)
-          openInPlayer(url)
-          return
-        }
-        ui$.url.set(url)
-        return
-      }
-    }
-
     // Start straight on the last playing video with its position in the url:
     // loading home first and letting the page restore itself loads twice, the
-    // first time from 0.
-    const lastPlaying = settings$.restoreOnStart.get() ? getLastPlaying() : undefined
-    if (lastPlaying) {
+    // first time from 0. An unfinished queue takes precedence over the last
+    // playing video when both settings are on.
+    const queueUrl = settings$.openQueueOnLaunch.get() ? getQueueLaunchUrl() : undefined
+    const startUrl = queueUrl ?? (settings$.restoreOnStart.get() ? getLastPlaying()?.url : undefined)
+    const home = isYTMusic ? 'https://music.youtube.com' : 'https://m.youtube.com'
+    if (startUrl) {
       restored = true
-      const url = normalizeUrl(lastPlaying.url)
+      const url = normalizeUrl(startUrl)
       // In the split view the restored video belongs to the player, and the
-      // browsing webview still needs a page of its own to come back to.
+      // browsing webview still needs a page of its own to come back to. Only
+      // youtube.com videos reach the player, and YouTube Music on the browsing
+      // side would close it (see setSplitPageUrl), so that page is YouTube.
       if (isSplitWatchEnabled() && isWatchUrl(url)) {
         skipFirstUrlObserve.current = true
-        ui$.url.set(home)
+        ui$.url.set('https://m.youtube.com')
         openInPlayer(url)
         return
       }

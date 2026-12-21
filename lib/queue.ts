@@ -3,7 +3,6 @@ import { settings$ } from '@/states/settings'
 import { getVideoId } from './page'
 import { queue$ } from '@/states/queue'
 import { getLastPlaying } from './last-playing'
-import { normalizeUrl } from './url'
 import { useValue } from '@legendapp/state/react'
 
 export function usePlayingQueueIndex() {
@@ -47,55 +46,41 @@ export function getNextQueueUrl(
     return bookmarks[index + 1]?.url
   }
   if (!resumeUnrelated || ytMusic) return
+  return getQueueResumePoint()?.url
+}
+
+/**
+ * The queue video to pick up where the queue was left off: the last queue
+ * video that was opened, or the entry after it when that one already played to
+ * the end. Undefined when the queue is empty or was played through.
+ */
+function getQueueResumePoint() {
+  const bookmarks = queue$.bookmarks.get()
+  if (!bookmarks.length) return
 
   const lastPlayedId = getVideoId(queue$.lastPlayedUrl.get())
   const lastPlayedIndex = lastPlayedId ? bookmarks.findIndex((x) => getVideoId(x.url) == lastPlayedId) : -1
   if (lastPlayedIndex < 0) {
     // Nothing from the queue was played yet, so start at the top.
-    return bookmarks[0].url
+    return bookmarks[0]
   }
-  return queue$.lastPlayedEnded.get() ? bookmarks[lastPlayedIndex + 1]?.url : bookmarks[lastPlayedIndex].url
+  return queue$.lastPlayedEnded.get() ? bookmarks[lastPlayedIndex + 1] : bookmarks[lastPlayedIndex]
 }
 
 /**
- * Returns the queue URL to resume on app launch, or undefined if the queue
- * is empty or has been fully played through.
- *
- * This mirrors the logic of getNextQueueUrl but for the startup case:
- * - If a queue video was playing, resume from there (with its timestamp via last-playing)
- * - If the last queue video ended, move to the next one
- * - If the queue was fully played through, return undefined to fall through to restoreOnStart/home
+ * The queue url to open on launch, or undefined when the queue is empty or was
+ * played through. An unfinished video keeps its position from last-playing.
  */
-export function getQueueResumeUrl(): { url: string; fromLastPlaying: boolean } | undefined {
-  const bookmarks = queue$.bookmarks.get()
-  if (!bookmarks.length) return
-
-  const lastPlayedUrl = queue$.lastPlayedUrl.get()
-  const lastPlayedEnded = queue$.lastPlayedEnded.get()
-  const lastPlayedId = getVideoId(lastPlayedUrl)
-  const lastPlayedIndex = lastPlayedId ? bookmarks.findIndex((x) => getVideoId(x.url) == lastPlayedId) : -1
-
-  if (lastPlayedIndex < 0) {
-    // Nothing from the queue was played yet, start at the top.
-    return { url: bookmarks[0].url, fromLastPlaying: false }
+export function getQueueLaunchUrl(): string | undefined {
+  const bookmark = getQueueResumePoint()
+  if (!bookmark) return
+  // Shorts and other urls without ?v= carry no id to match on.
+  const videoId = getVideoId(bookmark.url)
+  const lastPlaying = videoId ? getLastPlaying() : undefined
+  if (lastPlaying && getVideoId(lastPlaying.url) == videoId) {
+    return lastPlaying.url
   }
-
-  if (lastPlayedEnded) {
-    const nextIndex = lastPlayedIndex + 1
-    if (nextIndex >= bookmarks.length) {
-      // Queue fully played through, nothing to resume.
-      return
-    }
-    return { url: bookmarks[nextIndex].url, fromLastPlaying: false }
-  }
-
-  // Last played video didn't end, resume from there.
-  // Try to get the timestamp from last-playing if it matches.
-  const lastPlaying = getLastPlaying()
-  if (lastPlaying && getVideoId(lastPlaying.url) === lastPlayedId) {
-    return { url: lastPlaying.url, fromLastPlaying: true }
-  }
-  return { url: bookmarks[lastPlayedIndex].url, fromLastPlaying: false }
+  return bookmark.url
 }
 
 /**
