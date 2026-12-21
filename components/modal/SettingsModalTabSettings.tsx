@@ -868,8 +868,17 @@ export const SettingsAppearanceContent = () => {
               icon="star-outline"
               value={settings.showStarButtonInHeader}
               onPress={() => settings$.showStarButtonInHeader.set(!settings.showStarButtonInHeader)}
-              isLast={isAndroid && !settings.feedsEnabled}
             />
+            {nIf(
+              !isIos || 'downloadVideo' in NouTubeViewModule,
+              <SettingsToggleRow
+                label={t('settings.showDownloadButtonInHeader')}
+                icon="download"
+                value={settings.showDownloadButtonInHeader}
+                onPress={() => settings$.showDownloadButtonInHeader.set(!settings.showDownloadButtonInHeader)}
+                isLast={isAndroid && !settings.feedsEnabled}
+              />,
+            )}
             {nIf(
               !isAndroid,
               <>
@@ -938,6 +947,12 @@ export const SettingsAppearanceContent = () => {
             {nIf(
               !isAndroid,
               <>
+                <SettingsToggleRow
+                  label={t('settings.showLoopButtonInHeader')}
+                  icon="repeat"
+                  value={settings.showLoopButtonInHeader}
+                  onPress={() => settings$.showLoopButtonInHeader.set(!settings.showLoopButtonInHeader)}
+                />
                 <SettingsToggleRow
                   label="Show playback speed control"
                   icon="speed"

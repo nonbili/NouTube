@@ -146,6 +146,7 @@ const getContentSettingsSnapshot = () => {
     blockAds,
     playbackRate,
     playbackQuality,
+    loopVideo,
     disableAutoplay,
     miniPlayer,
     pictureInPicture,
@@ -166,6 +167,7 @@ const getContentSettingsSnapshot = () => {
     blockAds,
     playbackRate,
     playbackQuality,
+    loopVideo,
     disableAutoplay,
     miniPlayer,
     pictureInPicture,
@@ -419,6 +421,7 @@ const DesktopTabView: React.FC<{
   useObserveEffect(settings$.blockAds, () => syncSettingsToWebview())
   useObserveEffect(settings$.playbackRate, () => syncSettingsToWebview())
   useObserveEffect(settings$.playbackQuality, () => syncSettingsToWebview())
+  useObserveEffect(settings$.loopVideo, () => syncSettingsToWebview())
   useObserveEffect(settings$.disableAutoplay, () => syncSettingsToWebview())
   useObserveEffect(settings$.miniPlayer, () => syncSettingsToWebview())
   useObserveEffect(settings$.pictureInPicture, () => syncSettingsToWebview())
@@ -1068,6 +1071,7 @@ export const MainPageContent: React.FC<{ contentJs: string }> = ({ contentJs }) 
   useObserveEffect(settings$.blockAds, () => syncSettingsToWebview())
   useObserveEffect(settings$.playbackRate, () => syncSettingsToWebview())
   useObserveEffect(settings$.playbackQuality, () => syncSettingsToWebview())
+  useObserveEffect(settings$.loopVideo, () => syncSettingsToWebview())
   useObserveEffect(settings$.disableAutoplay, () => syncSettingsToWebview())
   useObserveEffect(settings$.miniPlayer, () => syncSettingsToWebview())
   useObserveEffect(settings$.pictureInPicture, () => syncSettingsToWebview())

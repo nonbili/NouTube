@@ -30,6 +30,8 @@ class SettingsSyncer extends DocumentSyncer<SettingsSnapshot> {
         toolbarMenuButtons: value.toolbarMenuButtons ?? local?.toolbarMenuButtons,
         showQueueButtonInHeader: value.showQueueButtonInHeader ?? local?.showQueueButtonInHeader,
         showScriptsButtonInHeader: value.showScriptsButtonInHeader ?? local?.showScriptsButtonInHeader,
+        showLoopButtonInHeader: value.showLoopButtonInHeader ?? local?.showLoopButtonInHeader,
+        showDownloadButtonInHeader: value.showDownloadButtonInHeader ?? local?.showDownloadButtonInHeader,
       }),
     )
   }

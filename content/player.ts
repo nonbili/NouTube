@@ -25,6 +25,7 @@ function getSettings() {
     playbackQuality?: string
     sponsorBlock?: boolean
     disableAutoplay?: boolean
+    loopVideo?: boolean
   }
 }
 
@@ -42,6 +43,24 @@ if (typeof MutationObserver !== 'undefined') {
     attributeFilter: ['aria-checked', 'aria-pressed'],
   })
 }
+
+// The toolbar's Loop button, the same video.loop YouTube's own Loop menu item sets.
+// YouTube reuses the video element across videos and may reset it, so reapply on
+// every load; a looping video never ends, so autoplay and the queue don't advance.
+// Only switching the button off clears it, so YouTube's own Loop still works otherwise.
+let loopApplied = false
+function applySavedLoop() {
+  if (isYTMusic || isEmbedFrame) return
+  const loop = getSettings().loopVideo === true
+  const video = getVideoElement(null)
+  if (!video || (!loop && !loopApplied)) return
+  video.loop = loop
+  loopApplied = loop
+}
+
+window.addEventListener('noutube:settings', applySavedLoop)
+document.addEventListener('loadedmetadata', applySavedLoop, true)
+document.addEventListener('play', applySavedLoop, true)
 
 function getSavedPlaybackRate() {
   const { playbackRate } = getSettings()

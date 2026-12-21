@@ -108,6 +108,9 @@ export const NouHeader: React.FC<{ getNoutube: () => any }> = ({ getNoutube }) =
   const showStarButtonInHeader = useValue(settings$.showStarButtonInHeader)
   const showQueueButtonInHeader = useValue(settings$.showQueueButtonInHeader)
   const showScriptsButtonInHeader = useValue(settings$.showScriptsButtonInHeader)
+  const showLoopButtonInHeader = useValue(settings$.showLoopButtonInHeader)
+  const showDownloadButtonInHeader = useValue(settings$.showDownloadButtonInHeader)
+  const loopVideo = useValue(settings$.loopVideo)
   const toolbarButtonOrder = useValue(settings$.toolbarButtonOrder)
   const toolbarMenuButtons = useValue(settings$.toolbarMenuButtons)
   const { width, height: windowHeight } = useWindowDimensions()
@@ -241,9 +244,13 @@ export const NouHeader: React.FC<{ getNoutube: () => any }> = ({ getNoutube }) =
   // Only Android has switches for these, so only Android hides them.
   const showQueueButton = !isYTMusic && queueSize > 0 && (!isAndroid || showQueueButtonInHeader)
   const showScriptsButton = pinnedScripts.length > 0 && (!isAndroid || showScriptsButtonInHeader)
+  // YouTube Music has its own repeat button. Like the sleep timer, an active
+  // loop keeps its button, so it can always be switched off.
+  const showLoopButton = !isYTMusic && pageType?.type === 'watch' && (loopVideo || showLoopButtonInHeader)
   const showMenuButton = (id: ToolbarButtonId) => isAndroid && (toolbarMenuButtons as string[]).includes(id)
   // A Tools button the user placed takes over the download button, so there is only one.
   const showDownloadButton =
+    showDownloadButtonInHeader &&
     !showMenuButton('tools') &&
     (!isIos || 'downloadVideo' in NouTubeViewModule) &&
     (pageType?.type === 'watch' || hasDownloads)
@@ -287,6 +294,7 @@ export const NouHeader: React.FC<{ getNoutube: () => any }> = ({ getNoutube }) =
   const playbackButtonShown: Record<PlaybackToolbarButtonId, boolean> = {
     speed: showPlaybackSpeedControl,
     quality: showPlaybackQualityControl,
+    loop: showLoopButton,
     'sleep-timer': showSleepTimerButton,
     queue: showQueueButton,
     scripts: showScriptsButton,
@@ -379,6 +387,16 @@ export const NouHeader: React.FC<{ getNoutube: () => any }> = ({ getNoutube }) =
       ) : (
         renderPill(playbackQualityLabel, () => ui$.playbackQualityModalOpen.set(true))
       ),
+    loop: () => (
+      <MaterialButton
+        name={loopVideo ? 'repeat-one' : 'repeat'}
+        color={loopVideo ? tw('blue-400') : headerControlColor}
+        accessibilityRole="switch"
+        accessibilityState={{ checked: loopVideo }}
+        accessibilityLabel={getToolbarButtonLabel('loop')}
+        onPress={() => settings$.loopVideo.set(!loopVideo)}
+      />
+    ),
     'sleep-timer': () => (
       <MaterialButton
         name="bedtime"
@@ -723,9 +741,7 @@ export const NouHeader: React.FC<{ getNoutube: () => any }> = ({ getNoutube }) =
                     label: t('menus.tools', 'Tools'),
                     icon: <MaterialIcons name="download" size={18} color={headerControlColor} />,
                     systemImage: 'arrow.down.circle',
-                    handler: () => {
-                      ui$.toolsModalOpen.set(true)
-                    },
+                    handler: openDownload,
                   },
                 ]),
             {

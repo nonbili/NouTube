@@ -9,7 +9,7 @@ export const menuToolbarButtons = ['switch-home', 'desktop-mode', 'open-url', 's
 // Playback controls come and go with what is playing, so they default to the
 // end where they don't shift the other buttons. Only Android puts them on the
 // leading side; other platforms keep them next to the ⋮ menu.
-export const playbackToolbarButtons = ['speed', 'quality', 'sleep-timer', 'queue', 'scripts'] as const
+export const playbackToolbarButtons = ['speed', 'quality', 'loop', 'sleep-timer', 'queue', 'scripts'] as const
 
 export type BuiltinToolbarButtonId = (typeof builtinToolbarButtons)[number]
 export type MenuToolbarButtonId = (typeof menuToolbarButtons)[number]
@@ -33,6 +33,7 @@ export const getToolbarButtonLabel = (id: ToolbarButtonId): string =>
     settings: () => t('settings.label'),
     speed: () => t('settings.toolbarButton.speed'),
     quality: () => t('settings.toolbarButton.quality'),
+    loop: () => t('settings.toolbarButton.loop'),
     'sleep-timer': () => t('settings.toolbarButton.sleepTimer'),
     queue: () => t('settings.toolbarButton.queue'),
     scripts: () => t('settings.toolbarButton.scripts'),
