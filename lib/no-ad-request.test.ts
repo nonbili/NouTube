@@ -87,3 +87,66 @@ it('preserves fetch options and Request overrides, leaving the original body rea
     else delete (globalThis as any).location
   }
 })
+
+it('opens a tapped video through the router, leaving seeks and special clicks alone', () => {
+  const keys = ['window', 'location', 'document', 'HTMLAnchorElement'] as const
+  const saved = keys.map((key) => Object.getOwnPropertyDescriptor(globalThis, key))
+  class Anchor {
+    tagName = 'A'
+    target = ''
+    style = {}
+    constructor(public href = '') {}
+    click() { opened.push(this.href); dispatch(this) }
+    remove() {}
+  }
+  const opened: string[] = []
+  let listener: (event: any) => void = () => {}
+  const dispatch = (link: Anchor, extra: any = {}, inner: any[] = []) => {
+    let prevented = false
+    listener({
+      button: 0,
+      composedPath: () => [...inner, link],
+      preventDefault: () => { prevented = true },
+      stopImmediatePropagation: () => {},
+      ...extra,
+    })
+    return prevented
+  }
+  const win: any = { NouTube: { getSettings: () => ({ blockAds: true }) } }
+  const location = Object.assign(new URL('https://m.youtube.com/watch?v=now'), {})
+  const other = () => new Anchor('https://m.youtube.com/watch?v=next')
+  try {
+    Object.assign(globalThis, {
+      window: win,
+      location,
+      HTMLAnchorElement: Anchor,
+      document: {
+        addEventListener: (_type: string, fn: any) => { listener = fn },
+        createElement: () => new Anchor(),
+        body: { appendChild: () => {} },
+      },
+    })
+    installNoAdWatchLinks()
+
+    // Exactly once: the router link's own click is not taken over again.
+    expect(dispatch(other())).toBe(true)
+    expect(opened).toEqual(['https://m.youtube.com/watch?v=next&pp=oAEBogYBLg'])
+
+    expect(dispatch(new Anchor('https://m.youtube.com/watch?v=now&t=30'))).toBe(false)
+    expect(dispatch(new Anchor('https://m.youtube.com/@channel'))).toBe(false)
+    expect(dispatch(other(), { ctrlKey: true })).toBe(false)
+    expect(dispatch(other(), {}, [{ tagName: 'BUTTON' }])).toBe(false)
+    expect(dispatch(Object.assign(other(), { target: '_blank' }))).toBe(false)
+    win.NouTubeRole = 'browse'
+    expect(dispatch(other())).toBe(false)
+    win.NouTubeRole = 'player'
+    win.NouTube.getSettings = () => ({ blockAds: false })
+    expect(dispatch(other())).toBe(false)
+    expect(opened).toHaveLength(1)
+  } finally {
+    keys.forEach((key, index) => {
+      if (saved[index]) Object.defineProperty(globalThis, key, saved[index]!)
+      else delete (globalThis as any)[key]
+    })
+  }
+})

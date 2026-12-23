@@ -152,6 +152,10 @@ function installNavigationGuard(current: Role) {
   }
 }
 
+// The links navigateWatch clicks itself, so our own click handlers let them by.
+const routerLinks = new WeakSet<Element>()
+export const isRouterLink = (link: Element) => routerLinks.has(link)
+
 /* Opening another video in the player that is already showing one: a click on a
  * same-origin watch link is picked up by YouTube's own router, which is a great
  * deal cheaper than loading the watch page as a fresh document. An anchor
@@ -177,6 +181,7 @@ export function navigateWatch(url: string) {
     const anchor = document.createElement('a')
     anchor.href = target.href
     anchor.style.display = 'none'
+    routerLinks.add(anchor)
     document.body.appendChild(anchor)
     anchor.click()
     anchor.remove()

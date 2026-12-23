@@ -1,5 +1,6 @@
 import { gunzipSync, gzipSync, strFromU8, strToU8 } from 'fflate'
 import { noAdPlayerJson, noAdWatchUrl } from '../lib/no-ad-request'
+import { isRouterLink, navigateWatch } from './split-view'
 
 // Keep gzip bodies gzipped so XHR can retain its existing Content-Encoding.
 // This is synchronous as send() must also keep supporting synchronous XHRs.
@@ -46,7 +47,33 @@ export function installNoAdWatchLinks() {
   document.addEventListener('click', (event) => {
     const link = event.composedPath().find((node) => node instanceof HTMLAnchorElement) as HTMLAnchorElement | undefined
     if (!link) return
-    const url = noAdWatchUrl(link.href, window.NouTube?.getSettings?.()?.blockAds !== false)
-    if (url) link.href = url
+    const blockAds = window.NouTube?.getSettings?.()?.blockAds !== false
+    const url = noAdWatchUrl(link.href, blockAds)
+    if (!url) return
+    link.href = url
+    if (blockAds && opensAnotherVideo(event, link)) {
+      event.preventDefault()
+      event.stopImmediatePropagation()
+      navigateWatch(url)
+    }
   }, true)
+}
+
+// YouTube opens its own links (the recommendations under a video, say) from the
+// data behind them, not the href, through get_watch. The media server answers
+// those with a wait of 4 seconds and up before the first frame, the ad-free
+// params in the request notwithstanding. A bare link to the same video has the
+// router fetch /watch instead, where they still work.
+function opensAnotherVideo(event: MouseEvent, link: HTMLAnchorElement) {
+  if (location.host !== 'm.youtube.com' || isRouterLink(link)) return false
+  // The browsing half of the split view hands its links to the app.
+  if ((window as any).NouTubeRole === 'browse') return false
+  if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey) return false
+  // A button inside the link, or a link meant for another window, is not this.
+  if (link.target === '_blank') return false
+  const path = event.composedPath() as unknown[] as Element[]
+  if (path.slice(0, path.indexOf(link)).some((node) => node.tagName === 'BUTTON')) return false
+  // A timestamp of the video being watched is a seek, which the page handles.
+  const videoId = new URL(link.href).searchParams.get('v')
+  return Boolean(videoId) && videoId !== new URL(location.href).searchParams.get('v')
 }
