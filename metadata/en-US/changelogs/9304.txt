@@ -1,0 +1,10 @@
+- Add pull to refresh and a refresh button to Feeds, and retry failed feeds sooner
+- Add a pinnable Loop toolbar button and an option to hide the Download button
+- Add a setting to start autoplaying from the queue on launch
+- Fix slow video start caused by YouTube's ad wait
+- Block ads more reliably on Android by injecting the content script earlier
+- Match the user agent Chrome version to the WebView on Android
+- Fix download folder label, Clear all layout, and Opus covers on Android
+- Show Previous/Next on the iOS lock screen instead of skip buttons
+- Fix iPad fullscreen closing on rotation and align the toolbar with iPadOS window controls
+- Update translations

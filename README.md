@@ -6,7 +6,7 @@ Install from F-Droid, or download APK from GitHub.
 
 [<img src="https://img.shields.io/badge/F--Droid-1976D2?style=for-the-badge&logo=f-droid"
     alt="Get it on F-Droid"
-    height="80">](https://f-droid.org/packages/jp.nonbili.noutube)
+    height="50">](https://f-droid.org/packages/jp.nonbili.noutube)
 [<img src="https://img.shields.io/badge/GitHub%20Releases-100000?style=for-the-badge&logo=github"
       alt="Get it on GitHub"
       hspace="16"
@@ -29,16 +29,18 @@ Or use the browser extension on Firefox and Chrome.
 
 ## Features
 
-- No ads
-- Plays in the background
+- No ads, with SponsorBlock support
+- Background playback, Picture-in-Picture, and sleep timer
 - Manage video/music library without login
 - Manage watch history without login
-- Download video
+- Download videos
 - RSS feed reader for YouTube channels
-- Hide shorts
+- Distraction controls (hide Shorts, comments, and more)
+- Channel and keyword blocklist
 - Live chat
 - Play original audio
-- Customize with CSS
+- On-device comment translation
+- Customize with CSS and user scripts
 
 ## How it works
 
@@ -52,11 +54,9 @@ Or use the browser extension on Firefox and Chrome.
 
 <img src="metadata/en-US/images/phoneScreenshots/4.jpg" width="240" alt="Distraction controls"> <img src="metadata/en-US/images/phoneScreenshots/5.jpg" width="240" alt="Content filters"> <img src="metadata/en-US/images/phoneScreenshots/6.jpg" width="240" alt="Playback controls">
 
-[Android and iOS store screenshots](metadata/en-US/screenshots/README.md)
-
 ## Contributing
 
-You can find [contributing instructions here](/CONTRIBUTING.md)
+You can find [contributing instructions here](/CONTRIBUTING.md).
 
 ## Translation
 
@@ -65,3 +65,7 @@ Translation is supported by [Weblate](https://hosted.weblate.org/projects/noutub
 ## Note
 
 We're not affiliated with any .org websites.
+
+## License
+
+See [LICENSE](/LICENSE).
