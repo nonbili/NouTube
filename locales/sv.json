@@ -118,7 +118,8 @@
     "playbackQuality": "Uppspelningskvalitet",
     "sharePageUrl": "Sidans URL",
     "shareVideoUrl": "Videons URL",
-    "shareIncludePosition": "Inkludera aktuell position"
+    "shareIncludePosition": "Inkludera aktuell position",
+    "savedToFolder": "Sparad till {{folder}}"
   },
   "update": {
     "check": "Sök efter uppdateringar",
@@ -188,7 +189,8 @@
     "emptyTitleWaiting": "Väntar på flödesuppdateringar",
     "emptyBodyWaiting": "Dina sparade kanaler är redo. Låt appen vara öppen en stund eller öppna den igen senare, så visas de senaste uppladdningarna här.",
     "removeTitle": "Ta bort {{title}}?",
-    "removeMessage": "Detta tar bort kanalen från biblioteket och rensar dess flödesvideor."
+    "removeMessage": "Detta tar bort kanalen från biblioteket och rensar dess flödesvideor.",
+    "fetchToastPartial": "Vissa kanaler kunde inte uppdateras"
   },
   "settings": {
     "label": "Inställningar",
@@ -256,7 +258,8 @@
       "queue": "Kö",
       "scripts": "Fästa skript",
       "moveUp": "Flytta upp",
-      "moveDown": "Flytta ned"
+      "moveDown": "Flytta ned",
+      "loop": "Loop"
     },
     "showHomeButtonInHeader": "Visa Hem-knappen i verktygsfältet",
     "showBackButtonInHeader": "Visa Tillbaka-knappen i verktygsfältet",
@@ -460,7 +463,13 @@
     "preferencesComments": "Kommentarer",
     "sidebar": "Sidopanel",
     "preferencesYouTubeHint": "Inställningar för YouTube",
-    "preferencesNouTubeHint": "Inställningar för NouTube"
+    "preferencesNouTubeHint": "Inställningar för NouTube",
+    "openQueueOnLaunch": "Öppna kö vid uppstart",
+    "openQueueOnLaunchHint": "Återuppta automatiskt kön från där den slutade när appen startas.",
+    "showLoopButtonInHeader": "Visa Loop-knapp i verktygsfältet",
+    "showDownloadButtonInHeader": "Visa nedladdningsknapp i verktygsfältet",
+    "lockScreenButtons": "Låsskärmsknappar",
+    "lockScreenButtonsHint": "Låsskärmen har en knapp på varje sida av spela upp. Spola tillbaka och spola framåt tar dessa platser när de är aktiverade; inaktivera dem för att istället visa föregående och nästa."
   },
   "native": {
     "format_bestQuality": "Bästa kvalitet",

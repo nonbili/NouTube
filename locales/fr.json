@@ -98,7 +98,8 @@
     "downloadIosHint": "Télécharge un seul fichier MP4 lorsqu'il est disponible. Ne téléchargez que les vidéos que vous êtes autorisé à enregistrer.",
     "exportDownload": "Exporter",
     "downloadErrorSignInIos": "YouTube exige que l'utilisateur soit connecté pour visionner cette vidéo, ce qui n'est pas pris en charge sur iOS.",
-    "downloadErrorFormatIos": "Aucun format MP4 progressif compatible n'est disponible pour cette vidéo."
+    "downloadErrorFormatIos": "Aucun format MP4 progressif compatible n'est disponible pour cette vidéo.",
+    "savedToFolder": "Enregistré dans {{folder}}"
   },
   "settings": {
     "label": "Paramètres",
@@ -382,8 +383,15 @@
       "queue": "File d'attente",
       "scripts": "Scripts épinglés",
       "moveUp": "Remonter",
-      "moveDown": "Descendre"
-    }
+      "moveDown": "Descendre",
+      "loop": "Boucle"
+    },
+    "openQueueOnLaunch": "Ouvrir la file d'attente au démarrage",
+    "openQueueOnLaunchHint": "Reprendre automatiquement la file d'attente là où elle s'était arrêtée au lancement de l'application.",
+    "showLoopButtonInHeader": "Afficher le bouton « Boucle » dans la barre d'outils",
+    "showDownloadButtonInHeader": "Afficher le bouton « Télécharger » dans la barre d'outils",
+    "lockScreenButtons": "Boutons de l'écran de verrouillage",
+    "lockScreenButtonsHint": "L'écran de verrouillage comporte un bouton de chaque côté de la touche « Lecture ». Les boutons « Retour rapide » et « Avance rapide » s'affichent à ces emplacements lorsqu'ils sont activés ; désactivez-les pour afficher à la place les boutons « Précédent » et « Suivant »."
   },
   "sync": {
     "label": "Synchronisation",
@@ -463,7 +471,8 @@
     "notificationSummary_other": "{{count}} nouvelles vidéos provenant de {{channels}} chaînes",
     "notificationBody_one": "{{count}} nouvelle vidéo de {{channel}}",
     "notificationBody_other": "{{count}} nouvelles vidéos de la chaîne {{channel}}",
-    "communityPost": "Message de la communauté"
+    "communityPost": "Message de la communauté",
+    "fetchToastPartial": "Certaines chaînes n'ont pas pu être actualisées"
   },
   "changelog": {
     "label": "Journal des modifications",

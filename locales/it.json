@@ -115,7 +115,8 @@
     "downloadIosHint": "Scarica un singolo file MP4, se disponibile. Scarica solo i video per i quali hai l'autorizzazione al salvataggio.",
     "exportDownload": "Esporta",
     "downloadErrorSignInIos": "YouTube richiede una sessione con accesso effettuato per questo video, funzionalità non supportata su iOS.",
-    "downloadErrorFormatIos": "Per questo video non è disponibile alcun formato MP4 progressivo compatibile."
+    "downloadErrorFormatIos": "Per questo video non è disponibile alcun formato MP4 progressivo compatibile.",
+    "savedToFolder": "Salvato in {{folder}}"
   },
   "update": {
     "check": "Controlla aggiornamenti",
@@ -185,7 +186,8 @@
     "notificationSummary_other": "{{count}} nuovi video da {{channels}} canali",
     "notificationBody_one": "{{count}} nuovo video da {{channel}}",
     "notificationBody_other": "{{count}} nuovi video da {{channel}}",
-    "communityPost": "Post della community"
+    "communityPost": "Post della community",
+    "fetchToastPartial": "Alcuni canali non sono stati aggiornati"
   },
   "settings": {
     "label": "Impostazioni",
@@ -456,8 +458,15 @@
       "queue": "Coda",
       "scripts": "Script appuntati",
       "moveUp": "Sposta su",
-      "moveDown": "Sposta giù"
-    }
+      "moveDown": "Sposta giù",
+      "loop": "Ripeti"
+    },
+    "openQueueOnLaunch": "Apri la coda all'avvio",
+    "openQueueOnLaunchHint": "Riprendi automaticamente la coda da dove era stata interrotta quando l'app si avvia.",
+    "showLoopButtonInHeader": "Mostra il pulsante Ripeti nella barra degli strumenti",
+    "showDownloadButtonInHeader": "Mostra il pulsante Download nella barra degli strumenti",
+    "lockScreenButtons": "Pulsanti della schermata di blocco",
+    "lockScreenButtonsHint": "La schermata di blocco ha un pulsante per lato di Riproduci. Indietro veloce e Avanti veloce prendono quei posti quando sono attivi; disattivali per mostrare Precedente e Successivo."
   },
   "native": {
     "format_bestQuality": "Migliore qualità",
