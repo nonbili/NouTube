@@ -1,7 +1,7 @@
 import { emit, whenRootReady } from './utils'
 import { isWatchUrl } from '../lib/split-watch-url'
 import { installSplitPlayerWindow } from './split-player-window'
-import { findSplitLink } from './split-link'
+import { findSplitLink, routerLinks } from './split-link'
 import { noAdWatchUrl } from '../lib/no-ad-request'
 
 // Page half of the split watch view (see lib/split-view.ts). Two webviews are
@@ -151,10 +151,6 @@ function installNavigationGuard(current: Role) {
     } as any
   }
 }
-
-// The links navigateWatch clicks itself, so our own click handlers let them by.
-const routerLinks = new WeakSet<Element>()
-export const isRouterLink = (link: Element) => routerLinks.has(link)
 
 /* Opening another video in the player that is already showing one: a click on a
  * same-origin watch link is picked up by YouTube's own router, which is a great

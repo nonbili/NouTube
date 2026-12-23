@@ -1,6 +1,6 @@
 import { gunzipSync, gzipSync, strFromU8, strToU8 } from 'fflate'
 import { noAdPlayerJson, noAdWatchUrl } from '../lib/no-ad-request'
-import { isRouterLink, navigateWatch } from './split-view'
+import { isRouterLink } from './split-link'
 
 // Keep gzip bodies gzipped so XHR can retain its existing Content-Encoding.
 // This is synchronous as send() must also keep supporting synchronous XHRs.
@@ -34,7 +34,7 @@ export async function noAdFetchArgs(args: Parameters<typeof fetch>): Promise<Par
   return args
 }
 
-export function installNoAdWatchLinks() {
+export function installNoAdWatchLinks(navigateWatch: (url: string) => void) {
   // Reload and back/forward can bypass both native loadUrl and link clicks.
   // A document restored with our old parameter must respect the current opt-out.
   if (window.NouTube?.getSettings?.()?.blockAds === false) {

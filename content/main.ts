@@ -43,7 +43,7 @@ try {
   window.NouTube = initNouTube()
   installIOSMediaSession()
   installIOSFullscreen()
-  if ((window as any).NouTubeNoAdRequests) installNoAdWatchLinks()
+  if ((window as any).NouTubeNoAdRequests) installNoAdWatchLinks(navigateWatch)
   ;(window.NouTube as any).setMuted = setMuted
   ;(window.NouTube as any).setNativeMini = setNativeMini
   ;(window.NouTube as any).navigateWatch = navigateWatch

@@ -1,6 +1,7 @@
 import { expect, it } from 'bun:test'
 import { gzipSync, gunzipSync } from 'node:zlib'
 import { noAdRequestBody, noAdFetchArgs, installNoAdWatchLinks } from '../content/no-ad-request'
+import { routerLinks } from '../content/split-link'
 import { NO_AD_PLAYER_PARAMS, noAdWatchUrl } from './no-ad-request'
 import { watchLoadUrl } from './watch-load-url'
 import { settings$ } from '@/states/settings'
@@ -16,10 +17,10 @@ it('cleans an opted-out document reload without touching unrelated player params
       location,
       document: { addEventListener: () => {} },
     })
-    installNoAdWatchLinks()
+    installNoAdWatchLinks(() => {})
     expect(replacements).toEqual(['https://m.youtube.com/watch?v=abc'])
     location.href = 'https://m.youtube.com/watch?v=abc&pp=unrelated'
-    installNoAdWatchLinks()
+    installNoAdWatchLinks(() => {})
     expect(replacements).toHaveLength(1)
   } finally {
     keys.forEach((key, index) => {
@@ -94,10 +95,7 @@ it('opens a tapped video through the router, leaving seeks and special clicks al
   class Anchor {
     tagName = 'A'
     target = ''
-    style = {}
     constructor(public href = '') {}
-    click() { opened.push(this.href); dispatch(this) }
-    remove() {}
   }
   const opened: string[] = []
   let listener: (event: any) => void = () => {}
@@ -122,11 +120,15 @@ it('opens a tapped video through the router, leaving seeks and special clicks al
       HTMLAnchorElement: Anchor,
       document: {
         addEventListener: (_type: string, fn: any) => { listener = fn },
-        createElement: () => new Anchor(),
-        body: { appendChild: () => {} },
       },
     })
-    installNoAdWatchLinks()
+    // Clicks a link of its own, as the real navigateWatch does.
+    installNoAdWatchLinks((url) => {
+      opened.push(url)
+      const link = new Anchor(url)
+      routerLinks.add(link as any)
+      expect(dispatch(link)).toBe(false)
+    })
 
     // Exactly once: the router link's own click is not taken over again.
     expect(dispatch(other())).toBe(true)
