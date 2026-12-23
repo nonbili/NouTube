@@ -33,10 +33,17 @@ export async function fetchFeedDirectly(url: string): Promise<FetchFeedResult> {
   }
 }
 
+// Set by the background itself: Firefox runs it in an event page that has a
+// document, and a message it sent would never come back to it.
+let inBackground = false
+export const markBackgroundContext = () => {
+  inBackground = true
+}
+
 const fetchFeed = (url: string): Promise<FetchFeedResult> =>
   // Extension pages hand the request to the background; the background already
   // is the privileged context and fetches directly.
-  typeof document === 'undefined'
+  inBackground
     ? fetchFeedDirectly(url)
     : (browser.runtime.sendMessage({ type: fetchFeedMessage, url }) as Promise<FetchFeedResult>)
 

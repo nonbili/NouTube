@@ -39,8 +39,25 @@ const appReplacements = new Map([
   [resolve(rootDir, 'lib/supabase/client.ts'), resolve(extensionDir, 'lib/app/supabase-client.ts')],
   [resolve(rootDir, 'lib/main-client.ts'), resolve(extensionDir, 'lib/app/main-client.ts')],
   [resolve(rootDir, 'lib/utils.ts'), resolve(extensionDir, 'lib/app/utils.ts')],
+  [resolve(rootDir, 'lib/feed-refresh.ts'), resolve(extensionDir, 'lib/app/feed-refresh.ts')],
   [resolve(rootDir, 'lib/toast.ts'), resolve(extensionDir, 'lib/app/toast.ts')],
 ])
+
+/*
+ * Copied from the desktop renderer: Expo Font's web server context imports
+ * node:async_hooks, which no browser has. Its no-op context is all a page
+ * needs; browser font loading stays unchanged.
+ */
+const expoFontBrowserContext = (): Plugin => ({
+  name: 'expo-font-browser-context',
+  enforce: 'pre',
+  resolveId(source, importer) {
+    if (source === './serverContext' && importer?.replace(/\\/g, '/').includes('/expo-font/build/')) {
+      return resolve(importer, '../serverContext.js')
+    }
+    return null
+  },
+})
 
 /*
  * Copied from the desktop renderer: react-native-css-interop declares
@@ -84,6 +101,8 @@ export default defineConfig({
       'process.env.EXPO_OS': JSON.stringify('web'),
     },
     plugins: [
+      // Ahead of replaceAppModules, which resolves every import it is offered.
+      expoFontBrowserContext(),
       rewriteRootAliases,
       replaceAppModules,
       keepCssInteropSideEffects(),

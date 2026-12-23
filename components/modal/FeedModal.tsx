@@ -28,7 +28,7 @@ import MaterialIcons, { type MaterialIconsIconName } from '@react-native-vector-
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { Image } from 'expo-image'
 import { gray } from '@radix-ui/colors'
-import { feederLoop, refreshChannelFeed } from '@/lib/feeder'
+import { refreshAllFeeds, refreshChannelFeed } from '@/lib/feed-refresh'
 import { isPostUrl } from '@/lib/feed-posts'
 import { showToast } from '@/lib/toast'
 import { useTwColor } from '@/lib/theme'
@@ -71,6 +71,7 @@ export const FeedContent: React.FC<{ showClose?: boolean; onClose?: () => void; 
   const bookmarks = useValue(bookmarks$.bookmarks)
   const feedState = useValue(feeds$.feeds)
   const feedItems = useValue(feeds$.bookmarks)
+  const feedsEnabled = useValue(settings$.feedsEnabled)
   const hideShorts = useValue(settings$.hideShorts)
   const showPosts = useValue(settings$.feedPosts)
   const bookmarkModalBookmark = useValue(ui$.bookmarkModalBookmark)
@@ -231,12 +232,17 @@ export const FeedContent: React.FC<{ showClose?: boolean; onClose?: () => void; 
       } else {
         showToast(t('feeds.fetchToastError'))
       }
+    } catch (error) {
+      console.error('Feed refresh failed:', error)
+      showToast(t('feeds.fetchToastError'))
     } finally {
       setIsRefreshingCurrentChannel(false)
     }
   }
 
-  const handlePullToRefresh = async () => {
+  const isRefreshing = isRefreshingAll || isRefreshingCurrentChannel
+
+  const handleRefresh = async () => {
     if (currentChannelBookmark) {
       await handleRefreshCurrentChannel()
       return
@@ -247,12 +253,15 @@ export const FeedContent: React.FC<{ showClose?: boolean; onClose?: () => void; 
 
     setIsRefreshingAll(true)
     try {
-      const success = await feederLoop({ force: true })
+      const success = await refreshAllFeeds()
       if (success === undefined) {
         showToast(t('feeds.fetchToastRunning'))
       } else {
         showToast(t(success ? 'feeds.fetchToastSuccess' : 'feeds.fetchToastPartial'))
       }
+    } catch (error) {
+      console.error('Feed refresh failed:', error)
+      showToast(t('feeds.fetchToastPartial'))
     } finally {
       setIsRefreshingAll(false)
     }
@@ -403,10 +412,10 @@ export const FeedContent: React.FC<{ showClose?: boolean; onClose?: () => void; 
               <MaterialIcons name={mode === 'manage' ? 'arrow-back' : 'close'} color={iconColor} size={22} />
             </Pressable>,
           )}
-          <NouText className="flex-1 text-lg font-semibold">{t('modals.feeds')}</NouText>
+          <NouText className="shrink grow text-lg font-semibold" numberOfLines={1}>{t('modals.feeds')}</NouText>
           <Pressable
             onPress={() => setActiveMenu((value) => (value === 'folder' ? undefined : 'folder'))}
-            className="max-w-[150px] flex-row items-center gap-2 rounded-full bg-zinc-200 dark:bg-zinc-900 px-3 py-2"
+            className="min-w-[88px] max-w-[150px] shrink flex-row items-center gap-2 rounded-full bg-zinc-200 dark:bg-zinc-900 px-3 py-2"
           >
             {renderFilterAvatar({ icon: currentFilterIcon, thumbnail: currentFilterThumbnail })}
             <NouText className="flex-1 text-sm" numberOfLines={1}>
@@ -414,10 +423,26 @@ export const FeedContent: React.FC<{ showClose?: boolean; onClose?: () => void; 
             </NouText>
             <MaterialIcons name="arrow-drop-down" color={iconColor} size={18} />
           </Pressable>
+          {nIf(
+            feedsEnabled && mode === 'updates' && savedChannelBookmarks.length,
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={t('extension.refreshFeeds')}
+              disabled={isRefreshing}
+              onPress={() => void handleRefresh()}
+              className="h-11 w-11 items-center justify-center rounded-full bg-zinc-200 dark:bg-zinc-900"
+            >
+              {isRefreshing ? (
+                <ActivityIndicator color={iconColor} size="small" />
+              ) : (
+                <MaterialIcons name="refresh" color={iconColor} size={20} />
+              )}
+            </Pressable>,
+          )}
           {mode === 'manage' ? (
             <Pressable
               onPress={() => setActiveMenu((value) => (value === 'sort' ? undefined : 'sort'))}
-              className="max-w-[110px] flex-row items-center gap-2 rounded-full bg-zinc-200 dark:bg-zinc-900 px-3 py-2"
+              className="min-w-[80px] max-w-[110px] shrink flex-row items-center gap-2 rounded-full bg-zinc-200 dark:bg-zinc-900 px-3 py-2"
             >
               <MaterialIcons name="swap-vert" color={iconColor} size={16} />
               <NouText className="flex-1 text-sm" numberOfLines={1}>
@@ -441,8 +466,8 @@ export const FeedContent: React.FC<{ showClose?: boolean; onClose?: () => void; 
           className="flex-1 pt-3"
           contentContainerStyle={{ width: '100%', maxWidth: maxContentWidth, alignSelf: 'center' }}
           data={visibleFeedItems}
-          refreshing={isRefreshingAll || isRefreshingCurrentChannel}
-          onRefresh={isWeb ? undefined : () => void handlePullToRefresh()}
+          refreshing={isRefreshing}
+          onRefresh={isWeb || !feedsEnabled ? undefined : () => void handleRefresh()}
           keyExtractor={(item, index) => item.url + index}
           renderItem={({ item }) => (
             <FeedItem

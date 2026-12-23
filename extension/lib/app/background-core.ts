@@ -22,7 +22,7 @@ import { resolveAccountChoice } from '@/lib/supabase/sync/account'
 import { watchLocalSyncChanges } from '@/lib/supabase/sync/watch'
 import { restoreSession, signIn, signOut, watchSession } from './auth'
 import { hydrateAppState, persistAppStateOnChange, snapshotStoredState } from './hydrate'
-import { fetchFeedDirectly } from './main-client'
+import { fetchFeedDirectly, markBackgroundContext } from './main-client'
 import { saveStoredState } from './store'
 import { syncUserScripts, userScriptsAvailable } from '../user-scripts'
 import { isSaveableBookmarkUrl } from '../context-menu'
@@ -162,8 +162,7 @@ export async function handle(message: RequestMessage): Promise<unknown> {
       if (message.bookmarkId) {
         return refreshChannelFeed(message.bookmarkId)
       }
-      await feederLoop()
-      return snapshot()
+      return feederLoop({ force: true })
     case 'noutube:fetch-feed':
       return fetchFeedDirectly(message.url)
     default:
@@ -173,6 +172,7 @@ export async function handle(message: RequestMessage): Promise<unknown> {
 
 
 export async function start() {
+  markBackgroundContext()
   const stored = await hydrateAppState()
   batch(() => {
     auth$.assign({ loaded: stored.auth.loaded, userId: stored.auth.userId, plan: stored.auth.plan })
