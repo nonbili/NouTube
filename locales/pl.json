@@ -108,7 +108,8 @@
     "downloadIosHint": "Pobiera pojedynczy plik MP4, gdy jest dostępny. Pobieraj wyłącznie filmy, do których zapisywania masz uprawnienia.",
     "exportDownload": "Eksportuj",
     "downloadErrorSignInIos": "YouTube wymaga zalogowania się do obejrzenia tego filmu, co nie jest obsługiwane w systemie iOS.",
-    "downloadErrorFormatIos": "Dla tego filmu nie jest dostępny żaden zgodny progresywny format MP4."
+    "downloadErrorFormatIos": "Dla tego filmu nie jest dostępny żaden zgodny progresywny format MP4.",
+    "savedToFolder": "Zapisano w {{folder}}"
   },
   "update": {
     "check": "Sprawdź aktualizacje",
@@ -178,7 +179,8 @@
     "notificationSummary_other": "{{count}} nowych filmów z {{channels}} kanałów",
     "notificationBody_one": "{{count}} nowy film z {{channel}}",
     "notificationBody_other": "{{count}} nowy film z {{channel}}",
-    "communityPost": "Post społeczności"
+    "communityPost": "Post społeczności",
+    "fetchToastPartial": "Nie udało się odświeżyć niektórych kanałów"
   },
   "settings": {
     "label": "Ustawienia",
@@ -462,8 +464,15 @@
       "queue": "Kolejka",
       "scripts": "Przypięte skrypty",
       "moveUp": "Przenieś w górę",
-      "moveDown": "Przenieś w dół"
-    }
+      "moveDown": "Przenieś w dół",
+      "loop": "Powtarzanie"
+    },
+    "openQueueOnLaunch": "Otwórz kolejkę przy uruchomieniu",
+    "openQueueOnLaunchHint": "Automatycznie wznawiaj kolejkę od ostatniego miejsca po uruchomieniu aplikacji.",
+    "showLoopButtonInHeader": "Pokaż przycisk powtarzania na pasku narzędzi",
+    "showDownloadButtonInHeader": "Pokaż przycisk pobierania na pasku narzędzi",
+    "lockScreenButtons": "Przyciski na ekranie blokady",
+    "lockScreenButtonsHint": "Na ekranie blokady znajduje się po jednym przycisku z każdej strony przycisku odtwarzania. Gdy włączone są przyciski przewijania do tyłu i do przodu, zajmują one te miejsca; wyłącz je, aby zamiast nich wyświetlać przyciski poprzedniego i następnego utworu."
   },
   "native": {
     "format_bestQuality": "Najlepsza jakość",
