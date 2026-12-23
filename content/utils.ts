@@ -6,6 +6,21 @@ export function emit(type: string, data?: any) {
   }
 }
 
+// A document can start running us before its <html> is parsed. Waiting for
+// DOMContentLoaded would be too late: the page has drawn itself by then.
+export function whenRootReady(callback: () => void) {
+  if (document.documentElement) {
+    callback()
+    return
+  }
+  const observer = new MutationObserver(() => {
+    if (!document.documentElement) return
+    observer.disconnect()
+    callback()
+  })
+  observer.observe(document, { childList: true })
+}
+
 export function log(...data: any[]) {
   console.log(...data)
   emit('[content]', data.length > 1 ? { data: [...data] } : data[0])

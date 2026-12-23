@@ -19,10 +19,28 @@ const playerOptions = () => ({
   blockAds: adsBlocked(),
 })
 
+// Once the page has run its own `var ytInitial...`, the global can no longer be
+// redefined. That must not throw: everything after it, the fetch and XHR filters
+// and the injected CSS included, would be lost for the whole document (#489).
+function hookGlobal(name: string, descriptor: { get(): any; set(value: any): void; configurable: true }) {
+  try {
+    Object.defineProperty(window, name, descriptor)
+  } catch (error) {
+    console.error('NouScript hookGlobal:', error)
+    // Too late to hook, but what is already there can still be filtered: an
+    // object in place, a JSON string by writing the result back.
+    const value = (window as any)[name]
+    if (!value) return
+    descriptor.set(value)
+    const filtered = descriptor.get()
+    if (filtered !== value) (window as any)[name] = filtered
+  }
+}
+
 export function intercept() {
   // Intercept initial page data (server-rendered in script tags)
   let initialData = (window as any).ytInitialData
-  Object.defineProperty(window, 'ytInitialData', {
+  hookGlobal('ytInitialData', {
     get() {
       return initialData
     },
@@ -53,7 +71,7 @@ export function intercept() {
     return value
   }
   let initialPlayerResponse = filterInitialPlayerResponse((window as any).ytInitialPlayerResponse)
-  Object.defineProperty(window, 'ytInitialPlayerResponse', {
+  hookGlobal('ytInitialPlayerResponse', {
     get() {
       return initialPlayerResponse
     },
@@ -66,7 +84,7 @@ export function intercept() {
   // The first batch of the Shorts feed is server-rendered too, as a JSON string
   // the page parses itself.
   let initialReelSequence = (window as any).ytInitialReelWatchSequenceResponse
-  Object.defineProperty(window, 'ytInitialReelWatchSequenceResponse', {
+  hookGlobal('ytInitialReelWatchSequenceResponse', {
     get() {
       return initialReelSequence
     },

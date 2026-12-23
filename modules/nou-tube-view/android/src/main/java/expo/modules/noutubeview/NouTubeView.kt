@@ -50,8 +50,10 @@ import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+import androidx.webkit.ScriptHandler
 import androidx.webkit.UserAgentMetadata
 import androidx.webkit.WebSettingsCompat
+import androidx.webkit.WebViewCompat
 import androidx.webkit.WebViewFeature
 import androidx.window.layout.WindowInfoTracker
 import expo.modules.kotlin.AppContext
@@ -87,6 +89,9 @@ val VIEW_HOSTS = arrayOf(
   "youtube.com",
   "youtu.be"
 )
+
+// Pages the content script is registered on ahead of time (see registerStartScript).
+private val START_SCRIPT_ORIGINS = setOf("https://youtube.com", "https://*.youtube.com")
 
 // How the page reports a fullscreen entry, see FULLSCREEN_MODE_JS.
 internal const val FULLSCREEN_PORTRAIT_VIDEO = 0
@@ -266,14 +271,45 @@ class NouTubeView(context: Context, appContext: AppContext) : ExpoView(context, 
   private var loadScript = ""
   private var loadScriptUrl: String? = null
 
+  private var startScriptHandler: ScriptHandler? = null
+
   private fun clearLoadScript() {
-    loadScript = ""
-    loadScriptUrl = null
+    setLoadScript("", null)
   }
+
+  private fun setLoadScript(script: String, url: String?) {
+    if (script == loadScript && url == loadScriptUrl) return
+    loadScript = script
+    loadScriptUrl = url
+    registerStartScript()
+  }
+
+  // The content script has to run before any of YouTube's: it filters ads and
+  // Shorts out of the data the page embeds. onPageStarted alone cannot promise
+  // that -- it goes through the UI thread, and the page does not wait when that
+  // is busy (#489) -- so the WebView is handed the script up front and runs it
+  // itself as the document starts.
+  private fun registerStartScript() {
+    if (!WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)) return
+    startScriptHandler?.remove()
+    startScriptHandler = null
+    if (scriptOnStart.isEmpty()) return
+    val ownLoadScript =
+      loadScriptUrl?.let { "if (location.href === ${JSONObject.quote(it)}) {$loadScript}" }.orEmpty()
+    startScriptHandler =
+      WebViewCompat.addDocumentStartJavaScript(webView, buildStartScript(ownLoadScript), START_SCRIPT_ORIGINS)
+  }
+
+  // Runs once per document, whichever of the two ways gets there first, and
+  // only in the main frame: a registered script reaches YouTube's iframes too.
+  private fun buildStartScript(ownLoadScript: String) =
+    "(function () {if (window !== window.top || window.NouTubeStarted) return;window.NouTubeStarted = true;" +
+      "window.NouTubeToken = '$bridgeToken';window.NouTubeBackground = $isWindowInBackground;" +
+      "$ownLoadScript$scriptOnStart\n})()"
 
   // addJavascriptInterface hands NouTubeI to every frame, ad iframes included,
   // and gives no way to tell them apart. This token is only ever evaluated into
-  // the main frame (see onPageStarted), so cross-origin frames cannot read it
+  // the main frame (see buildStartScript), so cross-origin frames cannot read it
   // and the device-level setters below stay out of their reach.
   private val bridgeToken = UUID.randomUUID().toString()
 
@@ -577,10 +613,12 @@ class NouTubeView(context: Context, appContext: AppContext) : ExpoView(context, 
             }
             // NouTubeBackground must survive navigations (the queue advances in
             // the background), so seed every new document with the current value.
-            evaluateJavascript(
-              "window.NouTubeToken = '$bridgeToken';window.NouTubeBackground = $isWindowInBackground;$loadScript$scriptOnStart",
-              null
-            )
+            evaluateJavascript("window.NouTubeBackground = $isWindowInBackground", null)
+            // Covers what the registered script does not: older WebViews and
+            // other sites. A no-op where it already ran.
+            if (scriptOnStart.isNotEmpty()) {
+              evaluateJavascript(buildStartScript(loadScript), null)
+            }
             // Each user script is its own compilation unit: a syntax error in
             // one must not take the others, or the content bundle, down with it.
             userScriptsOnStart.forEach { evaluateJavascript(it, null) }
@@ -818,6 +856,8 @@ class NouTubeView(context: Context, appContext: AppContext) : ExpoView(context, 
       return
     }
     isWindowInBackground = inBackground
+    // The registered script carries this value into the next document.
+    registerStartScript()
     webView.evaluateJavascript("window.NouTubeBackground = $isWindowInBackground", null)
     if (!inBackground) {
       NouPictureInPicture.onWindowVisible()
@@ -927,13 +967,14 @@ class NouTubeView(context: Context, appContext: AppContext) : ExpoView(context, 
   // Any load clears what an earlier one was handed, whether or not it got as far
   // as starting.
   fun loadUrl(url: String, startScript: String?) {
-    loadScript = startScript.orEmpty()
-    loadScriptUrl = if (startScript.isNullOrEmpty()) null else url
+    setLoadScript(startScript.orEmpty(), if (startScript.isNullOrEmpty()) null else url)
     webView.loadUrl(url)
   }
 
   fun setScriptOnStart(script: String) {
+    if (script == scriptOnStart) return
     scriptOnStart = script
+    registerStartScript()
   }
 
   fun setUserScriptsOnStart(scripts: List<String>) {
