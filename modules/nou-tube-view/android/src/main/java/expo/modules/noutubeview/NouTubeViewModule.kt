@@ -8,6 +8,7 @@ import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import android.view.accessibility.CaptioningManager
+import android.webkit.WebSettings
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.webkit.ProxyConfig
 import androidx.webkit.ProxyController
@@ -209,6 +210,14 @@ class NouTubeViewModule : Module() {
 
     Function("isSystemDesktopMode") {
       isSystemDesktopMode(appContext.currentActivity ?: appContext.reactContext)
+    }
+
+    // From the user agent rather than the package version: some vendors number
+    // their WebView package differently from the Chromium inside.
+    Function("getWebViewChromeVersion") {
+      val context = appContext.reactContext ?: return@Function null
+      val userAgent = runCatching { WebSettings.getDefaultUserAgent(context) }.getOrNull().orEmpty()
+      Regex("""Chrome/(\d+)""").find(userAgent)?.groupValues?.get(1)?.toIntOrNull()
     }
 
     Function("setTheme") { theme: String? ->

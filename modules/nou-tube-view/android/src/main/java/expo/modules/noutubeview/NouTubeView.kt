@@ -217,7 +217,10 @@ class NouWebView @JvmOverloads constructor(context: Context, attrs: AttributeSet
       WebSettingsCompat.setUserAgentMetadata(settings, default)
       return
     }
-    val fullVersion = "$chromeVersion.0.0.0"
+    // The real build number when the string names the WebView's own version, as
+    // the default one does. Only a custom string can name another.
+    val fullVersion = default.fullVersion?.takeIf { it.substringBefore('.') == chromeVersion }
+      ?: "$chromeVersion.0.0.0"
     val brands = default.brandVersionList.map { brand ->
       val builder = UserAgentMetadata.BrandVersion.Builder(brand)
       when (brand.brand) {

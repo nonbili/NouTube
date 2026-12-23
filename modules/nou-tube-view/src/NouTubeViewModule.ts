@@ -52,6 +52,8 @@ declare class NouTubeViewModule extends NativeModule {
     edgeColor?: number | null
   }
   isSystemDesktopMode(): boolean
+  /* Android only: the Chromium major version of the system WebView. */
+  getWebViewChromeVersion?(): number | null
   translateText(text: string, targetLanguage: string): Promise<{ text: string; sourceLanguage?: string }>
   getTranslationSupportedLanguages(): string[]
   /* Opens the Discord login and resolves once it is closed. */

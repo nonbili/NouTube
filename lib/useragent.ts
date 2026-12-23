@@ -1,4 +1,7 @@
-const chromeVersion = 155
+import { webviewChromeVersion } from './webview-version'
+
+// The desktop app's, and the fallback when the Android WebView's is unknown.
+const defaultChromeVersion = 155
 const safariVersion = '17.6'
 
 // WebKit only keeps a YouTube stream alive past its first minute when YouTube
@@ -11,10 +14,14 @@ function getIosUserAgent(isDesktop: boolean) {
     : `Mozilla/5.0 (iPhone; CPU iPhone OS 17_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/${safariVersion} Mobile/15E148 Safari/604.1`
 }
 
-export function getUserAgent(platform = 'android', isDesktop = false) {
+// YouTube checks that the browser is what it claims to be, and stops the stream
+// about a minute in when it is not convinced (#469). So on Android claim the
+// Chrome version the WebView really is, on the desktop site too.
+export function getUserAgent(platform = 'android', isDesktop = false, webviewVersion = webviewChromeVersion) {
   if (platform == 'ios') {
     return getIosUserAgent(isDesktop)
   }
+  const chromeVersion = (platform == 'android' && webviewVersion) || defaultChromeVersion
   const mobile = platform == 'android' && !isDesktop ? 'Mobile ' : ''
   const effectivePlatform = platform == 'android' && isDesktop ? 'linux' : platform
   const detail =
