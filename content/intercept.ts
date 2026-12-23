@@ -9,6 +9,7 @@ import {
   transformSearchResponse,
 } from '@/lib/intercept'
 import { transformWatchResponseStream } from '@/lib/watch-response-stream'
+import { watchAdWait } from './ad-wait'
 import { noAdFetchArgs, noAdRequestBody } from './no-ad-request'
 
 const adsBlocked = () => window.NouTube?.getSettings?.()?.blockAds !== false
@@ -113,10 +114,18 @@ export function intercept() {
   window.fetch = async (...args) => {
     const request = args[0]
     const url = request instanceof Request ? request.url : request.toString()
-    let res = await winFetch(...((window as any).NouTubeNoAdRequests && adsBlocked() ? await noAdFetchArgs(args) : args))
+    const noAds = (window as any).NouTubeNoAdRequests && adsBlocked()
     // Relative to the page, as fetch itself resolves it: without a base a relative
     // url throws here and turns a response that arrived fine into a rejection.
-    const match = new URL(url, location.origin).pathname.match(RE_INTERCEPT)
+    const parsed = new URL(url, location.origin)
+    const { pathname } = parsed
+    if (noAds && pathname === '/videoplayback') {
+      const watch = watchAdWait(parsed)
+      const media = await winFetch(...args)
+      return watch ? watch(media) : media
+    }
+    let res = await winFetch(...(noAds ? await noAdFetchArgs(args) : args))
+    const match = pathname.match(RE_INTERCEPT)
     const blocklist = window.NouTube?.getBlocklist?.()
     const settings = window.NouTube?.getSettings?.()
     const options = {
