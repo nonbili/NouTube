@@ -185,6 +185,7 @@
     "fetchToastRunning": "Refresh already in progress",
     "fetchToastNotFound": "Could not refresh this channel. Feed returned 404.",
     "fetchToastError": "Could not refresh this channel",
+    "fetchToastPartial": "Some channels could not be refreshed",
     "emptyActionAllFolders": "Show all",
     "emptyTitleWaiting": "Waiting for feed updates",
     "emptyBodyWaiting": "Your saved channels are ready. Keep the app open for a bit or reopen later, and recent uploads will appear here.",

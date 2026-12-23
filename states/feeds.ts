@@ -9,8 +9,10 @@ import { limitFeedBookmarksPerChannel } from '@/lib/feed-cache'
 interface Feed {
   id: string
   fetchedAt: Date
+  failedAt?: Date
   latestPublishedAt?: Date
   postsFetchedAt?: Date
+  postsFailedAt?: Date
 }
 
 interface Store {

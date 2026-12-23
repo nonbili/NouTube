@@ -14,6 +14,9 @@ import type { Folder } from '@/states/folders'
 export interface StoredFeed {
   id: string
   fetchedAt: string
+  failedAt?: string
+  postsFetchedAt?: string
+  postsFailedAt?: string
 }
 
 export interface StoredCollection<T> {

@@ -28,7 +28,7 @@ import MaterialIcons, { type MaterialIconsIconName } from '@react-native-vector-
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { Image } from 'expo-image'
 import { gray } from '@radix-ui/colors'
-import { refreshChannelFeed } from '@/lib/feeder'
+import { feederLoop, refreshChannelFeed } from '@/lib/feeder'
 import { isPostUrl } from '@/lib/feed-posts'
 import { showToast } from '@/lib/toast'
 import { useTwColor } from '@/lib/theme'
@@ -85,6 +85,7 @@ export const FeedContent: React.FC<{ showClose?: boolean; onClose?: () => void; 
   const [activeMenu, setActiveMenu] = useState<'folder' | 'sort'>()
   const [filterMenuQuery, setFilterMenuQuery] = useState('')
   const [isRefreshingCurrentChannel, setIsRefreshingCurrentChannel] = useState(false)
+  const [isRefreshingAll, setIsRefreshingAll] = useState(false)
 
   const mode = modeIndex === 0 ? 'updates' : 'manage'
   const sort: FeedManageSort = sortIndex === 0 ? 'lastVideo' : 'frequency'
@@ -232,6 +233,28 @@ export const FeedContent: React.FC<{ showClose?: boolean; onClose?: () => void; 
       }
     } finally {
       setIsRefreshingCurrentChannel(false)
+    }
+  }
+
+  const handlePullToRefresh = async () => {
+    if (currentChannelBookmark) {
+      await handleRefreshCurrentChannel()
+      return
+    }
+    if (isRefreshingAll) {
+      return
+    }
+
+    setIsRefreshingAll(true)
+    try {
+      const success = await feederLoop({ force: true })
+      if (success === undefined) {
+        showToast(t('feeds.fetchToastRunning'))
+      } else {
+        showToast(t(success ? 'feeds.fetchToastSuccess' : 'feeds.fetchToastPartial'))
+      }
+    } finally {
+      setIsRefreshingAll(false)
     }
   }
 
@@ -418,6 +441,8 @@ export const FeedContent: React.FC<{ showClose?: boolean; onClose?: () => void; 
           className="flex-1 pt-3"
           contentContainerStyle={{ width: '100%', maxWidth: maxContentWidth, alignSelf: 'center' }}
           data={visibleFeedItems}
+          refreshing={isRefreshingAll || isRefreshingCurrentChannel}
+          onRefresh={isWeb ? undefined : () => void handlePullToRefresh()}
           keyExtractor={(item, index) => item.url + index}
           renderItem={({ item }) => (
             <FeedItem

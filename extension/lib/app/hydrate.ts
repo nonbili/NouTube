@@ -19,6 +19,8 @@ import { loadStoredState, saveStoredState, type StoredState } from './store'
 
 const reviveDate = (value: unknown) => (value instanceof Date ? value : new Date((value as string) || 0))
 
+const reviveOptionalDate = (value: unknown) => (value ? reviveDate(value) : undefined)
+
 const reviveBookmark = (bookmark: Bookmark): Bookmark => ({
   ...bookmark,
   created_at: reviveDate(bookmark.created_at),
@@ -45,7 +47,13 @@ export async function hydrateAppState() {
       updatedAt: reviveDate(stored.folders.updatedAt),
     })
     feeds$.assign({
-      feeds: stored.feeds.feeds.map((feed) => ({ id: feed.id, fetchedAt: reviveDate(feed.fetchedAt) })),
+      feeds: stored.feeds.feeds.map((feed) => ({
+        id: feed.id,
+        fetchedAt: reviveDate(feed.fetchedAt),
+        failedAt: reviveOptionalDate(feed.failedAt),
+        postsFetchedAt: reviveOptionalDate(feed.postsFetchedAt),
+        postsFailedAt: reviveOptionalDate(feed.postsFailedAt),
+      })),
       bookmarks: stored.feeds.bookmarks.map(reviveBookmark),
     })
     syncMeta$.set(normalizeSyncMeta(stored.syncMeta as never))
@@ -56,6 +64,7 @@ export async function hydrateAppState() {
 }
 
 const toIso = (value: unknown) => reviveDate(value).toISOString()
+const toOptionalIso = (value: unknown) => (value ? toIso(value) : undefined)
 
 export const snapshotStoredState = (): Omit<StoredState, 'auth'> => ({
   settings: getSettingsSnapshot(),
@@ -64,7 +73,13 @@ export const snapshotStoredState = (): Omit<StoredState, 'auth'> => ({
   bookmarks: { items: bookmarks$.bookmarks.get(), updatedAt: toIso(bookmarks$.updatedAt.get()) },
   folders: { items: folders$.folders.get(), updatedAt: toIso(folders$.updatedAt.get()) },
   feeds: {
-    feeds: feeds$.feeds.get().map((feed) => ({ id: feed.id, fetchedAt: toIso(feed.fetchedAt) })),
+    feeds: feeds$.feeds.get().map((feed) => ({
+      id: feed.id,
+      fetchedAt: toIso(feed.fetchedAt),
+      failedAt: toOptionalIso(feed.failedAt),
+      postsFetchedAt: toOptionalIso(feed.postsFetchedAt),
+      postsFailedAt: toOptionalIso(feed.postsFailedAt),
+    })),
     bookmarks: feeds$.bookmarks.get(),
   },
   syncMeta: syncMeta$.get() as unknown as Record<string, unknown>,

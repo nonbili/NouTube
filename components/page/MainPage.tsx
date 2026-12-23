@@ -14,6 +14,7 @@ import { LibraryModal } from '../modal/LibraryModal'
 import { QueueModal } from '../modal/QueueModal'
 import { SettingsModal } from '../modal/SettingsModal'
 import { feederLoop } from '@/lib/feeder'
+import { FEED_RETRY_INTERVAL } from '@/lib/feed-schedule'
 import { listenFeedNotifications } from '@/lib/feed-notifications'
 import { FeedModal } from '../modal/FeedModal'
 import { UrlModal } from '../modal/UrlModal'
@@ -39,13 +40,14 @@ import { AppState } from 'react-native'
 
 export const MainPage: React.FC<{ contentJs: string }> = ({ contentJs }) => {
   useEffect(() => listenFeedNotifications(() => ui$.feedModalOpen.set(true)), [])
-  const feedNotificationsEnabled = useValue(settings$.feedNotificationsEnabled)
   const feedsEnabled = useValue(settings$.feedsEnabled)
   useEffect(() => {
-    if (!feedsEnabled || !feedNotificationsEnabled) return
+    if (!feedsEnabled) return
     const refresh = () => { void feederLoop() }
     refresh()
-    const timer = setInterval(refresh, 2 * 3600 * 1000)
+    // The loop skips channels that are still fresh, so this only decides how
+    // soon a stale or failed one is picked up.
+    const timer = setInterval(refresh, FEED_RETRY_INTERVAL)
     const subscription = AppState.addEventListener('change', (state) => {
       if (state === 'active') refresh()
     })
@@ -53,7 +55,7 @@ export const MainPage: React.FC<{ contentJs: string }> = ({ contentJs }) => {
       clearInterval(timer)
       subscription.remove()
     }
-  }, [feedsEnabled, feedNotificationsEnabled])
+  }, [feedsEnabled])
   const locales = useLocales()
   // Nothing may cover the video while Android has the app pinned to it.
   const pictureInPicture = useValue(ui$.pictureInPicture)
@@ -104,7 +106,6 @@ export const MainPage: React.FC<{ contentJs: string }> = ({ contentJs }) => {
       }
     })
 
-    feederLoop()
     return listenIosTransactions()
   }, [])
 
