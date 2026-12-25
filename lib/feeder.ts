@@ -1,7 +1,6 @@
 import { syncState, when } from '@legendapp/state'
 import { bookmarks$, newBookmark, type Bookmark } from '@/states/bookmarks'
 import { getPageType } from './page'
-import { XMLParser } from 'fast-xml-parser'
 import { mainClient } from './main-client'
 import { feeds$ } from '@/states/feeds'
 import { settings$ } from '@/states/settings'
@@ -10,6 +9,7 @@ import { getFeedNotificationVideos, getLatestFeedPublishedAt, type FeedNotificat
 import { notifyFeedVideos } from './feed-notifications'
 import { extractCommunityPosts, getChannelPostsUrl } from './feed-posts'
 import { FEED_REFRESH_INTERVAL, FEED_RETRY_INTERVAL, isFeedFetchDue } from './feed-schedule'
+import { parseVideoFeed } from './video-feed-xml'
 
 let isFeederRunning = false
 const fetchingChannelIds = new Set<string>()
@@ -188,11 +188,6 @@ function getDuplicateChannelIds(channels: Bookmark[]) {
   return new Set(Array.from(counts.entries()).filter(([, count]) => count > 1).map(([id]) => id))
 }
 
-const parser = new XMLParser({
-  ignoreAttributes: false,
-  attributeNamePrefix: '',
-})
-
 async function fetchChannel(
   id: string,
   { force = false, onNewVideos }: { force?: boolean; onNewVideos?: (update: FeedNotificationUpdate) => void } = {},
@@ -237,12 +232,12 @@ async function fetchChannel(
       return 'error'
     }
 
-    const data = parser.parse(response.body)
-    const entries = data?.feed?.entry
+    const parsedFeed = parseVideoFeed(response.body)
+    const entries = parsedFeed?.entry
     if (!entries) {
       // Only a valid, empty feed establishes a baseline. An error response
       // or malformed XML must not make the next fetch alert for old uploads.
-      if (!data?.feed) {
+      if (!parsedFeed) {
         feeds$.saveFeed({ ...feed, failedAt: new Date() })
         return 'error'
       }
@@ -271,7 +266,7 @@ async function fetchChannel(
     })
     if (newVideos.length) {
       const channel = bookmarks$.bookmarks.get().find((bookmark) => !bookmark.json.deleted && bookmark.json.id === id)
-      onNewVideos?.({ channel: channel?.title || data.feed.title || 'YouTube', count: newVideos.length })
+      onNewVideos?.({ channel: channel?.title || parsedFeed.title || 'YouTube', count: newVideos.length })
     }
     return 'success'
   } catch (e) {
