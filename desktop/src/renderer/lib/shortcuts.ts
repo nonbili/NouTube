@@ -1,5 +1,6 @@
 import { ui$ } from '@/states/ui'
 import { tabs$ } from '@/states/tabs'
+import { parseVideoId } from '@/lib/list-formats'
 import type { ShortcutAction } from '@/lib/desktop-shortcuts'
 
 /* Run a shortcut caught by the main process (see main/lib/shortcuts.ts). */
@@ -34,7 +35,9 @@ export function runShortcut(action: ShortcutAction, index?: number): void {
       break
     case 'download': {
       const pageUrl = ui$.pageUrl.get()
-      if (pageUrl) ui$.toolsModalUrl.set(pageUrl)
+      // Pages without a video open the downloader empty, ready for a link.
+      if (pageUrl && parseVideoId(pageUrl)) ui$.toolsModalUrl.set(pageUrl)
+      ui$.toolsModalOpen.set(true)
       break
     }
     case 'settings':

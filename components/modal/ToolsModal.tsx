@@ -1,4 +1,4 @@
-import { ActivityIndicator, Pressable, ScrollView, TextInput, View, useColorScheme } from 'react-native'
+import { ActivityIndicator, Keyboard, Pressable, ScrollView, TextInput, View, useColorScheme } from 'react-native'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useValue } from '@legendapp/state/react'
 import { ui$ } from '@/states/ui'
@@ -12,9 +12,12 @@ import { downloads$, failDownload } from '@/states/downloads'
 import { t } from 'i18next'
 import type { FormatOption } from '@/lib/main-client'
 import { findPinnedFormats, togglePinnedFormat } from '@/lib/download-format'
+import { extractUrl, getPastedVideoUrl } from '@/lib/download-url'
 import { listFormats } from '@/lib/list-formats'
-import { isAndroid, isIos, nIf } from '@/lib/utils'
+import { describeDownloadError } from '@/lib/download-error'
+import { isAndroid, isIos, isWeb, nIf } from '@/lib/utils'
 import { File } from 'expo-file-system'
+import * as Clipboard from 'expo-clipboard'
 import * as Sharing from 'expo-sharing'
 import MaterialIcons from '@react-native-vector-icons/material-icons'
 import { useTwColor } from '@/lib/theme'
@@ -36,14 +39,19 @@ export const ToolsModal = () => {
   const [parsedTitle, setParsedTitle] = useState('')
   const [loadedUrl, setLoadedUrl] = useState('')
   const [errorMsg, setErrorMsg] = useState('')
+  const [pasteError, setPasteError] = useState('')
   const [folderError, setFolderError] = useState('')
   const [isPickingFolder, setIsPickingFolder] = useState(false)
   const [showAllFormats, setShowAllFormats] = useState(false)
+  // null follows the default: collapsed, unless YouTube asks for a signed-in session.
+  const [settingsExpanded, setSettingsExpanded] = useState<boolean | null>(null)
   const activeDownloads = useValue(downloads$)
-  const loadingUrlRef = useRef('')
+  // Identifies the latest format request, the same URL can be requested again while loading.
+  const requestIdRef = useRef(0)
   const scrollRef = useRef<React.ComponentRef<typeof ScrollView>>(null)
-  const downloadsSectionYRef = useRef(0)
-  const scrollToDownloadsRef = useRef(false)
+  const contentRef = useRef<React.ComponentRef<typeof View>>(null)
+  const historyRef = useRef<React.ComponentRef<typeof View>>(null)
+  const inputRef = useRef<React.ComponentRef<typeof TextInput>>(null)
   const isDark = useColorScheme() !== 'light'
   const effectiveDownloadPath = downloadPath || resolvedDownloadsPath
   const downloadFolderLabel = (() => {
@@ -63,7 +71,10 @@ export const ToolsModal = () => {
   }
 
   const loadFormats = useCallback((targetUrl: string) => {
-    loadingUrlRef.current = targetUrl
+    const requestId = ++requestIdRef.current
+    setUrl(targetUrl)
+    setPasteError('')
+    setSettingsExpanded(null)
     setPhase('loading')
     setFormats([])
     setShowAllFormats(false)
@@ -72,18 +83,42 @@ export const ToolsModal = () => {
     setErrorMsg('')
     listFormats(targetUrl, settings$.downloadUseCookies.peek())
       .then((result) => {
-        if (loadingUrlRef.current !== targetUrl) return
+        if (requestIdRef.current !== requestId) return
         setFormats(result.formats)
         setParsedTitle(result.title)
         setLoadedUrl(targetUrl)
         setPhase('choosing')
       })
       .catch((err: any) => {
-        if (loadingUrlRef.current !== targetUrl) return
-        setErrorMsg(err?.message || t('modals.failedToLoadFormats'))
+        if (requestIdRef.current !== requestId) return
+        const message = err?.message || ''
+        const needsSignIn = describeDownloadError(message).messageKey === 'modals.downloadErrorSignIn'
+        setErrorMsg(needsSignIn ? t('modals.downloadErrorSignIn') : message || t('modals.failedToLoadFormats'))
         setPhase('error')
       })
   }, [])
+
+  // Shows a URL without loading it, dropping the previous video and any request still in flight.
+  const resetUrl = useCallback((nextUrl: string) => {
+    requestIdRef.current++
+    setUrl(nextUrl)
+    setPasteError('')
+    setPhase('idle')
+    setFormats([])
+    setParsedTitle('')
+    setLoadedUrl('')
+    setErrorMsg('')
+  }, [])
+
+  // iOS has no format list, there the download button takes the URL as is.
+  const submitUrl = useCallback(
+    (nextUrl: string) => {
+      scrollRef.current?.scrollTo({ y: 0, animated: false })
+      if (isIos) resetUrl(nextUrl)
+      else loadFormats(nextUrl)
+    },
+    [loadFormats, resetUrl],
+  )
 
   useEffect(() => {
     mainClient.getDownloadsPath().then(setResolvedDownloadsPath)
@@ -91,16 +126,41 @@ export const ToolsModal = () => {
 
   useEffect(() => {
     if (!isOpen) return
-    if (toolsModalUrl) {
-      setUrl(toolsModalUrl)
-      if (isIos) setPhase('idle')
-      else loadFormats(toolsModalUrl)
+    setSettingsExpanded(null)
+    if (ui$.toolsModalUrl.peek()) return
+    resetUrl('')
+    // On mobile this would raise the keyboard over the Paste button.
+    if (isWeb) inputRef.current?.focus()
+  }, [isOpen, resetUrl])
+
+  // The requested URL is consumed, so asking for the same one again later still loads it.
+  useEffect(() => {
+    if (!toolsModalUrl) return
+    submitUrl(toolsModalUrl)
+    ui$.toolsModalOpen.set(true)
+    ui$.toolsModalUrl.set('')
+  }, [toolsModalUrl, submitUrl])
+
+  const onChangeUrl = (value: string) => {
+    const pastedUrl = getPastedVideoUrl(url, value)
+    if (pastedUrl) {
+      Keyboard.dismiss()
+      submitUrl(pastedUrl)
     } else {
-      setUrl('')
-      setPhase('idle')
+      resetUrl(value)
     }
-    setFormats([])
-  }, [isOpen, toolsModalUrl, loadFormats])
+  }
+
+  const onPasteUrl = async () => {
+    // Reading can be refused by the system, which leaves nothing to paste either.
+    const pastedUrl = extractUrl(await Clipboard.getStringAsync().catch(() => ''))
+    if (!pastedUrl) {
+      setPasteError(t('modals.noUrlInClipboard'))
+      return
+    }
+    Keyboard.dismiss()
+    submitUrl(pastedUrl)
+  }
 
   const deleteStagedFile = (savedPath: string) => {
     if (!isIos || !savedPath) return
@@ -129,7 +189,7 @@ export const ToolsModal = () => {
   // The format list stays up after a download starts, so another format of the same video can
   // be grabbed without resolving the URL again.
   const handleDownload = (formatId: string) => {
-    const targetUrl = isIos ? url.trim() : loadedUrl || toolsModalUrl || url
+    const targetUrl = isIos ? url.trim() : loadedUrl || url.trim()
     const prevPath = downloads$[targetUrl].savedPath.peek()
     if (prevPath) deleteStagedFile(prevPath)
     downloads$[targetUrl].set({
@@ -143,24 +203,15 @@ export const ToolsModal = () => {
       folderLabel: downloadPath ? downloadFolderLabel : '',
     })
 
-    // The progress card sits above the format list, which can be long enough that the card is
-    // off screen when a format further down was picked — so scroll it into view. On the first
-    // download the section is not laid out yet, hence the flag picked up by its onLayout.
-    if (downloadsSectionYRef.current) {
-      scrollToDownloads()
-    } else {
-      scrollToDownloadsRef.current = true
-    }
+    // The progress card of the current video leads the content, which is off screen when a format
+    // further down was picked.
+    scrollRef.current?.scrollTo({ y: 0, animated: true })
 
     mainClient.downloadVideo(targetUrl, formatId, effectiveDownloadPath, !isIos && useCookies).catch((err) => {
       // Setup and bridge failures can reject before any progress event arrives.
       // Keep a more detailed error already reported by the downloader.
       failDownload(targetUrl, err instanceof Error ? err.message : t('modals.downloadFailed'))
     })
-  }
-
-  const scrollToDownloads = () => {
-    scrollRef.current?.scrollTo({ y: Math.max(0, downloadsSectionYRef.current - 12), animated: true })
   }
 
   if (!isOpen) return null
@@ -185,347 +236,422 @@ export const ToolsModal = () => {
     settings$.downloadPresets.set(togglePinnedFormat(presets, opt, pinnedByFormatId.get(opt.formatId)))
   }
 
-  const activeDownloadUrls = Object.keys(activeDownloads).reverse()
+  // The current video's download stays on top, next to its formats, the others go to the history.
+  const currentUrl = url.trim()
+  const currentDownload = activeDownloads[currentUrl]
+  const historyUrls = Object.keys(activeDownloads)
+    .filter((dUrl) => dUrl !== currentUrl)
+    .reverse()
   const getProgressValue = (value: number) => Math.min(100, Math.max(0, Number.isFinite(value) ? value : 0))
+
+  // The current video's own card is at the top already, these are the ones further down.
+  const runningProgress = historyUrls
+    .filter((dUrl) => activeDownloads[dUrl].phase === 'downloading')
+    .map((dUrl) => getProgressValue(activeDownloads[dUrl].progress))
+  const runningCount = runningProgress.length
+  const averageProgress = runningCount ? Math.floor(runningProgress.reduce((a, b) => a + b, 0) / runningCount) : 0
+
+  const scrollToHistory = () => {
+    // Measured on demand: on the web onLayout does not report a section that only moved.
+    contentRef.current?.measureInWindow((_x, contentY) => {
+      historyRef.current?.measureInWindow((_hx, historyY) => {
+        scrollRef.current?.scrollTo({ y: Math.max(0, historyY - contentY - 12), animated: true })
+      })
+    })
+  }
+
+  const signInError = t('modals.downloadErrorSignIn')
+  const needsSignIn =
+    (phase === 'error' && errorMsg === signInError) ||
+    (currentDownload?.phase === 'error' && currentDownload.errorMsg === signInError)
+  const showSettings = settingsExpanded ?? needsSignIn
+  const folderName = downloadPath && downloadFolderLabel.split(/[\\/]/).filter(Boolean).pop()
+
+  const renderDownload = (dUrl: string) => {
+    const d = activeDownloads[dUrl]
+    return (
+      <View
+        key={dUrl}
+        className={
+          d.phase === 'done'
+            ? 'rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white/80 dark:bg-zinc-900 p-4 gap-2'
+            : d.phase === 'error'
+              ? 'rounded-xl border border-red-300 dark:border-red-900 bg-red-50 dark:bg-red-950/30 p-4 gap-2'
+              : 'rounded-xl border border-sky-200 dark:border-sky-900 bg-sky-50/70 dark:bg-sky-950/30 p-4 gap-2'
+        }
+      >
+        <View className="flex-row items-start justify-between gap-3">
+          <Pressable
+            className="flex-1 gap-1"
+            disabled={d.phase !== 'done' || !d.savedPath}
+            onPress={() => openSavedFile(d.savedPath)}
+          >
+            <NouText className="text-sm font-semibold text-zinc-900 dark:text-zinc-100" numberOfLines={2}>
+              {d.title || dUrl}
+            </NouText>
+          </Pressable>
+          {nIf(
+            d.phase === 'error',
+            <MaterialIcons name="error-outline" size={18} color={isDark ? '#f87171' : '#dc2626'} />,
+          )}
+          {nIf(
+            d.phase === 'downloading',
+            <ActivityIndicator size="small" color={isDark ? tw('sky-300') : tw('sky-600')} />,
+          )}
+        </View>
+        {d.phase === 'downloading' && (
+          <View className="h-2 overflow-hidden rounded-full bg-sky-100 dark:bg-sky-950">
+            <View
+              className="h-full rounded-full bg-sky-500 dark:bg-sky-400"
+              style={{ width: `${Math.max(2, getProgressValue(d.progress))}%` }}
+            />
+          </View>
+        )}
+        {d.phase === 'downloading' && (
+          <NouText className="text-sm text-sky-700 dark:text-sky-200 font-mono" numberOfLines={2}>
+            {d.progressLine || t('modals.starting')}
+          </NouText>
+        )}
+        {d.phase === 'done' && (
+          <View className="gap-2">
+            <View className="mt-1 flex-row items-center gap-2">
+              <View className="flex-1 shrink flex-row items-center gap-2 mr-auto">
+                <MaterialIcons name="check-circle" size={18} color={isDark ? '#86efac' : '#16a34a'} />
+                <NouText className="flex-1 text-xs text-zinc-500 dark:text-zinc-400" numberOfLines={2}>
+                  {isAndroid
+                    ? t('modals.savedToFolder', { folder: d.folderLabel || t('modals.downloadsFolder') })
+                    : t('modals.downloadComplete')}
+                </NouText>
+              </View>
+              {!!d.savedPath && (
+                <Pressable
+                  onPress={() => openSavedFile(d.savedPath)}
+                  className="bg-zinc-200 dark:bg-zinc-800 px-3 py-1.5 rounded-lg active:bg-zinc-300 dark:active:bg-zinc-700"
+                >
+                  <NouText className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+                    {isIos ? t('modals.exportDownload') : t('buttons.open')}
+                  </NouText>
+                </Pressable>
+              )}
+              {nIf(!!d.savedPath && !isAndroid && !isIos,
+                <Pressable
+                  onPress={() => mainClient.openFolder(d.savedPath)}
+                  className="bg-zinc-200 dark:bg-zinc-800 px-3 py-1.5 rounded-lg active:bg-zinc-300 dark:active:bg-zinc-700"
+                >
+                  <NouText className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+                    {t('buttons.show')}
+                  </NouText>
+                </Pressable>,
+              )}
+              <Pressable
+                onPress={() => {
+                  clearDownloadEntry(dUrl)
+                }}
+                className="bg-zinc-200 dark:bg-zinc-800 px-3 py-1.5 rounded-lg active:bg-zinc-300 dark:active:bg-zinc-700"
+              >
+                <NouText className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+                  {t('buttons.clear')}
+                </NouText>
+              </Pressable>
+            </View>
+          </View>
+        )}
+        {d.phase === 'error' && (
+          <View className="gap-2">
+            <NouText className="text-sm text-red-700 dark:text-red-300 font-medium">
+              {d.errorMsg || t('modals.downloadFailed')}
+            </NouText>
+            <View className="flex-row justify-end mt-1">
+              <Pressable
+                onPress={() => {
+                  clearDownloadEntry(dUrl)
+                }}
+                className="bg-zinc-200 dark:bg-zinc-800 px-3 py-1.5 rounded-lg active:bg-zinc-300 dark:active:bg-zinc-700"
+              >
+                <NouText className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+                  {t('buttons.clear')}
+                </NouText>
+              </Pressable>
+            </View>
+          </View>
+        )}
+      </View>
+    )
+  }
 
   return (
     <BaseModal onClose={onClose}>
+      {/* Outside the scroll view, so the next URL can be pasted from anywhere in the list. */}
+      <View className="gap-3 border-b border-zinc-200 dark:border-zinc-800 px-5 pt-5 pb-4">
+        <NouText className="text-lg font-semibold">{t('modals.downloadVideo', 'Download video')}</NouText>
+        <View className="flex-row items-center gap-2">
+          <View className="flex-1 flex-row items-center rounded border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900">
+            <TextInput
+              ref={inputRef}
+              className="flex-1 min-w-0 p-2 text-sm text-zinc-900 dark:text-zinc-100"
+              value={url}
+              onChangeText={onChangeUrl}
+              onSubmitEditing={() => {
+                if (currentUrl) submitUrl(currentUrl)
+              }}
+              accessibilityLabel="URL"
+              autoCapitalize="none"
+              autoCorrect={false}
+              inputMode="url"
+              selectTextOnFocus
+              returnKeyType="go"
+              placeholder="https://www.youtube.com/watch?v=..."
+              placeholderTextColor={isDark ? tw('zinc-500') : tw('zinc-400')}
+            />
+            {nIf(
+              !!url,
+              <Pressable
+                onPress={() => {
+                  resetUrl('')
+                  inputRef.current?.focus()
+                }}
+                accessibilityRole="button"
+                accessibilityLabel={t('buttons.clear')}
+                hitSlop={8}
+                className="p-2 rounded active:bg-zinc-200 dark:active:bg-zinc-800"
+              >
+                <MaterialIcons name="close" size={18} color={isDark ? tw('zinc-400') : tw('zinc-500')} />
+              </Pressable>,
+            )}
+          </View>
+          <NouButton variant="soft" className="px-4" onPress={onPasteUrl}>
+            {t('buttons.paste')}
+          </NouButton>
+        </View>
+        {nIf(!!pasteError, <NouText className="text-sm text-red-500 dark:text-red-400">{pasteError}</NouText>)}
+        {nIf(
+          runningCount > 0,
+          <Pressable
+            onPress={scrollToHistory}
+            accessibilityRole="button"
+            className="flex-row items-center gap-2 rounded py-1 active:bg-zinc-200 dark:active:bg-zinc-800"
+          >
+            <ActivityIndicator size="small" color={isDark ? tw('sky-300') : tw('sky-600')} />
+            <NouText className="flex-1 text-sm text-sky-700 dark:text-sky-200">
+              {t('modals.downloadingCount', { count: runningCount, progress: averageProgress })}
+            </NouText>
+            <MaterialIcons name="expand-more" size={18} color={isDark ? tw('sky-300') : tw('sky-600')} />
+          </Pressable>,
+        )}
+      </View>
       <ScrollView
         ref={scrollRef}
         className="flex-1"
-        contentContainerClassName="p-5 gap-4"
         keyboardShouldPersistTaps="handled"
       >
-        <View className="flex-row items-center justify-between">
-          <NouText className="text-lg font-semibold">{t('modals.downloadVideo', 'Download video')}</NouText>
-        </View>
+        <View ref={contentRef} className="p-5 gap-4">
+          {nIf(!!currentDownload, currentDownload ? renderDownload(currentUrl) : null)}
 
-        <View className="gap-1">
-          <NouText className="text-sm font-semibold text-zinc-500 dark:text-zinc-400">URL</NouText>
-          <TextInput
-            className="rounded border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 p-2 text-sm text-zinc-900 dark:text-zinc-100"
-            value={url}
-            onChangeText={(v) => {
-              setUrl(v)
-              setPhase('idle')
-              setFormats([])
-            }}
-            onSubmitEditing={() => {
-              const trimmed = url.trim()
-              if (trimmed && !isIos) loadFormats(trimmed)
-            }}
-            returnKeyType="go"
-            placeholder="https://www.youtube.com/watch?v=..."
-            placeholderTextColor={isDark ? tw('zinc-500') : tw('zinc-400')}
-          />
-        </View>
+          {nIf(
+            phase === 'error',
+            <NouText className="text-sm text-red-500 dark:text-red-400">{errorMsg}</NouText>,
+          )}
 
-        {nIf(
-          !isIos && (phase === 'idle' || phase === 'choosing' || phase === 'error'),
-          <View className="gap-1">
-            <NouText className="text-sm font-semibold text-zinc-500 dark:text-zinc-400">{t('modals.folder')}</NouText>
-            <Pressable
-              className="flex-row items-center gap-2 rounded border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 p-2 active:bg-zinc-100 dark:active:bg-zinc-800"
-              disabled={isPickingFolder}
-              onPress={async () => {
-                setFolderError('')
-                setIsPickingFolder(true)
-                try {
-                  const picked = await mainClient.selectFolder()
-                  if (picked) settings$.downloadPath.set(picked)
-                } catch {
-                  setFolderError(t('modals.failedToSelectFolder'))
-                } finally {
-                  setIsPickingFolder(false)
-                }
-              }}
-            >
-              <NouText className="flex-1 text-sm text-zinc-700 dark:text-zinc-300" numberOfLines={1}>
-                {downloadFolderLabel || t('modals.downloadsFolder')}
-              </NouText>
-              <NouText className="text-xs text-zinc-400 dark:text-zinc-500">{t('buttons.browse')}</NouText>
-            </Pressable>
-            {nIf(isAndroid && !!downloadPath,
-              <Pressable className="self-start py-1" onPress={() => {
-                settings$.downloadPath.set('')
-                setFolderError('')
-              }}>
-                <NouText className="text-sm font-semibold text-indigo-600 dark:text-indigo-400">
-                  {t('modals.useDownloadsFolder')}
-                </NouText>
-              </Pressable>,
-            )}
-            {nIf(!!folderError,
-              <NouText className="text-sm text-red-500">{folderError}</NouText>,
-            )}
-          </View>,
-        )}
-
-        {nIf(
-          !isIos && (phase === 'idle' || phase === 'choosing' || phase === 'error'),
-          <View className="gap-1">
-            <NouSwitch
-              label={t('modals.downloadUseCookies')}
-              value={useCookies}
-              onPress={() => settings$.downloadUseCookies.set(!settings$.downloadUseCookies.peek())}
-            />
-            <NouText className="text-xs text-zinc-500 dark:text-zinc-400">
-              {t('modals.downloadUseCookiesHint')}
-            </NouText>
-          </View>,
-        )}
-
-        {nIf(
-          isIos,
-          <View className="gap-2">
-            <NouText className="text-xs text-zinc-500 dark:text-zinc-400">
-              {t('modals.downloadIosHint')}
-            </NouText>
-            <NouButton
-              disabled={!url.trim() || activeDownloads[url.trim()]?.phase === 'downloading'}
-              onPress={() => handleDownload('mp4')}
-            >
-              {t('modals.downloadVideo')}
-            </NouButton>
-          </View>,
-        )}
-
-        {nIf(
-          !isIos && (phase === 'idle' || phase === 'error'),
-          <View className="flex-row justify-end">
-            <NouButton disabled={!url.trim()} onPress={() => loadFormats(url.trim())}>
-              {t('buttons.next')}
-            </NouButton>
-          </View>,
-        )}
-
-        {activeDownloadUrls.length > 0 && (
-          <View
-            className="gap-4"
-            onLayout={(e) => {
-              downloadsSectionYRef.current = e.nativeEvent.layout.y
-              if (scrollToDownloadsRef.current) {
-                scrollToDownloadsRef.current = false
-                scrollToDownloads()
-              }
-            }}
-          >
-            <View className="flex-row items-center justify-between gap-3">
-              <NouText className="flex-1 text-sm font-bold uppercase tracking-widest text-zinc-500">
-                {t('modals.downloadHistory')}
-              </NouText>
+          {nIf(
+            !isIos,
+            <View className="gap-3">
               <Pressable
-                onPress={() => {
-                  for (const dUrl of activeDownloadUrls) {
-                    if (activeDownloads[dUrl]?.phase !== 'downloading') {
-                      clearDownloadEntry(dUrl)
-                    }
-                  }
-                }}
-                className="shrink-0 px-3 py-2 rounded-md active:bg-zinc-200 dark:active:bg-zinc-800"
+                onPress={() => setSettingsExpanded(!showSettings)}
+                accessibilityRole="button"
+                accessibilityState={{ expanded: showSettings }}
+                className="flex-row items-center gap-2 rounded py-1 active:bg-zinc-200 dark:active:bg-zinc-800"
               >
-                <NouText className="text-sm text-zinc-500 font-medium">{t('buttons.clearAll')}</NouText>
-              </Pressable>
-            </View>
-            {activeDownloadUrls.map((dUrl) => {
-              const d = activeDownloads[dUrl]
-              return (
-                <View
-                  key={dUrl}
-                  className={
-                    d.phase === 'done'
-                      ? 'rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white/80 dark:bg-zinc-900 p-4 gap-2'
-                      : d.phase === 'error'
-                        ? 'rounded-xl border border-red-300 dark:border-red-900 bg-red-50 dark:bg-red-950/30 p-4 gap-2'
-                        : 'rounded-xl border border-sky-200 dark:border-sky-900 bg-sky-50/70 dark:bg-sky-950/30 p-4 gap-2'
-                  }
-                >
-                  <View className="flex-row items-start justify-between gap-3">
-                    <Pressable
-                      className="flex-1 gap-1"
-                      disabled={d.phase !== 'done' || !d.savedPath}
-                      onPress={() => openSavedFile(d.savedPath)}
-                    >
-                      <NouText className="text-sm font-semibold text-zinc-900 dark:text-zinc-100" numberOfLines={2}>
-                        {d.title || dUrl}
-                      </NouText>
-                    </Pressable>
-                    {nIf(
-                      d.phase === 'error',
-                      <MaterialIcons name="error-outline" size={18} color={isDark ? '#f87171' : '#dc2626'} />,
-                    )}
-                    {nIf(
-                      d.phase === 'downloading',
-                      <ActivityIndicator size="small" color={isDark ? tw('sky-300') : tw('sky-600')} />,
-                    )}
-                  </View>
-                  {d.phase === 'downloading' && (
-                    <View className="h-2 overflow-hidden rounded-full bg-sky-100 dark:bg-sky-950">
-                      <View
-                        className="h-full rounded-full bg-sky-500 dark:bg-sky-400"
-                        style={{ width: `${Math.max(2, getProgressValue(d.progress))}%` }}
-                      />
-                    </View>
-                  )}
-                  {d.phase === 'downloading' && (
-                    <NouText className="text-sm text-sky-700 dark:text-sky-200 font-mono" numberOfLines={2}>
-                      {d.progressLine || t('modals.starting')}
-                    </NouText>
-                  )}
-                  {d.phase === 'done' && (
-                    <View className="gap-2">
-                      <View className="mt-1 flex-row items-center gap-2">
-                        <View className="flex-1 shrink flex-row items-center gap-2 mr-auto">
-                          <MaterialIcons name="check-circle" size={18} color={isDark ? '#86efac' : '#16a34a'} />
-                          <NouText className="flex-1 text-xs text-zinc-500 dark:text-zinc-400" numberOfLines={2}>
-                            {isAndroid
-                              ? t('modals.savedToFolder', { folder: d.folderLabel || t('modals.downloadsFolder') })
-                              : t('modals.downloadComplete')}
-                          </NouText>
-                        </View>
-                        {!!d.savedPath && (
-                          <Pressable
-                            onPress={() => openSavedFile(d.savedPath)}
-                            className="bg-zinc-200 dark:bg-zinc-800 px-3 py-1.5 rounded-lg active:bg-zinc-300 dark:active:bg-zinc-700"
-                          >
-                            <NouText className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
-                              {isIos ? t('modals.exportDownload') : t('buttons.open')}
-                            </NouText>
-                          </Pressable>
-                        )}
-                        {nIf(!!d.savedPath && !isAndroid && !isIos,
-                          <Pressable
-                            onPress={() => mainClient.openFolder(d.savedPath)}
-                            className="bg-zinc-200 dark:bg-zinc-800 px-3 py-1.5 rounded-lg active:bg-zinc-300 dark:active:bg-zinc-700"
-                          >
-                            <NouText className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
-                              {t('buttons.show')}
-                            </NouText>
-                          </Pressable>,
-                        )}
-                        <Pressable
-                          onPress={() => {
-                            clearDownloadEntry(dUrl)
-                          }}
-                          className="bg-zinc-200 dark:bg-zinc-800 px-3 py-1.5 rounded-lg active:bg-zinc-300 dark:active:bg-zinc-700"
-                        >
-                          <NouText className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
-                            {t('buttons.clear')}
-                          </NouText>
-                        </Pressable>
-                      </View>
-                    </View>
-                  )}
-                  {d.phase === 'error' && (
-                    <View className="gap-2">
-                      <NouText className="text-sm text-red-700 dark:text-red-300 font-medium">
-                        {d.errorMsg || t('modals.downloadFailed')}
-                      </NouText>
-                      <View className="flex-row justify-end mt-1">
-                        <Pressable
-                          onPress={() => {
-                            clearDownloadEntry(dUrl)
-                          }}
-                          className="bg-zinc-200 dark:bg-zinc-800 px-3 py-1.5 rounded-lg active:bg-zinc-300 dark:active:bg-zinc-700"
-                        >
-                          <NouText className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
-                            {t('buttons.clear')}
-                          </NouText>
-                        </Pressable>
-                      </View>
-                    </View>
-                  )}
-                </View>
-              )
-            })}
-          </View>
-        )}
-        {phase === 'loading' && <ActivityIndicator color={isDark ? 'white' : tw('zinc-700')} />}
-
-        {phase === 'choosing' && (
-          <View className="gap-3">
-            {!!parsedTitle && (
-              <NouText className="text-sm font-medium text-zinc-600 dark:text-zinc-400 italic px-1">
-                {parsedTitle}
-              </NouText>
-            )}
-            {visibleFormats.map((opt) => {
-              const isPinned = pinnedByFormatId.has(opt.formatId)
-              return (
-                <View
-                  key={opt.formatId}
-                  className={
-                    isPinned
-                      ? 'rounded-xl border border-indigo-300 dark:border-indigo-700 bg-indigo-50 dark:bg-indigo-950/40 p-4 gap-3'
-                      : 'rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 p-4 gap-3'
-                  }
-                >
-                  <View className="flex-row items-center gap-3">
-                    <View className="flex-1 gap-1">
-                      <View className="flex-row items-center gap-2">
-                        <NouText className="font-semibold">{opt.label}</NouText>
-                        {nIf(
-                          isPinned,
-                          <NouText className="text-xs font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
-                            {t('modals.pinnedFormat')}
-                          </NouText>,
-                        )}
-                      </View>
-                      <NouText className="text-sm text-zinc-500 dark:text-zinc-400">{opt.description}</NouText>
-                    </View>
-                    <Pressable
-                      onPress={() => togglePin(opt)}
-                      accessibilityLabel={isPinned ? t('modals.unpinFormat') : t('modals.pinFormat')}
-                      className="h-11 w-11 items-center justify-center rounded-full active:bg-zinc-200 dark:active:bg-zinc-800"
-                    >
-                      <MaterialIcons
-                        name="push-pin"
-                        size={20}
-                        color={isPinned ? (isDark ? tw('indigo-400') : tw('indigo-600')) : isDark ? tw('zinc-500') : tw('zinc-400')}
-                      />
-                    </Pressable>
-                    <Pressable
-                      disabled={isDownloadingCurrent}
-                      onPress={() => handleDownload(opt.formatId)}
-                      className={
-                        isDownloadingCurrent
-                          ? 'h-11 w-11 items-center justify-center rounded-full bg-zinc-300 dark:bg-zinc-700'
-                          : 'h-11 w-11 items-center justify-center rounded-full bg-indigo-600 dark:bg-indigo-500 active:bg-indigo-700 dark:active:bg-indigo-400'
-                      }
-                    >
-                      <MaterialIcons name="download" size={20} color="#fff" />
-                    </Pressable>
-                  </View>
-                </View>
-              )
-            })}
-            {nIf(
-              hasAdvancedFormats,
-              <Pressable
-                onPress={() => setShowAllFormats(!showAllFormats)}
-                className="flex-row items-center justify-center gap-1 rounded-lg py-2 active:bg-zinc-200 dark:active:bg-zinc-800"
-              >
-                <NouText className="text-sm font-semibold text-indigo-600 dark:text-indigo-400">
-                  {showAllFormats ? t('modals.showFewerFormats') : t('modals.showAllFormats')}
+                <MaterialIcons name="folder-open" size={18} color={isDark ? tw('zinc-400') : tw('zinc-500')} />
+                <NouText className="flex-1 text-sm text-zinc-600 dark:text-zinc-400" numberOfLines={1}>
+                  {`${folderName || t('modals.downloadsFolder')} · ${useCookies ? t('modals.cookiesOn') : t('modals.cookiesOff')}`}
                 </NouText>
                 <MaterialIcons
-                  name={showAllFormats ? 'expand-less' : 'expand-more'}
+                  name={showSettings ? 'expand-less' : 'expand-more'}
                   size={18}
-                  color={isDark ? tw('indigo-400') : tw('indigo-600')}
+                  color={isDark ? tw('zinc-400') : tw('zinc-500')}
                 />
-              </Pressable>,
-            )}
-          </View>
-        )}
+              </Pressable>
+              {nIf(
+                showSettings,
+                <View className="gap-4">
+                  <View className="gap-1">
+                    <NouText className="text-sm font-semibold text-zinc-500 dark:text-zinc-400">{t('modals.folder')}</NouText>
+                    <Pressable
+                      className="flex-row items-center gap-2 rounded border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 p-2 active:bg-zinc-100 dark:active:bg-zinc-800"
+                      disabled={isPickingFolder}
+                      onPress={async () => {
+                        setFolderError('')
+                        setIsPickingFolder(true)
+                        try {
+                          const picked = await mainClient.selectFolder()
+                          if (picked) settings$.downloadPath.set(picked)
+                        } catch {
+                          setFolderError(t('modals.failedToSelectFolder'))
+                        } finally {
+                          setIsPickingFolder(false)
+                        }
+                      }}
+                    >
+                      <NouText className="flex-1 text-sm text-zinc-700 dark:text-zinc-300" numberOfLines={1}>
+                        {downloadFolderLabel || t('modals.downloadsFolder')}
+                      </NouText>
+                      <NouText className="text-xs text-zinc-400 dark:text-zinc-500">{t('buttons.browse')}</NouText>
+                    </Pressable>
+                    {nIf(isAndroid && !!downloadPath,
+                      <Pressable className="self-start py-1" onPress={() => {
+                        settings$.downloadPath.set('')
+                        setFolderError('')
+                      }}>
+                        <NouText className="text-sm font-semibold text-indigo-600 dark:text-indigo-400">
+                          {t('modals.useDownloadsFolder')}
+                        </NouText>
+                      </Pressable>,
+                    )}
+                    {nIf(!!folderError,
+                      <NouText className="text-sm text-red-500">{folderError}</NouText>,
+                    )}
+                  </View>
+                  <View className="gap-1">
+                    <NouSwitch
+                      label={t('modals.downloadUseCookies')}
+                      value={useCookies}
+                      onPress={() => settings$.downloadUseCookies.set(!settings$.downloadUseCookies.peek())}
+                    />
+                    <NouText className="text-xs text-zinc-500 dark:text-zinc-400">
+                      {t('modals.downloadUseCookiesHint')}
+                    </NouText>
+                  </View>
+                </View>,
+              )}
+            </View>,
+          )}
 
-        {phase === 'error' && (
-          <View className="gap-3">
-            <NouText className="text-sm text-red-500 dark:text-red-400">
-              {errorMsg || t('modals.failedToLoadFormats')}
-            </NouText>
-          </View>
-        )}
+          {nIf(
+            isIos,
+            <View className="gap-2">
+              <NouText className="text-xs text-zinc-500 dark:text-zinc-400">
+                {t('modals.downloadIosHint')}
+              </NouText>
+              <NouButton
+                disabled={!url.trim() || activeDownloads[url.trim()]?.phase === 'downloading'}
+                onPress={() => handleDownload('mp4')}
+              >
+                {t('modals.downloadVideo')}
+              </NouButton>
+            </View>,
+          )}
 
+          {nIf(
+            !isIos && (phase === 'idle' || phase === 'error'),
+            <View className="flex-row justify-end">
+              <NouButton disabled={!url.trim()} onPress={() => submitUrl(currentUrl)}>
+                {phase === 'error' ? t('buttons.retry') : t('buttons.next')}
+              </NouButton>
+            </View>,
+          )}
+
+          {phase === 'loading' && <ActivityIndicator color={isDark ? 'white' : tw('zinc-700')} />}
+
+          {phase === 'choosing' && (
+            <View className="gap-3">
+              {!!parsedTitle && (
+                <NouText className="text-sm font-medium text-zinc-600 dark:text-zinc-400 italic px-1">
+                  {parsedTitle}
+                </NouText>
+              )}
+              {visibleFormats.map((opt) => {
+                const isPinned = pinnedByFormatId.has(opt.formatId)
+                return (
+                  <View
+                    key={opt.formatId}
+                    className={
+                      isPinned
+                        ? 'rounded-xl border border-indigo-300 dark:border-indigo-700 bg-indigo-50 dark:bg-indigo-950/40 p-4 gap-3'
+                        : 'rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 p-4 gap-3'
+                    }
+                  >
+                    <View className="flex-row items-center gap-3">
+                      <View className="flex-1 gap-1">
+                        <View className="flex-row items-center gap-2">
+                          <NouText className="font-semibold">{opt.label}</NouText>
+                          {nIf(
+                            isPinned,
+                            <NouText className="text-xs font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+                              {t('modals.pinnedFormat')}
+                            </NouText>,
+                          )}
+                        </View>
+                        <NouText className="text-sm text-zinc-500 dark:text-zinc-400">{opt.description}</NouText>
+                      </View>
+                      <Pressable
+                        onPress={() => togglePin(opt)}
+                        accessibilityLabel={isPinned ? t('modals.unpinFormat') : t('modals.pinFormat')}
+                        className="h-11 w-11 items-center justify-center rounded-full active:bg-zinc-200 dark:active:bg-zinc-800"
+                      >
+                        <MaterialIcons
+                          name="push-pin"
+                          size={20}
+                          color={isPinned ? (isDark ? tw('indigo-400') : tw('indigo-600')) : isDark ? tw('zinc-500') : tw('zinc-400')}
+                        />
+                      </Pressable>
+                      <Pressable
+                        disabled={isDownloadingCurrent}
+                        onPress={() => handleDownload(opt.formatId)}
+                        className={
+                          isDownloadingCurrent
+                            ? 'h-11 w-11 items-center justify-center rounded-full bg-zinc-300 dark:bg-zinc-700'
+                            : 'h-11 w-11 items-center justify-center rounded-full bg-indigo-600 dark:bg-indigo-500 active:bg-indigo-700 dark:active:bg-indigo-400'
+                        }
+                      >
+                        <MaterialIcons name="download" size={20} color="#fff" />
+                      </Pressable>
+                    </View>
+                  </View>
+                )
+              })}
+              {nIf(
+                hasAdvancedFormats,
+                <Pressable
+                  onPress={() => setShowAllFormats(!showAllFormats)}
+                  className="flex-row items-center justify-center gap-1 rounded-lg py-2 active:bg-zinc-200 dark:active:bg-zinc-800"
+                >
+                  <NouText className="text-sm font-semibold text-indigo-600 dark:text-indigo-400">
+                    {showAllFormats ? t('modals.showFewerFormats') : t('modals.showAllFormats')}
+                  </NouText>
+                  <MaterialIcons
+                    name={showAllFormats ? 'expand-less' : 'expand-more'}
+                    size={18}
+                    color={isDark ? tw('indigo-400') : tw('indigo-600')}
+                  />
+                </Pressable>,
+              )}
+            </View>
+          )}
+
+          {nIf(
+            historyUrls.length > 0,
+            <View ref={historyRef} className="gap-4">
+              <View className="flex-row items-center justify-between gap-3">
+                <NouText className="flex-1 text-sm font-bold uppercase tracking-widest text-zinc-500">
+                  {t('modals.downloadHistory')}
+                </NouText>
+                <Pressable
+                  onPress={() => {
+                    for (const dUrl of historyUrls) {
+                      if (activeDownloads[dUrl]?.phase !== 'downloading') {
+                        clearDownloadEntry(dUrl)
+                      }
+                    }
+                  }}
+                  className="shrink-0 px-3 py-2 rounded-md active:bg-zinc-200 dark:active:bg-zinc-800"
+                >
+                  <NouText className="text-sm text-zinc-500 font-medium">{t('buttons.clearAll')}</NouText>
+                </Pressable>
+              </View>
+              {historyUrls.map(renderDownload)}
+            </View>,
+          )}
+        </View>
       </ScrollView>
     </BaseModal>
   )

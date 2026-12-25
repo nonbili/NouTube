@@ -1,6 +1,7 @@
 import { ui$ } from '@/states/ui'
+import { extractUrl } from './download-url'
 import { fixSharingUrl } from './page'
-import { isSupportedUrl } from './supported-url'
+import { isSupportedUrl, normalizeSupportedUrl } from './supported-url'
 
 /* Paste is only intercepted outside text fields, so pasting into YouTube's
  * search box or a comment stays a plain paste. */
@@ -26,6 +27,14 @@ export function getPastedUrl(text: string) {
 
 /* Returns whether the clipboard held a URL we handle. */
 export function openPastedUrl(text: string) {
+  // With the downloader open, a link is meant for it rather than for the page behind it.
+  if (ui$.toolsModalOpen.peek()) {
+    const downloadUrl = extractUrl(normalizeSupportedUrl(text))
+    if (downloadUrl) {
+      ui$.toolsModalUrl.set(downloadUrl)
+      return true
+    }
+  }
   const url = getPastedUrl(text)
   if (!url) {
     return false

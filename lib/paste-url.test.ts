@@ -1,5 +1,6 @@
-import { describe, expect, it } from 'bun:test'
-import { getPastedUrl, isEditableTarget } from './paste-url'
+import { afterEach, describe, expect, it } from 'bun:test'
+import { ui$ } from '@/states/ui'
+import { getPastedUrl, isEditableTarget, openPastedUrl } from './paste-url'
 
 describe('getPastedUrl', () => {
   it('accepts youtube urls and strips tracking params', () => {
@@ -28,5 +29,26 @@ describe('isEditableTarget', () => {
     expect(isEditableTarget({ tagName: 'DIV', isContentEditable: true })).toBe(true)
     expect(isEditableTarget({ tagName: 'DIV' })).toBe(false)
     expect(isEditableTarget(null)).toBe(false)
+  })
+})
+
+describe('openPastedUrl', () => {
+  const url = 'https://www.youtube.com/watch?v=dQw4w9WgXcQ'
+
+  afterEach(() => {
+    ui$.assign({ toolsModalOpen: false, toolsModalUrl: '', urlModalOpen: false, urlModalUrl: '' })
+  })
+
+  it('opens the url dialog by default', () => {
+    expect(openPastedUrl(url)).toBe(true)
+    expect(ui$.urlModalOpen.get()).toBe(true)
+    expect(ui$.toolsModalUrl.get()).toBe('')
+  })
+
+  it('hands the link to the downloader while it is open', () => {
+    ui$.toolsModalOpen.set(true)
+    expect(openPastedUrl(url)).toBe(true)
+    expect(ui$.urlModalOpen.get()).toBe(false)
+    expect(ui$.toolsModalUrl.get()).toBe(url)
   })
 })
