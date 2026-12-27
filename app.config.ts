@@ -1,7 +1,7 @@
 import 'ts-node/register'
 
 import { ExpoConfig } from 'expo/config'
-import { version, versionCode, buildNumber, iosVersion } from './package.json'
+import { version, versionCode } from './package.json'
 
 const intentFilters = [
   {
@@ -23,23 +23,6 @@ module.exports = ({ config }: { config: ExpoConfig }) => {
     icon: './assets/images/icon.png',
     scheme: 'noutube',
     userInterfaceStyle: 'automatic',
-    ios: {
-      supportsTablet: true,
-      bundleIdentifier: 'jp.nonbili.noutube',
-      appleTeamId: 'NXW8RMPV8L',
-      // Pinned so new builds stay on the same TestFlight version; review may still be required.
-      version: iosVersion,
-      buildNumber,
-      infoPlist: {
-        // The player keeps going with the screen off and on the lock screen.
-        UIBackgroundModes: ['audio'],
-        NSMicrophoneUsageDescription: 'Voice search on YouTube uses the microphone.',
-        // The webview's long-press "Save to Photos" on an image; without this key iOS kills the app.
-        NSPhotoLibraryAddUsageDescription: 'Images you choose to save from YouTube are added to your photo library.',
-        // Only standard HTTPS, so builds skip the export compliance prompt.
-        ITSAppUsesNonExemptEncryption: false,
-      },
-    },
     android: {
       versionCode,
       permissions: ['RECORD_AUDIO', 'MODIFY_AUDIO_SETTINGS', 'POST_NOTIFICATIONS', 'WAKE_LOCK'],
@@ -52,14 +35,8 @@ module.exports = ({ config }: { config: ExpoConfig }) => {
       package: 'jp.nonbili.noutube',
       intentFilters,
     },
-    web: {
-      bundler: 'metro',
-      output: 'static',
-      favicon: './assets/images/favicon.png',
-    },
     plugins: [
       './plugins/withAndroidPlugin.ts',
-      './plugins/withIosPlugin.ts',
       'expo-router',
       'expo-background-task',
       'expo-notifications',
@@ -116,9 +93,6 @@ module.exports = ({ config }: { config: ExpoConfig }) => {
       [
         'expo-sharing',
         {
-          // No ios entry: the share extension needs the app group
-          // group.jp.nonbili.noutube registered with the Apple team before it
-          // can be signed. Until then lib/incoming-share.ios.ts stands in.
           android: {
             enabled: true,
             singleShareMimeTypes: ['text/*'],
