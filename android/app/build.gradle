@@ -98,9 +98,9 @@ android {
     buildToolsVersion rootProject.ext.buildToolsVersion
     compileSdk rootProject.ext.compileSdkVersion
 
-    namespace 'jp.nonbili.noutube'
+    namespace 'com.rosie143.horizon'
     defaultConfig {
-        applicationId 'jp.nonbili.noutube'
+        applicationId 'com.rosie143.horizon'
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 93
