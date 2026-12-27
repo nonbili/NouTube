@@ -287,7 +287,7 @@ export const NouHeader: React.FC<{ getNoutube: () => any }> = ({ getNoutube }) =
     'open-url': showMenuButton('open-url') ? { icon: 'link', onPress: () => ui$.urlModalOpen.set(true) } : null,
     share: showMenuButton('share') ? { icon: 'share', onPress: () => void onShare() } : null,
     tools: showMenuButton('tools')
-      ? { icon: 'download', color: isDownloading ? tw('blue-400') : undefined, onPress: openDownload }
+      ? { icon: 'download', color: isDownloading ? tw('cyan-400') : undefined, onPress: openDownload }
       : null,
     settings: showMenuButton('settings') ? { icon: 'settings', onPress: () => ui$.settingsModalOpen.set(true) } : null,
   }
@@ -353,7 +353,7 @@ export const NouHeader: React.FC<{ getNoutube: () => any }> = ({ getNoutube }) =
     setLeadingOverflow((prev) => (prev.start === start && prev.end === end ? prev : { start, end }))
   }
   const leadingHorizontal = !isWeb || !isHorizontal
-  const headerBackground = tw(isDark ? 'zinc-800' : 'zinc-100')
+  const headerBackground = tw(isDark ? 'slate-950' : 'slate-50')
 
   const menuCheck = (checked: boolean) =>
     checked ? <MaterialIcons name="check" size={16} color={headerControlColor} /> : undefined
@@ -390,7 +390,7 @@ export const NouHeader: React.FC<{ getNoutube: () => any }> = ({ getNoutube }) =
     loop: () => (
       <MaterialButton
         name={loopVideo ? 'repeat-one' : 'repeat'}
-        color={loopVideo ? tw('blue-400') : headerControlColor}
+        color={loopVideo ? tw('cyan-400') : headerControlColor}
         accessibilityRole="switch"
         accessibilityState={{ checked: loopVideo }}
         accessibilityLabel={getToolbarButtonLabel('loop')}
@@ -400,7 +400,7 @@ export const NouHeader: React.FC<{ getNoutube: () => any }> = ({ getNoutube }) =
     'sleep-timer': () => (
       <MaterialButton
         name="bedtime"
-        color={sleepTimerActive ? tw('blue-400') : headerControlColor}
+        color={sleepTimerActive ? tw('cyan-400') : headerControlColor}
         accessibilityRole="button"
         accessibilityLabel={getToolbarButtonLabel('sleep-timer')}
         onPress={() => ui$.sleepTimerModalOpen.set(true)}
@@ -440,7 +440,7 @@ export const NouHeader: React.FC<{ getNoutube: () => any }> = ({ getNoutube }) =
       style={[animatedStyle, windowControlsPadding]}
       onLayout={(e) => ui$.headerHeight.set(e.nativeEvent.layout.height)}
       className={clsx(
-        'bg-zinc-100 dark:bg-zinc-800 flex-row justify-between px-2 py-1',
+        'bg-slate-50 dark:bg-slate-950 flex-row justify-between px-2 py-1',
         isWeb && 'lg:w-14 lg:flex-none lg:flex-col lg:px-1 lg:py-2',
         isWeb &&
           autoHideSidebar &&
@@ -601,7 +601,7 @@ export const NouHeader: React.FC<{ getNoutube: () => any }> = ({ getNoutube }) =
           showDownloadButton,
           <MaterialButton
             name="download"
-            color={isDownloading ? tw('blue-400') : headerControlColor}
+            color={isDownloading ? tw('cyan-400') : headerControlColor}
             onPress={openDownload}
           />,
         )}
