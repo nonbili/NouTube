@@ -11,6 +11,6 @@ export const toolbarPillPressableClass = (web = isWeb) =>
 
 export const toolbarPillLabelClass = (web = isWeb) =>
   clsx(
-    'max-w-full px-2 py-1 rounded-full border border-zinc-300 dark:border-zinc-600 bg-zinc-200/80 dark:bg-zinc-700/80',
+    'max-w-full px-2 py-1 rounded-full border border-slate-200 dark:border-slate-700 bg-slate-100/90 dark:bg-slate-800/90',
     web && 'lg:px-1.5',
   )
