@@ -72,9 +72,12 @@ function RootLayoutContent() {
     ? Math.max(0, insets.top - (windowControls.left > 0 ? Math.max(0, (headerHeight - windowControls.top) / 2) : 0))
     : insets.top + windowControls.top
 
+  const shellClassName = isDark ? 'flex-1 bg-slate-950' : 'flex-1 bg-slate-50'
+  const insetClassName = isDark ? 'bg-slate-950' : 'bg-slate-50'
+
   return (
     <View
-      className={isDark ? 'flex-1 bg-zinc-800' : 'flex-1 bg-zinc-100'}
+      className={shellClassName}
       style={{
         paddingLeft: pictureInPicture ? 0 : insets.left,
         paddingRight: pictureInPicture ? 0 : insets.right,
@@ -83,12 +86,12 @@ function RootLayoutContent() {
       <StatusBar style={isDark ? 'light' : 'dark'} />
       {nIf(
         !pictureInPicture,
-        <View className={isDark ? 'bg-zinc-800' : 'bg-zinc-100'} style={{ height: topInset, zIndex: 10 }} />,
+        <View className={insetClassName} style={{ height: topInset, zIndex: 10 }} />,
       )}
       <Slot />
       {nIf(
         !pictureInPicture,
-        <View className={isDark ? 'bg-zinc-800' : 'bg-zinc-100'} style={{ height: insets.bottom }} />,
+        <View className={insetClassName} style={{ height: insets.bottom }} />,
       )}
     </View>
   )
