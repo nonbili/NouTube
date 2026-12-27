@@ -9,15 +9,12 @@
   "version": "0.7.13",
   "versionCode": 93,
   "buildNumber": "14",
-  "iosVersion": "0.7.6",
   "scripts": {
     "bundle": "bun build --target browser content/main.ts --outfile assets/scripts/main.bjs",
     "bundle:es": "bun run bundle",
     "dev": "bun bundle --watch",
     "start": "expo start",
     "android": "expo run:android --variant fullDebug",
-    "ios": "expo run:ios",
-    "web": "expo start --web",
     "lint": "expo lint",
     "test:sync:local": "bun scripts/test-sync-local.ts"
   },
