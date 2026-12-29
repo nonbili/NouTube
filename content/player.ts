@@ -220,6 +220,8 @@ export function handleVideoPlayer(el: any) {
     return
   }
   el.__nouPlayerBound = true
+  // A replacement needs its own setup even for the same video. The old player's pending response is ignored.
+  curVideoId = ''
   let active = true
   const isCurrent = () => active && player === el && el.isConnected
   extendPlaybackRates(player)
