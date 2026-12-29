@@ -93,7 +93,7 @@
     "downloadUseCookies": "Użyj moich plików cookie",
     "downloadUseCookiesHint": "Wymagane w przypadku filmów z ograniczeniami wiekowymi, tylko dla członków lub prywatnych. Może spowodować wylogowanie z YouTube, a korzystanie z konta w ten sposób wiąże się z ryzykiem oznaczenia go.",
     "noFolder": "Brak folderu",
-    "downloadErrorBlocked": "YouTube odrzucił pobranie tego filmu. Wymaga to tokena, którego yt-dlp nie może jeszcze wygenerować, dlatego na razie nie można pobrać tego filmu — większość innych filmów nadal działa.",
+    "downloadErrorForbidden": "YouTube odmówił pobrania (HTTP 403). Przyczyna jest nieznana.",
     "downloadErrorSignIn": "YouTube wymaga zalogowanej sesji dla tego filmu. Włącz opcję „Użyj moich plików cookie” i spróbuj ponownie.",
     "downloadErrorFormat": "Ten format nie jest już dostępny. Załaduj formaty ponownie i wybierz inny.",
     "downloadErrorUnavailable": "Ten film jest niedostępny.",

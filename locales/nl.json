@@ -101,7 +101,7 @@
     "downloadIosHint": "Downloadt een enkele MP4 indien beschikbaar. Download alleen video's die je mag opslaan.",
     "exportDownload": "Exporteren",
     "downloadFailed": "Download mislukt",
-    "downloadErrorBlocked": "YouTube heeft deze download geweigerd. Er is een token vereist dat yt-dlp nog niet kan genereren, dus deze video kan voorlopig niet worden gedownload — de meeste andere video's werken nog wel.",
+    "downloadErrorForbidden": "YouTube heeft deze download geweigerd (HTTP 403). De reden is onbekend.",
     "downloadErrorSignIn": "YouTube vereist een ingelogde sessie voor deze video. Schakel \\\"Mijn cookies gebruiken\\\" in en probeer het opnieuw.",
     "downloadErrorSignInIos": "YouTube vereist een ingelogde sessie voor deze video, wat niet wordt ondersteund op iOS.",
     "downloadErrorFormat": "Dat formaat is niet langer beschikbaar. Laad de formaten opnieuw en kies een ander.",

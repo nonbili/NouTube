@@ -107,7 +107,7 @@
     "downloadIosHint": "Downloads a single MP4 when available. Only download videos you have permission to save.",
     "exportDownload": "Export",
     "downloadFailed": "Download failed",
-    "downloadErrorBlocked": "YouTube refused this download. It requires a token yt-dlp cannot produce yet, so this video cannot be downloaded for now — most other videos still work.",
+    "downloadErrorForbidden": "YouTube refused this download (HTTP 403). The reason is not known.",
     "downloadErrorSignIn": "YouTube wants a signed-in session for this video. Turn on \"Use my cookies\" and try again.",
     "downloadErrorSignInIos": "YouTube wants a signed-in session for this video, which is not supported on iOS.",
     "downloadErrorFormat": "That format is no longer available. Load the formats again and pick another one.",

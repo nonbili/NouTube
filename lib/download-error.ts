@@ -2,7 +2,7 @@
 // nothing to do with the failure. These map the failures users actually hit onto a message that
 // says what happened. The raw text still goes to the console.
 const ERROR_PATTERNS: [RegExp, string][] = [
-  [/HTTP Error 403|403: Forbidden/i, 'modals.downloadErrorBlocked'],
+  [/HTTP Error 403|403: Forbidden/i, 'modals.downloadErrorForbidden'],
   [
     /Sign in to confirm|not a bot|age-restricted|Private video|members-only|Join this channel/i,
     'modals.downloadErrorSignIn',

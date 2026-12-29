@@ -101,7 +101,7 @@
     "downloadIosHint": "在可用時下載單個 MP4。請僅下載您有權儲存的影片。",
     "exportDownload": "匯出",
     "downloadFailed": "下載失敗",
-    "downloadErrorBlocked": "YouTube 拒絕了此下載。其需要 yt-dlp 尚無法產生的權杖，因此目前無法下載此影片 — 大多數其他影片仍可正常下載。",
+    "downloadErrorForbidden": "YouTube 拒絕了這次下載（HTTP 403）。原因不明。",
     "downloadErrorSignIn": "YouTube 需要已登入工作階段才能下載此影片。請開啟「使用我的 cookies」並重試。",
     "downloadErrorSignInIos": "YouTube 需要已登入工作階段才能下載此影片，iOS 上不支援此功能。",
     "downloadErrorFormat": "該格式已不再可用。請重新載入格式並選擇其他格式。",

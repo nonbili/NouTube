@@ -10,8 +10,8 @@ describe('describeDownloadError', () => {
     expect(describeDownloadError(REAL_403).detail).toBe('unable to download video data: HTTP Error 403: Forbidden')
   })
 
-  test('maps a 403 to the blocked message', () => {
-    expect(describeDownloadError(REAL_403).messageKey).toBe('modals.downloadErrorBlocked')
+  test('reports a generic refusal for a bare 403 without diagnosing credentials', () => {
+    expect(describeDownloadError(REAL_403).messageKey).toBe('modals.downloadErrorForbidden')
   })
 
   test('maps the bot check and members-only videos to the cookies message', () => {

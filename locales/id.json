@@ -101,7 +101,7 @@
     "downloadIosHint": "Mengunduh satu file MP4 jika tersedia. Hanya unduh video yang Anda miliki izin untuk menyimpannya.",
     "exportDownload": "Ekspor",
     "downloadFailed": "Unduhan gagal",
-    "downloadErrorBlocked": "YouTube menolak unduhan ini. Diperlukan token yang belum dapat dihasilkan yt-dlp, sehingga video ini tidak dapat diunduh untuk saat ini — sebagian besar video lain masih berfungsi.",
+    "downloadErrorForbidden": "YouTube menolak unduhan ini (HTTP 403). Penyebabnya tidak diketahui.",
     "downloadErrorSignIn": "YouTube memerlukan sesi yang masuk untuk video ini. Aktifkan \"Gunakan cookie saya\" dan coba lagi.",
     "downloadErrorSignInIos": "YouTube memerlukan sesi masuk untuk video ini, yang tidak didukung di iOS.",
     "downloadErrorFormat": "Format tersebut tidak lagi tersedia. Muat ulang format dan pilih yang lain.",

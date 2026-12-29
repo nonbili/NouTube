@@ -101,7 +101,7 @@
     "downloadIosHint": "Laddar ner en enskild MP4 när den är tillgänglig. Ladda bara ner videor som du har tillstånd att spara.",
     "exportDownload": "Exportera",
     "downloadFailed": "Nedladdning misslyckades",
-    "downloadErrorBlocked": "YouTube nekade denna nedladdning. Den kräver en token som yt-dlp inte kan generera ännu, så denna video kan inte laddas ner för närvarande — de flesta andra videor fungerar fortfarande.",
+    "downloadErrorForbidden": "YouTube nekade nedladdningen (HTTP 403). Orsaken är okänd.",
     "downloadErrorSignIn": "YouTube kräver en inloggad session för denna video. Aktivera \"Använd mina cookies\" och försök igen.",
     "downloadErrorSignInIos": "YouTube kräver en inloggad session för denna video, vilket inte stöds på iOS.",
     "downloadErrorFormat": "Det formatet är inte längre tillgängligt. Läs in formaten igen och välj ett annat.",

@@ -83,7 +83,7 @@
     "downloadUseCookies": "Utiliser mes cookies",
     "downloadUseCookiesHint": "Nécessaire pour les vidéos soumises à une restriction d'âge, réservées aux membres ou privées. Cela peut entraîner votre déconnexion de YouTube, et l'utilisation d'un compte de cette manière comporte un risque de signalement.",
     "noFolder": "Aucun dossier",
-    "downloadErrorBlocked": "YouTube a refusé ce téléchargement. Il nécessite un jeton que yt-dlp n'est pas encore en mesure de générer ; cette vidéo ne peut donc pas être téléchargée pour le moment — la plupart des autres vidéos fonctionnent toujours.",
+    "downloadErrorForbidden": "YouTube a refusé ce téléchargement (HTTP 403). La raison est inconnue.",
     "downloadErrorSignIn": "YouTube exige que vous soyez connecté pour visionner cette vidéo. Activez l'option « Utiliser mes cookies » et réessayez.",
     "downloadErrorFormat": "Ce format n'est plus disponible. Veuillez recharger la liste des formats et en choisir un autre.",
     "downloadErrorUnavailable": "Cette vidéo n'est pas disponible.",

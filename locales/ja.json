@@ -101,7 +101,7 @@
     "downloadIosHint": "利用可能な場合は単一のMP4をダウンロードします。保存する許可がある動画のみダウンロードしてください。",
     "exportDownload": "エクスポート",
     "downloadFailed": "ダウンロードに失敗しました",
-    "downloadErrorBlocked": "YouTubeによってこのダウンロードが拒否されました。yt-dlpがまだ生成できないトークンが必要なため、現時点ではこの動画をダウンロードできません（他のほとんどの動画はダウンロード可能です）。",
+    "downloadErrorForbidden": "YouTube がこのダウンロードを拒否しました（HTTP 403）。原因は不明です。",
     "downloadErrorSignIn": "この動画にはYouTubeのサインインセッションが必要です。「自分のCookieを使用」をオンにして再試行してください。",
     "downloadErrorSignInIos": "この動画にはYouTubeのサインインセッションが必要ですが、iOSではサポートされていません。",
     "downloadErrorFormat": "そのフォーマットは利用できなくなりました。フォーマットを再読み込みして別のものを選択してください。",

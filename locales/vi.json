@@ -101,7 +101,7 @@
     "downloadIosHint": "Tải xuống một tệp MP4 khi có sẵn. Chỉ tải xuống các video mà bạn có quyền lưu.",
     "exportDownload": "Xuất",
     "downloadFailed": "Tải thất bại",
-    "downloadErrorBlocked": "YouTube đã từ chối lượt tải xuống này. Video yêu cầu một mã token mà yt-dlp chưa thể tạo, do đó video này hiện không thể tải xuống — hầu hết các video khác vẫn hoạt động.",
+    "downloadErrorForbidden": "YouTube đã từ chối lượt tải xuống này (HTTP 403). Không rõ lý do.",
     "downloadErrorSignIn": "YouTube yêu cầu phiên đăng nhập cho video này. Bật \"Dùng cookie của tôi\" và thử lại.",
     "downloadErrorSignInIos": "YouTube yêu cầu phiên đăng nhập cho video này, điều này không được hỗ trợ trên iOS.",
     "downloadErrorFormat": "Định dạng đó không còn khả dụng. Hãy tải lại danh sách định dạng và chọn định dạng khác.",
