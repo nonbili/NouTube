@@ -31,7 +31,8 @@
     "ytDlpUpdated": "yt-dlp уже обновлён",
     "undo": "Отменить",
     "retry": "Повторить",
-    "confirm": "Подтвердить"
+    "confirm": "Подтвердить",
+    "paste": "Вставить"
   },
   "library": {
     "videos": "Видео",
@@ -99,7 +100,12 @@
     "exportDownload": "Экспортировать",
     "downloadErrorSignInIos": "Для этого видео YouTube требует входа в аккаунт, что не поддерживается на iOS.",
     "downloadErrorFormatIos": "Для этого видео недоступен совместимый прогрессивный формат MP4.",
-    "savedToFolder": "Сохранено в {{folder}}"
+    "savedToFolder": "Сохранено в {{folder}}",
+    "cookiesOn": "Cookies вкл",
+    "cookiesOff": "Cookies выкл",
+    "downloadingCount_one": "Скачивается: {{count}} · {{progress}}%",
+    "downloadingCount_other": "Скачивается: {{count}} · {{progress}}%",
+    "noUrlInClipboard": "В буфере обмена не найдена ссылка"
   },
   "settings": {
     "label": "Настройки",
