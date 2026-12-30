@@ -119,7 +119,8 @@
     "sharePageUrl": "URL de la página",
     "shareVideoUrl": "URL del video",
     "shareIncludePosition": "Incluir posición actual",
-    "ungrouped": "Desagrupado"
+    "ungrouped": "Desagrupado",
+    "savedToFolder": "Guardado en {{folder}}"
   },
   "update": {
     "check": "Buscar actualizaciones",
@@ -189,7 +190,8 @@
     "emptyTitleWaiting": "Esperando actualizaciones del feed",
     "emptyBodyWaiting": "Tus canales guardados están listos. Mantén la aplicación abierta un momento o vuelve a abrirla más tarde, y las subidas recientes aparecerán aquí.",
     "removeTitle": "¿Eliminar {{title}}?",
-    "removeMessage": "Esto eliminará el canal de la biblioteca y limpiará sus videos del feed."
+    "removeMessage": "Esto eliminará el canal de la biblioteca y limpiará sus videos del feed.",
+    "fetchToastPartial": "No se pudieron actualizar algunos canales"
   },
   "settings": {
     "label": "Ajustes",
@@ -257,7 +259,8 @@
       "queue": "Cola",
       "scripts": "Scripts fijados",
       "moveUp": "Mover hacia arriba",
-      "moveDown": "Mover hacia abajo"
+      "moveDown": "Mover hacia abajo",
+      "loop": "Repetir en bucle"
     },
     "showHomeButtonInHeader": "Mostrar botón de Inicio en la barra de herramientas",
     "showBackButtonInHeader": "Mostrar botón de Atrás en la barra de herramientas",
@@ -474,7 +477,13 @@
     "preferencesNouTubeHint": "Preferencias de NouTube",
     "general": "General",
     "generalHint": "Ajustes de reproducción, apariencia, herramientas y transferencia de datos.",
-    "preferencesHint": "Comportamiento de reproducción, feed e historial."
+    "preferencesHint": "Comportamiento de reproducción, feed e historial.",
+    "openQueueOnLaunch": "Abrir cola al iniciar",
+    "openQueueOnLaunchHint": "Reanudar automáticamente la cola donde se dejó al iniciar la aplicación.",
+    "showLoopButtonInHeader": "Mostrar botón de bucle en la barra de herramientas",
+    "showDownloadButtonInHeader": "Mostrar botón de descarga en la barra de herramientas",
+    "lockScreenButtons": "Botones de la pantalla de bloqueo",
+    "lockScreenButtonsHint": "La pantalla de bloqueo tiene un botón a cada lado de reproducir. Retroceder y avanzar ocupan esos espacios cuando están activados; desactívalos para mostrar anterior y siguiente en su lugar."
   },
   "native": {
     "format_bestQuality": "Mejor calidad",

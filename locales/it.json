@@ -41,7 +41,8 @@
     "updating": "Aggiornamento in corso...",
     "ytDlpUpdated": "yt-dlp è aggiornato",
     "retry": "Riprova",
-    "confirm": "Conferma"
+    "confirm": "Conferma",
+    "paste": "Incolla"
   },
   "library": {
     "videos": "Video",
@@ -116,7 +117,12 @@
     "exportDownload": "Esporta",
     "downloadErrorSignInIos": "YouTube richiede una sessione con accesso effettuato per questo video, funzionalità non supportata su iOS.",
     "downloadErrorFormatIos": "Per questo video non è disponibile alcun formato MP4 progressivo compatibile.",
-    "savedToFolder": "Salvato in {{folder}}"
+    "savedToFolder": "Salvato in {{folder}}",
+    "cookiesOn": "Cookie on",
+    "cookiesOff": "Cookie off",
+    "downloadingCount_one": "{{count}} download in corso · {{progress}}%",
+    "downloadingCount_other": "{{count}} download in corso · {{progress}}%",
+    "noUrlInClipboard": "Nessun link trovato negli appunti"
   },
   "update": {
     "check": "Controlla aggiornamenti",

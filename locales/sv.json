@@ -41,7 +41,8 @@
     "updateYtDlp": "Uppdatera yt-dlp",
     "updating": "Uppdaterar...",
     "ytDlpUpdated": "yt-dlp är uppdaterad",
-    "retry": "Försök igen"
+    "retry": "Försök igen",
+    "paste": "Klistra in"
   },
   "library": {
     "videos": "Videor",
@@ -119,7 +120,12 @@
     "sharePageUrl": "Sidans URL",
     "shareVideoUrl": "Videons URL",
     "shareIncludePosition": "Inkludera aktuell position",
-    "savedToFolder": "Sparad till {{folder}}"
+    "savedToFolder": "Sparad till {{folder}}",
+    "cookiesOn": "Kakor på",
+    "cookiesOff": "Kakor av",
+    "downloadingCount_one": "{{count}} laddar ner · {{progress}} %",
+    "downloadingCount_other": "{{count}} laddar ner · {{progress}} %",
+    "noUrlInClipboard": "Ingen länk hittades i urklipp"
   },
   "update": {
     "check": "Sök efter uppdateringar",
