@@ -210,16 +210,14 @@ export function handleMutations(_mutations: MutationRecord[]) {
 export function handleVideoPlayer(el: any) {
   if (player !== el) player?.__nouPlayerCleanup?.()
   player = el
-  // YouTube re-inserts #movie_player on its own, and the mutation observer
-  // hands every insertion back here. Binding twice would double the listeners
-  // and, worse, start over with an empty title and duration that the branch
-  // below only refills when the video id changes -- overwriting a good history
-  // entry with blanks.
+  // YouTube can reinsert the same player without replacing it. Keep its listeners.
   if (el.__nouPlayerBound) {
     el.__nouSyncMedia?.()
     return
   }
   el.__nouPlayerBound = true
+  // A replacement needs its own preferences and markers, even for the same video.
+  let setupVideoId = ''
   let active = true
   const isCurrent = () => active && player === el && el.isConnected
   extendPlaybackRates(player)
@@ -230,7 +228,6 @@ export function handleVideoPlayer(el: any) {
   el.addEventListener('onApiChange', onApiChange)
   applySavedAutoplayPolicy()
   applyCaptionFontScale(el)
-  let title = ''
   let duration = 0
 
   // Everything the save needs is read in one go, so a throttled call can never
@@ -250,6 +247,8 @@ export function handleVideoPlayer(el: any) {
   const recordProgress = (progress: NonNullable<ReturnType<typeof getProgress>>, immediate = false) => {
     const changed = progress.videoId !== lastProgressVideoId
     if (changed) {
+      // Replacements can report zero before they restore the current video's position.
+      if (progress.videoId === curVideoId && progress.current === 0) return
       saveProgress.cancel()
       lastProgressVideoId = progress.videoId
     }
@@ -307,8 +306,12 @@ export function handleVideoPlayer(el: any) {
     // YouTube can turn a playing preview into the watch page without another
     // state change, so the per-video setup it skipped runs from here instead.
     const videoId = el.getPlayerResponse?.()?.videoDetails?.videoId
-    if (document.location.host == 'm.youtube.com' && videoId && curVideoId != videoId) {
-      void onStateChange(el.getPlayerState?.())
+    if (document.location.host === 'm.youtube.com' && videoId) {
+      const state = el.getPlayerState?.()
+      // A final timeupdate can precede or follow the ended event. It must
+      // neither advance the queue nor restore the cleared resume point.
+      if (state === 0) return
+      if (setupVideoId !== videoId) void onStateChange(state)
     }
     emitPlayback()
     const progress = getProgress(currentTime)
@@ -409,15 +412,17 @@ export function handleVideoPlayer(el: any) {
       // Forget the last watched video, so opening it again after a preview
       // sets it up afresh -- unmuted, with its own segments and controls.
       curVideoId = ''
+      setupVideoId = ''
       clearSkipSegments()
       return
     }
     if (state == 0 && !isYTMusic) {
+      saveProgress.cancel()
       nouStorage.removeItem(keys.playing)
       emit('playback-end')
     }
-    const { title: _title, author, thumbnail, lengthSeconds, videoId } = videoDetails
-    renderFullscreenTitle(_title)
+    const { title, author, thumbnail, lengthSeconds, videoId } = videoDetails
+    renderFullscreenTitle(title)
     if (curVideoId != videoId) {
       // The previous video's trailing save is still pending; letting it land
       // would put that video back at the top of the history, after this one.
@@ -429,9 +434,7 @@ export function handleVideoPlayer(el: any) {
         el.unMute()
       }
       const thumb = thumbnail?.thumbnails?.at(-1)
-      duration = +lengthSeconds
-      title = _title
-      window.NouTubeI?.notify(title, author, duration, thumb?.url || '')
+      window.NouTubeI?.notify(title, author, +lengthSeconds, thumb?.url || '')
       curVideoId = videoId
 
       if (window.NouTubeI) {
@@ -444,13 +447,22 @@ export function handleVideoPlayer(el: any) {
           void showLiveChatReplayButton(curVideoId)
         }
       }
+    }
 
+    if (setupVideoId !== videoId) {
+      setupVideoId = videoId
+      duration = +lengthSeconds
       applySavedPlaybackRate(el)
       applySavedPlaybackQuality(el)
 
+      const enabled = isSponsorBlockEnabled()
+      if (enabled && skipSegments.videoId === videoId) {
+        redrawSegments()
+        return
+      }
       clearSkipSegments()
       skipSegments = { videoId: '', segments: [] }
-      if (isSponsorBlockEnabled()) {
+      if (enabled) {
         try {
           const nextSkipSegments = await getSkipSegments(videoId)
           // A previous request may finish after the user has navigated to a new
