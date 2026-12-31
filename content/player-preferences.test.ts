@@ -10,7 +10,8 @@ function run(mode: string) {
   return JSON.parse(result.stdout.toString().trim().split('\n').at(-1)!) as {
     beforeResponse: { rates: number[]; qualities: string[] }
     rates: number[]; qualities: string[]; overlays: number; marker?: string
-    bindings: number; saves: number; requests: number
+    bindings: number; saves: number; requests: number; resume?: number
+    unmutes: number; notifications: number; audioButtons: number; chatOpen: boolean
   }
 }
 
@@ -39,8 +40,36 @@ describe('playback preferences with SponsorBlock enabled', () => {
     expect(result.requests).toBe(2)
     expect(result.rates).toEqual([1.5, 1.5])
     expect(result.qualities).toEqual(['hd720', 'hd720'])
-    expect(result.saves).toBe(2)
+    expect(result.saves).toBe(1)
+    expect(result.resume).toBe(55)
+    expect(result.unmutes).toBe(1)
+    expect(result.notifications).toBe(1)
+    expect(result.audioButtons).toBe(1)
+    expect(result.chatOpen).toBe(true)
     expect(result.overlays).toBe(1)
     expect(result.marker).toBe('100px') // 30s into a 120s video on a 400px bar
+  })
+
+  it('paints cached segments on a paused replacement without refetching or saving zero', () => {
+    const result = run('cached')
+    expect(result.requests).toBe(1)
+    expect(result.marker).toBe('50px')
+    expect(result.resume).toBe(55)
+    expect(result.saves).toBe(1)
+    expect(result.rates).toEqual([1.5, 1.5])
+  })
+
+  it('does not recreate a cleared resume point when the replacement reports ended', () => {
+    const result = run('ended')
+    expect(result.resume).toBeUndefined()
+    expect(result.saves).toBe(1)
+  })
+
+  it('initializes a mobile replacement from progress alone without saving zero', () => {
+    const result = run('progress')
+    expect(result.rates).toEqual([1.5, 1.5])
+    expect(result.marker).toBe('50px')
+    expect(result.requests).toBe(1)
+    expect(result.resume).toBe(55)
   })
 })
