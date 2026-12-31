@@ -500,6 +500,11 @@ const cssContentAds = css`
 `
 
 const cssContent = css`
+  ytmusic-section-list-renderer:has(> #header > ._nou_list_loading) > #contents {
+    opacity: 0.4;
+    transition: opacity 0.15s;
+  }
+
   a.app-install-link,
   a.yt-spec-button-shape-next {
     display: none !important;

@@ -22,6 +22,7 @@ import { guardMediaSessionHandlers, installBackgroundGuard } from './background-
 import { installIOSMediaSession } from './ios-media-session'
 import { installSplitView, navigateWatch, setMuted, setNativeMini } from './split-view'
 import { installPlayerGestures } from './player-gestures'
+import { installSortMenu } from './sort-menu'
 
 try {
   if ((window as any).NouTubePreferH264) {
@@ -88,6 +89,7 @@ async function initObserver() {
   })
 
   handleMenu()
+  installSortMenu()
   installBlocklistFilter()
   installDislikeCount()
   installDoubleTapGestures()
