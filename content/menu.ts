@@ -157,6 +157,7 @@ export function handleMenu() {
         videoItem.querySelector('h3')?.textContent?.trim() || videoItem.querySelector('h4')?.textContent?.trim()
       const href = videoItem.querySelector('a')?.href
       const url = href ? stripPlaylistContext(href) : href
+      const labels = window.NouTubeMenuLabels
       let menuItem: HTMLElement
 
       if (window.NouTubeI) {
@@ -164,7 +165,7 @@ export function handleMenu() {
         menu.querySelectorAll(`.${queueCls}`).forEach((el) => el.remove())
         menuItem = createMenuItem(
           menu,
-          { icon: iconAddQueue, label: 'Add to queue' },
+          { icon: iconAddQueue, label: labels?.addToQueue || 'Add to queue' },
           queueCls,
           listItemTemplate,
         )
@@ -179,7 +180,7 @@ export function handleMenu() {
 
       const itemCls = '_nou_menu_'
       menu.querySelectorAll(`.${itemCls}`).forEach((el) => el.remove())
-      const item = { icon: iconStar, label: 'Star' }
+      const item = { icon: iconStar, label: labels?.star || 'Star' }
       menuItem = createMenuItem(menu, item, itemCls, listItemTemplate)
       menuItem.onclick = () => {
         if (url) {
@@ -191,7 +192,7 @@ export function handleMenu() {
       if (window.NouTubeDownloads !== false) {
         const downloadCls = '_nou_download_'
         menu.querySelectorAll(`.${downloadCls}`).forEach((el) => el.remove())
-        const downloadItemData = { icon: iconDownload, label: 'Download' }
+        const downloadItemData = { icon: iconDownload, label: labels?.download || 'Download' }
         const downloadMenuItem = createMenuItem(menu, downloadItemData, downloadCls, listItemTemplate)
         downloadMenuItem.onclick = () => {
           if (url) emit('download', { url })

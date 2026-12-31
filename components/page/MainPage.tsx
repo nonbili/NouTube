@@ -31,6 +31,7 @@ import { changeLanguage, t as i18nextT } from 'i18next'
 import NouTubeViewModule from '@/modules/nou-tube-view'
 import { isWeb, nIf } from '@/lib/utils'
 import { resolveI18nLanguageFromExpoLocale } from '@/lib/i18n'
+import { getMenuLabels } from '@/lib/menu-labels'
 import { settings$ } from '@/states/settings'
 import { TranslationCard } from '../translation/TranslationCard'
 import { MoveBookmarkModal } from '../modal/MoveBookmarkModal'
@@ -74,7 +75,13 @@ export const MainPage: React.FC<{ contentJs: string }> = ({ contentJs }) => {
       }
       if (!isWeb) {
         const strings = i18nextT('native', { returnObjects: true }) as Record<string, string>
-        NouTubeViewModule.setLocaleStrings(strings)
+        const { addToQueue, star, download } = getMenuLabels()
+        NouTubeViewModule.setLocaleStrings({
+          ...strings,
+          menu_addToQueue: addToQueue,
+          menu_star: star,
+          menu_download: download,
+        })
       }
       setLanguageRevision((revision) => revision + 1)
     }

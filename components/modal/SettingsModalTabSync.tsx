@@ -250,7 +250,7 @@ export const SettingsModalTabSync = () => {
                   href="https://noutube.inks.page/auth/app"
                   target="_blank"
                 >
-                  Login NouTube
+                  {t('sync.login')}
                 </NouLink>
               </View>
             </View>

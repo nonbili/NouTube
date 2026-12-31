@@ -24,6 +24,8 @@ declare global {
     NouTubeHideShorts?: boolean
     // False on shells without yt-dlp (iOS); undefined means downloads are fine.
     NouTubeDownloads?: boolean
+    // Translated by the app; undefined in the extension, which keeps English.
+    NouTubeMenuLabels?: import('../lib/menu-labels').MenuLabels
     NouTubeBlocklist?: import('../lib/blocklist').BlocklistSnapshot
     NouTubeUserStyles?: import('../lib/user-styles').UserStylesSnapshot
     NouTubeI: NouTubeI

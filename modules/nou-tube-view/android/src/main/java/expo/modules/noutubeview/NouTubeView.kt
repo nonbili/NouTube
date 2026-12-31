@@ -533,15 +533,15 @@ class NouTubeView(context: Context, appContext: AppContext) : ExpoView(context, 
 
   private fun addLinkContextMenuItems(menu: ContextMenu, activity: Activity, url: String, title: String? = null) {
     if (isYouTubeVideoUrl(url)) {
-      menu.add(linkMenuLabel("Download", R.drawable.link_download)).setOnMenuItemClickListener {
+      menu.add(linkMenuLabel(nouController.t("menu_download", "Download"), R.drawable.link_download)).setOnMenuItemClickListener {
         emit("download", mapOf("url" to url))
         true
       }
-      menu.add(linkMenuLabel("Star", R.drawable.link_star)).setOnMenuItemClickListener {
+      menu.add(linkMenuLabel(nouController.t("menu_star", "Star"), R.drawable.link_star)).setOnMenuItemClickListener {
         emitLinkAction("star", url, title)
         true
       }
-      menu.add(linkMenuLabel("Add to queue", R.drawable.link_queue)).setOnMenuItemClickListener {
+      menu.add(linkMenuLabel(nouController.t("menu_addToQueue", "Add to queue"), R.drawable.link_queue)).setOnMenuItemClickListener {
         emitLinkAction("add-queue", url, title)
         true
       }

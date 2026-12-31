@@ -30,6 +30,8 @@ import { taskbarControls } from '@/lib/taskbar-controls'
 import { onDownloadProgress } from '@/lib/download-progress'
 import { describeDownloadError } from '@/lib/download-error'
 import { t } from 'i18next'
+import { useTranslation } from 'react-i18next'
+import { menuLabelsScript } from '@/lib/menu-labels'
 import { downloads$ } from '@/states/downloads'
 import { resolveUserAgent } from '@/lib/useragent'
 import { retryNativeViewCall } from '@/lib/native-view-call'
@@ -241,6 +243,11 @@ const DesktopTabView: React.FC<{
     const value = JSON.stringify(settings)
     executeQuietly(webviewRef.current, settingsSyncScript(value))
   }, [])
+
+  const { i18n } = useTranslation()
+  useEffect(() => {
+    if (readyRef.current) executeQuietly(webviewRef.current, menuLabelsScript())
+  }, [i18n.language])
 
   const toggleShorts = useCallback((hide?: boolean) => {
     if (!readyRef.current) return
@@ -530,7 +537,8 @@ export const MainPageContent: React.FC<{ contentJs: string }> = ({ contentJs }) 
     `window.NouTubeClickbaitThumbnail = ${JSON.stringify(settings$.clickbaitThumbnail.get())};` +
     `window.NouTubeUserStyles = ${JSON.stringify(getUserStylesSnapshot())};` +
     `window.NouTubeBlocklist = ${JSON.stringify(getBlocklistSnapshot())};` +
-    `window.NouTubeDownloads = ${isIos ? 'false' : 'true'};`
+    `window.NouTubeDownloads = ${isIos ? 'false' : 'true'};` +
+    menuLabelsScript()
   // Subscribed so the next document starts with the current preference: the
   // prelude decides what the in-page interceptor strips before the page renders,
   // and the post-load sync cannot bring back data stripped on the way in.
@@ -547,7 +555,8 @@ export const MainPageContent: React.FC<{ contentJs: string }> = ({ contentJs }) 
     `window.NouTubeClickbaitThumbnail = ${JSON.stringify(clickbaitThumbnail)};` +
     `window.NouTubeUserStyles = ${JSON.stringify(getUserStylesSnapshot())};` +
     `window.NouTubeBlocklist = ${JSON.stringify(getBlocklistSnapshot(blocklistState))};` +
-    `window.NouTubeDownloads = ${isIos ? 'false' : 'true'};`
+    `window.NouTubeDownloads = ${isIos ? 'false' : 'true'};` +
+    menuLabelsScript()
   const { userId, me } = useMe()
   useAccountChoicePrompt()
   const userAgent = resolveUserAgent(
@@ -613,6 +622,15 @@ export const MainPageContent: React.FC<{ contentJs: string }> = ({ contentJs }) 
   // Both native webviews are live at once in the split watch view, so every
   // setting has to reach the player as well as the browsing page.
   const nativeViews = useCallback(() => [nativeRef.current, playerRef.current].filter(Boolean) as any[], [])
+
+  // The language is only applied after the first render, by which time a page
+  // may already have started with the previous labels.
+  const { i18n } = useTranslation()
+  useEffect(() => {
+    for (const ref of nativeViews()) {
+      executeQuietly(ref, menuLabelsScript())
+    }
+  }, [i18n.language, nativeViews])
 
   const toggleShorts = useCallback(
     (hide?: boolean) => {
@@ -788,6 +806,8 @@ export const MainPageContent: React.FC<{ contentJs: string }> = ({ contentJs }) 
             if (source !== 'player' || ui$.playerUrl.get()) {
               restoreLastPlaying(webview)
             }
+            // The page may have started before the language was applied.
+            executeQuietly(webview, menuLabelsScript())
             toggleShorts(hideShorts)
             syncUserStylesToWebview()
             syncBlocklistToWebview()

@@ -57,6 +57,7 @@
     "moveTo": "Move to…",
     "star": "Star",
     "unstar": "Unstar",
+    "addToQueue": "Add to queue",
     "download": "Download",
     "remove": "Remove",
     "unsubscribe": "Unsubscribe",
@@ -491,6 +492,7 @@
   },
   "sync": {
     "label": "Sync",
+    "login": "Login NouTube",
     "hint": "Sync bookmarks across your phones and computers as a premium user.",
     "currentPlan": "Current plan",
     "managePlan": "Manage plan",

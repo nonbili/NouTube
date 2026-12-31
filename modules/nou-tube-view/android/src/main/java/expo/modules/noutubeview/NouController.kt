@@ -139,8 +139,9 @@ class NouController {
     desktopModeEventFn?.invoke(desktopMode)
   }
 
-  fun t(key: String): String {
-    return i18nStrings[key] ?: "Missed translation: $key"
+  // `fallback` is for strings that can be shown before JS has sent the translations.
+  fun t(key: String, fallback: String = "Missed translation: $key"): String {
+    return i18nStrings[key] ?: fallback
   }
 
   fun setSleepTimer(durationMs: Long) {
