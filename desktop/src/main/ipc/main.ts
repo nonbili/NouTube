@@ -1,4 +1,4 @@
-import { setInterceptionBlockAds, setInterceptionBlocklist, toggleInterception } from 'main/lib/intercept.js'
+import { setInterceptionBlockAds, setInterceptionBlocklist } from 'main/lib/intercept.js'
 import { openLoginWindow } from 'main/lib/login-window.js'
 import { canEmbedOpusThumbnail, ensureYtDlp, updateYtDlp } from 'main/lib/ytdlp.js'
 import { checkForUpdate, isUpdateSupported, quitAndInstall } from 'main/lib/auto-update.js'
@@ -43,7 +43,6 @@ const interfaces = {
       throw e
     }
   },
-  toggleInterception,
   setBlocklist: setInterceptionBlocklist,
   setBlockAds: setInterceptionBlockAds,
   openLoginWindow,

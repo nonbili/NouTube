@@ -14,7 +14,7 @@ mock.module('electron', () => ({
   ipcMain: { handle(_channel: string, handler: typeof invoke) { invoke = handler } },
 }))
 mock.module('main/lib/intercept.js', () => ({
-  setInterceptionBlockAds() {}, setInterceptionBlocklist() {}, toggleInterception() {},
+  setInterceptionBlockAds() {}, setInterceptionBlocklist() {},
 }))
 mock.module('main/lib/login-window.js', () => ({ openLoginWindow() {} }))
 mock.module('main/lib/deeplink.js', () => ({ consumePendingDeeplinks() {} }))

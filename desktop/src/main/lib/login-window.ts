@@ -1,9 +1,7 @@
 import { BrowserWindow } from 'electron'
 import { getUserAgent } from '@/lib/useragent'
-import { toggleInterception } from './intercept'
 
 export async function openLoginWindow() {
-  toggleInterception(false)
   const win = new BrowserWindow({
     width: 1000,
     height: 800,

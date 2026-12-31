@@ -1,11 +1,11 @@
-import { app, shell, BrowserWindow, screen } from 'electron'
+import { app, shell, BrowserWindow, screen, session } from 'electron'
 import { join } from 'path'
 import { electronApp, optimizer, is } from '@electron-toolkit/utils'
 import icon from '../../resources/icon.png?asset'
 import { setMainWindow } from './lib/main-window'
 import { bindDeeplink } from './lib/deeplink'
 import { genDesktopFile } from './lib/linux'
-import { interceptHttpRequest } from './lib/intercept'
+import { interceptHttpRequest, trackInterception } from './lib/intercept'
 import { checkForUpdateOnStart } from './lib/auto-update'
 import { initMainChannel } from './ipc/main'
 import contextMenu from 'electron-context-menu'
@@ -169,6 +169,13 @@ app.whenReady().then(() => {
   electronApp.setAppUserModelId('com.electron')
 
   interceptHttpRequest()
+  // Covers the tabs, the login window and any popup opened from it.
+  const webviewSession = session.fromPartition('persist:webview')
+  app.on('web-contents-created', (_, wc) => {
+    if (wc.session === webviewSession) {
+      trackInterception(wc)
+    }
+  })
 
   initMainChannel()
 

@@ -108,7 +108,6 @@ function restoreLastPlaying(webview: any) {
   }
 }
 
-const YOUTUBE_HOSTS = ['m.youtube.com', 'music.youtube.com', 'www.youtube.com', 'youtube.com', 'youtu.be']
 
 const executeQuietly = (webview: WebviewTag | null, script: string) => {
   try {
@@ -342,15 +341,9 @@ const DesktopTabView: React.FC<{
     const onStartLoading = () => tabs$.setTabLoading(true, index)
     const onStopLoading = () => tabs$.setTabLoading(false, index)
     const onNavigate = (e: { url: string }) => {
-      try {
-        const { host } = new URL(e.url)
-        void mainClient.toggleInterception(YOUTUBE_HOSTS.includes(host))
-        tabs$.setTabPageUrl(e.url, index)
-        if (isActive) {
-          ui$.pageUrl.set(e.url)
-        }
-      } catch {
-        tabs$.setTabPageUrl(e.url, index)
+      tabs$.setTabPageUrl(e.url, index)
+      if (isActive) {
+        ui$.pageUrl.set(e.url)
       }
       refreshCanGoBack()
     }

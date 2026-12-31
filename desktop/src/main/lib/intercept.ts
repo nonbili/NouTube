@@ -1,4 +1,4 @@
-import { net, session } from 'electron'
+import { net, session, type WebContents } from 'electron'
 import {
   RE_INTERCEPT,
   transformBrowseResponse,
@@ -41,6 +41,23 @@ function isYouTubeHost(url: string) {
   try {
     const { hostname } = new URL(url)
     return hostname === 'youtube.com' || hostname.endsWith('.youtube.com')
+  } catch {
+    return false
+  }
+}
+
+const YOUTUBE_PAGE_HOSTS = ['youtube.com', 'www.youtube.com', 'm.youtube.com', 'music.youtube.com']
+
+// Whether a page has to load without the handler. Requests replayed by it lose
+// their navigation Sec-Fetch-* headers and, off YouTube, the session cookies, so
+// Google sign-in answers them with a 401. youtube.com/signin only redirects there.
+function needsDirectRequests(url: string) {
+  try {
+    const { protocol, hostname, pathname } = new URL(url)
+    if (protocol !== 'https:') {
+      return false
+    }
+    return !YOUTUBE_PAGE_HOSTS.includes(hostname) || /^\/signin\/?$/.test(pathname)
   } catch {
     return false
   }
@@ -129,6 +146,18 @@ export function interceptHttpRequest() {
       return Response.error()
     }
 
+    // Pages that need an account redirect to Google sign-in, which fetch follows on
+    // its own and gets a 401 from. Go through /signin, which skips the handler. A
+    // 302 would stay in this handler, so it has to be a new navigation. In an iframe
+    // /signin still comes through here, and has to fail rather than loop.
+    if (isDocument && res.status === 401 && !needsDirectRequests(req.url)) {
+      const { pathname, search } = new URL(req.url)
+      const target = `/signin?next=${encodeURIComponent(pathname + search)}`
+      return new Response(`<script>location.replace(${JSON.stringify(target)})</script>`, {
+        headers: { 'content-type': 'text/html' },
+      })
+    }
+
     const isHtml = (res.headers.get('content-type') || '').includes('text/html')
     if (res.status > 200 || (!isHtml && !target?.match)) {
       return res
@@ -178,13 +207,43 @@ export function interceptHttpRequest() {
   })
 }
 
-export function toggleInterception(enabled: boolean) {
-  if (enabled) {
+// The handler is shared by the whole session, so it stays off while any page needs
+// direct requests, whatever the other tabs are doing.
+const directPages = new Set<WebContents>()
+
+function updateInterception() {
+  if (!directPages.size) {
     interceptHttpRequest()
-  } else {
-    const ses = session.fromPartition('persist:webview')
-    if (ses.protocol.isProtocolHandled('https')) {
-      ses.protocol.unhandle('https')
+    return
+  }
+  const { protocol } = session.fromPartition('persist:webview')
+  if (protocol.isProtocolHandled('https')) {
+    protocol.unhandle('https')
+  }
+}
+
+export function trackInterception(wc: WebContents) {
+  const update = (url: string) => {
+    if (needsDirectRequests(url)) {
+      directPages.add(wc)
+    } else {
+      directPages.delete(wc)
+    }
+    updateInterception()
+  }
+  // Both fire before the request is sent, unlike did-navigate. will-navigate would
+  // miss reloads, history navigation and loadURL.
+  const onNavigation = (details: { url: string; isMainFrame: boolean; isSameDocument: boolean }) => {
+    if (details.isMainFrame && !details.isSameDocument) {
+      update(details.url)
     }
   }
+  wc.on('did-start-navigation', onNavigation)
+  wc.on('will-redirect', onNavigation)
+  // A cancelled navigation leaves the previous page in place.
+  wc.on('did-stop-loading', () => update(wc.getURL()))
+  wc.once('destroyed', () => {
+    directPages.delete(wc)
+    updateInterception()
+  })
 }

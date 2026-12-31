@@ -21,7 +21,6 @@ export type FormatOption = {
 
 export interface MainClient {
   clearData(): Promise<void> | void
-  toggleInterception(enabled: boolean): Promise<void> | void
   listFormats(url: string, useCookies: boolean): Promise<{ title: string; formats: FormatOption[] }>
   downloadVideo(url: string, formatId: string, outputDir: string, useCookies: boolean): Promise<void>
   getDownloadsPath(): Promise<string>
@@ -57,7 +56,6 @@ const nativeModule = NouTubeViewModule as NouTubeDownloadClient
 
 export const mainClient: MainClient = {
   async clearData() {},
-  async toggleInterception() {},
   async listFormats(url, useCookies) {
     if (typeof nativeModule.listFormats !== 'function') {
       throw new Error('download API unavailable')
