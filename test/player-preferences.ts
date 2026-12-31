@@ -1,8 +1,11 @@
 // A fresh browser context keeps content-script globals isolated from other tests.
+import { jest } from 'bun:test'
 import { parseHTML } from 'linkedom'
 
 const mode = process.argv[2]
-const cached = mode === 'cached' || mode === 'progress'
+const progressOnly = mode === 'progress' || mode === 'ended-progress'
+const pendingEnd = mode === 'pending-end'
+const cached = mode === 'cached' || progressOnly || pendingEnd
 const replace = cached || mode === 'replacement' || mode === 'ended'
 const { window, document } = parseHTML('<html><body><div id="movie_player"><div class="ytp-progress-list"></div></div></body></html>')
 const host = replace ? 'm.youtube.com' : 'www.youtube.com'
@@ -11,13 +14,22 @@ const storage = new Map([['nou:settings', JSON.stringify({ sponsorBlock: true, p
 let saves = 0
 let unmutes = 0
 let notifications = 0
+let playbackEnds = 0
 if (replace) {
   document.body.insertAdjacentHTML('beforeend', `
     <ytm-slim-video-information-renderer>
       <ytm-badge-supported-renderer></ytm-badge-supported-renderer>
     </ytm-slim-video-information-renderer>
   `)
-  Object.assign(window, { NouTubeI: { onMessage() {}, notifyProgress() {}, notify() { notifications++ } } })
+  Object.assign(window, {
+    NouTubeI: {
+      onMessage(payload: string) {
+        if (JSON.parse(payload).type === 'playback-end') playbackEnds++
+      },
+      notifyProgress() {},
+      notify() { notifications++ },
+    },
+  })
 }
 Object.assign(globalThis, {
   window, document, HTMLVideoElement: window.HTMLVideoElement,
@@ -69,9 +81,15 @@ if (cached) {
 }
 if (replace) {
   document.body.insertAdjacentHTML('beforeend', '<div id="_nou_livechat"></div>')
-  const state = mode === 'ended' ? 0 : mode === 'cached' ? 2 : -1
+  let state = mode === 'ended' || mode === 'ended-progress' ? 0 : mode === 'cached' ? 2 : -1
+  let current = state === 0 ? 120 : 0
+  if (pendingEnd) {
+    jest.useFakeTimers()
+    state = 1
+    current = 118
+  }
   const replacement = Object.assign(document.createElement('div'), playerApi, {
-    getCurrentTime: () => 0,
+    getCurrentTime: () => current,
     getPlayerState: () => state,
   })
   replacement.id = 'movie_player'
@@ -84,15 +102,26 @@ if (replace) {
   el = replacement
   handleMutations([])
   handleMutations([])
+  if (pendingEnd) {
+    // Leave a trailing save in the five-second throttle window.
+    current = 119
+    media.dispatchEvent(new window.Event('timeupdate'))
+    state = 0
+    current = 120
+  }
   const events = []
-  if (mode === 'progress') media.dispatchEvent(new window.Event('timeupdate'))
-  else events.push(handlers.onStateChange(state))
+  if (!progressOnly) events.push(handlers.onStateChange(state))
+  if (progressOnly || mode === 'ended') media.dispatchEvent(new window.Event('timeupdate'))
   if (mode === 'replacement') events.push(handlers.onStateChange(1))
   // The replacement finishes before the original request for the same video.
   for (const respond of requests.slice(1)) {
     respond(Response.json([{ category: 'sponsor', actionType: 'skip', segment: [30, 40] }]))
   }
   await Promise.all(events)
+  if (pendingEnd) {
+    jest.advanceTimersByTime(6000)
+    jest.useRealTimers()
+  }
 }
 if (mode === 'failure') reject(new Error('SponsorBlock offline'))
 else if (!cached) requests[0](firstResponse)
@@ -105,5 +134,5 @@ const audioButtons = document.querySelectorAll('#_nou_audio_btn').length
 const chatOpen = !!document.querySelector('#_nou_livechat')
 console.log(JSON.stringify({
   beforeResponse, rates, qualities, overlays, marker, bindings, saves, requests: requests.length,
-  resume, unmutes, notifications, audioButtons, chatOpen,
+  resume, unmutes, notifications, playbackEnds, audioButtons, chatOpen,
 }))

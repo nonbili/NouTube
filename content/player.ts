@@ -306,8 +306,12 @@ export function handleVideoPlayer(el: any) {
     // YouTube can turn a playing preview into the watch page without another
     // state change, so the per-video setup it skipped runs from here instead.
     const videoId = el.getPlayerResponse?.()?.videoDetails?.videoId
-    if (document.location.host === 'm.youtube.com' && videoId && setupVideoId !== videoId) {
-      void onStateChange(el.getPlayerState?.())
+    if (document.location.host === 'm.youtube.com' && videoId) {
+      const state = el.getPlayerState?.()
+      // A final timeupdate can precede or follow the ended event. It must
+      // neither advance the queue nor restore the cleared resume point.
+      if (state === 0) return
+      if (setupVideoId !== videoId) void onStateChange(state)
     }
     emitPlayback()
     const progress = getProgress(currentTime)
@@ -413,6 +417,7 @@ export function handleVideoPlayer(el: any) {
       return
     }
     if (state == 0 && !isYTMusic) {
+      saveProgress.cancel()
       nouStorage.removeItem(keys.playing)
       emit('playback-end')
     }

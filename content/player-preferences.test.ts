@@ -11,7 +11,7 @@ function run(mode: string) {
     beforeResponse: { rates: number[]; qualities: string[] }
     rates: number[]; qualities: string[]; overlays: number; marker?: string
     bindings: number; saves: number; requests: number; resume?: number
-    unmutes: number; notifications: number; audioButtons: number; chatOpen: boolean
+    unmutes: number; notifications: number; playbackEnds: number; audioButtons: number; chatOpen: boolean
   }
 }
 
@@ -59,10 +59,24 @@ describe('playback preferences with SponsorBlock enabled', () => {
     expect(result.rates).toEqual([1.5, 1.5])
   })
 
-  it('does not recreate a cleared resume point when the replacement reports ended', () => {
+  it('does not report playback end from a timeupdate on an already ended replacement', () => {
+    const result = run('ended-progress')
+    expect(result.playbackEnds).toBe(0)
+    expect(result.resume).toBe(55)
+  })
+
+  it('does not recreate a cleared resume point on a timeupdate after the replacement ends', () => {
     const result = run('ended')
+    expect(result.playbackEnds).toBe(1)
     expect(result.resume).toBeUndefined()
     expect(result.saves).toBe(1)
+  })
+
+  it('cancels the last pending progress save when the replacement ends', () => {
+    const result = run('pending-end')
+    expect(result.playbackEnds).toBe(1)
+    expect(result.resume).toBeUndefined()
+    expect(result.saves).toBe(2)
   })
 
   it('initializes a mobile replacement from progress alone without saving zero', () => {
