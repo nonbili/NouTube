@@ -513,6 +513,8 @@ const cssContent = css`
   #_nou_livechat {
     width: 100%;
     height: 50vh;
+    box-sizing: border-box;
+    padding-bottom: env(safe-area-inset-bottom);
     position: fixed;
     bottom: 0;
     display: flex;
@@ -644,7 +646,7 @@ const cssContent = css`
     background: #e1002d;
     color: white;
     position: fixed;
-    bottom: 1rem;
+    bottom: calc(1rem + env(safe-area-inset-bottom));
     right: 1rem;
     border-radius: 18px;
     display: flex;

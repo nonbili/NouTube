@@ -15,6 +15,7 @@ import { applyPalette, getDynamicPalette } from '@/lib/dynamic-palette'
 import { dynamicPalette$ } from '@/lib/theme'
 import { syncFeedNotificationTask } from '@/lib/feed-notifications'
 import { useWindowControlsInsets } from '@/lib/hooks/useWindowControlsInsets'
+import { usePageUnderHomeIndicator } from '@/lib/hooks/usePageUnderHomeIndicator'
 import { useToolbarBesideWindowControls } from '@/lib/hooks/useToolbarBesideWindowControls'
 
 function RootLayoutContent() {
@@ -71,6 +72,7 @@ function RootLayoutContent() {
   const topInset = toolbarBesideControls
     ? Math.max(0, insets.top - (windowControls.left > 0 ? Math.max(0, (headerHeight - windowControls.top) / 2) : 0))
     : insets.top + windowControls.top
+  const pageUnderHomeIndicator = usePageUnderHomeIndicator()
 
   return (
     <View
@@ -87,7 +89,7 @@ function RootLayoutContent() {
       )}
       <Slot />
       {nIf(
-        !pictureInPicture,
+        !pictureInPicture && !pageUnderHomeIndicator,
         <View className={isDark ? 'bg-zinc-800' : 'bg-zinc-100'} style={{ height: insets.bottom }} />,
       )}
     </View>
