@@ -15,6 +15,7 @@ import { installCommentTranslateButtons } from './translate'
 import { interceptClipboard } from './clipboard'
 import { installWatchNavigation } from './watch-nav'
 import { installFullscreenControls } from './fullscreen-controls'
+import { installFullscreenZoom } from './fullscreen-zoom'
 import { installIOSFullscreen } from './ios-fullscreen'
 import { installSystemCaptionStyle } from './captions'
 import { installEncodedAuthorNameFix } from './author-names'
@@ -95,6 +96,7 @@ async function initObserver() {
   installDoubleTapGestures()
   installPlayerGestures()
   installFullscreenControls()
+  installFullscreenZoom()
   installCommentTranslateButtons()
   installEncodedAuthorNameFix()
   if (window.isAndroid) {
