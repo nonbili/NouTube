@@ -2,7 +2,7 @@
   "about": {
     "help": "Trợ giúp",
     "faq": "FAQ",
-    "faqHint": "Câu trả lời cho các câu hỏi thường gặp.",
+    "faqHint": "Câu trả lời cho các câu hỏi thường gặp",
     "label": "Về chúng tôi",
     "code": "Mã nguồn",
     "donate": "Khuyên góp",
@@ -41,7 +41,8 @@
     "updateYtDlp": "Cập nhật yt-dlp",
     "updating": "Đang cập nhật...",
     "ytDlpUpdated": "yt-dlp đang ở phiên bản mới nhất",
-    "retry": "Thử lại"
+    "retry": "Thử lại",
+    "paste": "Dán"
   },
   "library": {
     "videos": "Đoạn phim",
@@ -93,12 +94,12 @@
     "useDownloadsFolder": "Dùng thư mục Tải xuống",
     "failedToSelectFolder": "Không thể chọn thư mục. Vui lòng thử lại.",
     "downloadUseCookies": "Dùng cookie của tôi",
-    "downloadUseCookiesHint": "Cần thiết cho video giới hạn độ tuổi, chỉ dành cho hội viên hoặc riêng tư. Có thể khiến bạn bị đăng xuất khỏi YouTube, và việc dùng tài khoản theo cách này tiềm ẩn rủi ro bị gắn cờ.",
+    "downloadUseCookiesHint": "Cần thiết cho đoạn phim có giới hạn độ tuổi, chỉ dành cho hội viên hoặc riêng tư. Có thể khiến bạn bị đăng xuất khỏi YouTube, và việc dùng tài khoản theo cách này tiềm ẩn rủi ro bị gắn cờ.",
     "activeDownloads": "Đang tải",
     "downloadHistory": "Lịch sử tải xuống",
     "starting": "Đang bắt đầu...",
     "downloadComplete": "Đã tải xong",
-    "downloadIosHint": "Tải xuống một tệp MP4 khi có sẵn. Chỉ tải xuống các video mà bạn có quyền lưu.",
+    "downloadIosHint": "Tải xuống một tệp MP4 khi có sẵn. Chỉ tải xuống các đoàn phim mà bạn có quyền lưu.",
     "exportDownload": "Xuất",
     "downloadFailed": "Tải thất bại",
     "downloadErrorForbidden": "YouTube đã từ chối lượt tải xuống này (HTTP 403). Không rõ lý do.",
@@ -119,7 +120,13 @@
     "sharePageUrl": "URL trang",
     "shareVideoUrl": "URL video",
     "shareIncludePosition": "Bao gồm vị trí hiện tại",
-    "ungrouped": "Chưa có nhóm"
+    "ungrouped": "Chưa có nhóm",
+    "savedToFolder": "Đã lưu trong {{folder}}",
+    "downloadingCount_one": "{{count}} đang tải xuống · {{progress}}%",
+    "downloadingCount_other": "{{count}} đang tải xuống · {{progress}}%",
+    "noUrlInClipboard": "Không có đường dẫn nào trong bảng nhớ tạm",
+    "cookiesOn": "Bật cookie",
+    "cookiesOff": "Tắt cookie"
   },
   "update": {
     "check": "Kiểm tra cập nhật",
@@ -149,7 +156,7 @@
     "expiredToast": "Thời gian ngủ đã đến"
   },
   "feeds": {
-    "notificationTitle": "Video mới trong nguồn cấp của bạn",
+    "notificationTitle": "Đoạn phim mới trong bảng tin của bạn",
     "communityPost": "Bài đăng cộng đồng",
     "notificationSummary_one": "{{count}} video mới từ {{channels}} kênh",
     "notificationSummary_other": "{{count}} video mới từ {{channels}} kênh",
@@ -189,7 +196,8 @@
     "emptyTitleWaiting": "Đang đợi cập nhật từ trang",
     "emptyBodyWaiting": "Các kênh đã lưu đã sẵn sàng. Giữ ứng dụng mở một lúc hoặc mở lại sau, và các đăng tải mới sẽ hiện ở đây.",
     "removeTitle": "Loại bỏ {{title}}?",
-    "removeMessage": "Việc này sẽ xóa kênh khỏi thư viện và dọn sạch các đoạn phim đã cập nhật."
+    "removeMessage": "Việc này sẽ xóa kênh khỏi thư viện và dọn sạch các đoạn phim đã cập nhật.",
+    "fetchToastPartial": "Không thể tải lại một vài kênh"
   },
   "settings": {
     "label": "Cài đặt",
@@ -250,14 +258,15 @@
       "back": "Quay lại",
       "forward": "Tiến tới",
       "home": "Trang chủ",
-      "switchHome": "YouTube / YouTube Music",
+      "switchHome": "YouTube / YouTube Âm nhạc",
       "speed": "Tốc độ phát",
       "quality": "Chất lượng video",
       "sleepTimer": "Hẹn giờ ngủ",
       "queue": "Hàng đợi",
       "scripts": "Tập lệnh đã ghim",
       "moveUp": "Di chuyển lên",
-      "moveDown": "Di chuyển xuống"
+      "moveDown": "Di chuyển xuống",
+      "loop": "Lặp lại"
     },
     "showHomeButtonInHeader": "Hiện nút Trang chủ trên thanh công cụ",
     "showBackButtonInHeader": "Hiện nút Quay lại trên thanh công cụ",
@@ -390,10 +399,10 @@
         "pinToHeader": "Ghim vào thanh công cụ",
         "pinToHeaderHint": "Hiện tập lệnh này như một tác vụ trên thanh công cụ.",
         "pinnedToHeader": "Đã ghim vào thanh công cụ",
-        "runAtStart": "Chạy khi tài liệu bắt đầu tải",
+        "runAtStart": "Chạy khi tư liệu bắt đầu",
         "runAtStartHint": "Chạy trước khi DOM được xây dựng, thay vì sau DOMContentLoaded.",
         "runAtStartDesktopHint": "Chưa hỗ trợ trên máy tính; tập lệnh sẽ chạy khi DOM sẵn sàng.",
-        "runAtStartBadge": "Chạy khi tài liệu bắt đầu tải",
+        "runAtStartBadge": "Chạy khi tư liệu bắt đầu",
         "deleteConfirm": "Xóa tập lệnh tùy chỉnh này?",
         "noActiveTab": "Không có webview nào đang hoạt động",
         "validation": {
@@ -464,7 +473,13 @@
     "preferencesNouTubeHint": "Tùy chọn NouTube",
     "general": "Chung",
     "generalHint": "Trình phát mặc định, ngoại hình, công cụ, và chuyền dẫn dữ liệu.",
-    "preferencesHint": "Hành vi của trình phát, danh sách cập nhật, và lịch sử."
+    "preferencesHint": "Hành vi của trình phát, danh sách cập nhật, và lịch sử.",
+    "openQueueOnLaunch": "Phát hàng chờ khi khởi chạy",
+    "openQueueOnLaunchHint": "Tự động tiếp tục xem đoạn phim đang xem dở tronghàng chờ khi khởi chạy ứng dụng.",
+    "showLoopButtonInHeader": "Hiện nút Lặp lại trong thanh công cụ",
+    "showDownloadButtonInHeader": "Hiện nút \"Tải xuống\" trong thanh công cụ",
+    "lockScreenButtons": "Nút trên màn hình khoá",
+    "lockScreenButtonsHint": "Trình phát trên màn hình khoá chỉ được phép có hai nút ở hai bên. Tua qua và tua lại sẽ được dùng khi bật; Chuyển tiếp và Về trước sẽ được dùng khi tắt."
   },
   "native": {
     "format_bestQuality": "Chất lượng tốt nhất",

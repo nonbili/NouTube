@@ -41,7 +41,8 @@
     "ytDlpUpdated": "yt-dlp jest aktualny",
     "undo": "Cofnij",
     "retry": "Ponów",
-    "confirm": "Potwierdź"
+    "confirm": "Potwierdź",
+    "paste": "Wklej"
   },
   "library": {
     "videos": "Filmy",
@@ -109,7 +110,12 @@
     "exportDownload": "Eksportuj",
     "downloadErrorSignInIos": "YouTube wymaga zalogowania się do obejrzenia tego filmu, co nie jest obsługiwane w systemie iOS.",
     "downloadErrorFormatIos": "Dla tego filmu nie jest dostępny żaden zgodny progresywny format MP4.",
-    "savedToFolder": "Zapisano w {{folder}}"
+    "savedToFolder": "Zapisano w {{folder}}",
+    "cookiesOn": "Pliki cookie włączone",
+    "cookiesOff": "Pliki cookie wyłączone",
+    "downloadingCount_one": "{{count}} pobierany · {{progress}}%",
+    "downloadingCount_other": "{{count}} pobieranych · {{progress}}%",
+    "noUrlInClipboard": "Nie znaleziono linku w schowku"
   },
   "update": {
     "check": "Sprawdź aktualizacje",

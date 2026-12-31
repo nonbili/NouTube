@@ -41,7 +41,8 @@
     "updateYtDlp": "yt-dlp aktualisieren",
     "updating": "Wird aktualisiert ...",
     "ytDlpUpdated": "yt-dlp ist auf dem neuesten Stand",
-    "retry": "Erneut versuchen"
+    "retry": "Erneut versuchen",
+    "paste": "Einfügen"
   },
   "library": {
     "videos": "Videos",
@@ -119,7 +120,12 @@
     "sharePageUrl": "Seiten-URL",
     "shareVideoUrl": "Video-URL",
     "shareIncludePosition": "Aktuelle Position miteinbeziehen",
-    "ungrouped": "Nicht gruppiert"
+    "ungrouped": "Nicht gruppiert",
+    "savedToFolder": "In {{folder}} gespeichert",
+    "cookiesOn": "Cookies ein",
+    "cookiesOff": "Cookies aus",
+    "downloadingCount_one": "{{count}} wird heruntergeladen · {{progress}} %",
+    "downloadingCount_other": "{{count}} wird heruntergeladen · {{progress}} %"
   },
   "update": {
     "check": "Auf Aktualisierungen prüfen",
@@ -257,7 +263,8 @@
       "queue": "Warteschlange",
       "scripts": "Angepinnte Skripte",
       "moveUp": "Nach oben verschieben",
-      "moveDown": "Nach unten verschieben"
+      "moveDown": "Nach unten verschieben",
+      "loop": "Schleife"
     },
     "showHomeButtonInHeader": "Startseiten-Schaltfläche in der Symbolleiste anzeigen",
     "showBackButtonInHeader": "Zurück-Schaltfläche in der Symbolleiste anzeigen",

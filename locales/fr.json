@@ -31,7 +31,8 @@
     "ytDlpUpdated": "yt-dlp est à jour",
     "undo": "Défaire",
     "retry": "Réessayer",
-    "confirm": "Confirmer"
+    "confirm": "Confirmer",
+    "paste": "Coller"
   },
   "library": {
     "videos": "Vidéos",
@@ -99,7 +100,12 @@
     "exportDownload": "Exporter",
     "downloadErrorSignInIos": "YouTube exige que l'utilisateur soit connecté pour visionner cette vidéo, ce qui n'est pas pris en charge sur iOS.",
     "downloadErrorFormatIos": "Aucun format MP4 progressif compatible n'est disponible pour cette vidéo.",
-    "savedToFolder": "Enregistré dans {{folder}}"
+    "savedToFolder": "Enregistré dans {{folder}}",
+    "cookiesOn": "Cookies activés",
+    "cookiesOff": "Cookies désactivés",
+    "downloadingCount_one": "{{count}} en cours de téléchargement · {{progress}} %",
+    "downloadingCount_other": "{{count}} en cours de téléchargement · {{progress}} %",
+    "noUrlInClipboard": "Aucun lien trouvé dans le presse-papiers"
   },
   "settings": {
     "label": "Paramètres",
