@@ -11,6 +11,7 @@ import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-cont
 import { useEffect } from 'react'
 import { ui$ } from '@/states/ui'
 import { nIf } from '@/lib/utils'
+import { resetSplitView } from '@/lib/split-view'
 import { applyPalette, getDynamicPalette } from '@/lib/dynamic-palette'
 import { dynamicPalette$ } from '@/lib/theme'
 import { syncFeedNotificationTask } from '@/lib/feed-notifications'
@@ -56,6 +57,11 @@ function RootLayoutContent() {
   useEffect(() => {
     return () => {
       ;(NouTubeViewModule as any).exit?.()
+      // Android can destroy the activity and keep the process (and this JS
+      // runtime) alive. Left set, the url would skip the launch logic on reopen
+      // and play the last opened video again (#495).
+      ui$.url.set('')
+      resetSplitView()
     }
   }, [])
 

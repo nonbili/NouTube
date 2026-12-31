@@ -187,6 +187,19 @@ export function closePlayer() {
   syncForegroundWebview()
 }
 
+/* Forget everything tied to an activity that is gone. The JS runtime can
+ * outlive it, and a video or webview left here would come back in the next one:
+ * as an empty mini player, or as calls into a dead view. */
+export function resetSplitView() {
+  closePlayer()
+  // Also makes the load closePlayer just started stale, so it is not retried.
+  setPlayerWebview(null)
+  browseWebview = null
+  ui$.webview.set(undefined)
+  ui$.pageUrl.set('')
+  ui$.browsePageUrl.set('')
+}
+
 export function pausePlayer() {
   try {
     void playerWebview?.executeJavaScript?.('window.NouTube?.pause?.()')?.catch?.(() => undefined)

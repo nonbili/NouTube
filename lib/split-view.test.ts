@@ -9,6 +9,7 @@ import {
   isWatchUrl,
   openInPlayer,
   openInBrowse,
+  resetSplitView,
   setBrowseWebview,
   setPlayerWebview,
   setSplitPageUrl,
@@ -409,5 +410,31 @@ describe('setSplitPageUrl', () => {
     setSplitPageUrl('browse', 'https://music.youtube.com/')
 
     expect(player.loaded).toEqual([])
+  })
+})
+
+describe('resetSplitView', () => {
+  it('leaves nothing of the old activity for the next one', () => {
+    settings$.miniPlayer.set(true)
+    const oldPlayer = fakePlayer()
+    setBrowseWebview(fakePlayer())
+    setPlayerWebview(oldPlayer)
+    setSplitPageUrl('browse', 'https://m.youtube.com/')
+    openInPlayer('https://m.youtube.com/watch?v=abc123')
+
+    resetSplitView()
+    expect(ui$.playerUrl.get()).toBe('')
+    expect(ui$.playerMode.get()).toBe('hidden')
+    expect(ui$.browsePageUrl.get()).toBe('')
+    expect(ui$.webview.get()).toBeUndefined()
+    expect(ui$.pageUrl.get()).toBe('')
+
+    // The next activity's player warms up instead of replaying the video.
+    const loads = oldPlayer.loaded.length
+    const nextPlayer = fakePlayer()
+    setPlayerWebview(nextPlayer)
+    warmPlayerWebview()
+    expect(nextPlayer.loaded).toEqual(['https://m.youtube.com/'])
+    expect(oldPlayer.loaded.length).toBe(loads)
   })
 })
