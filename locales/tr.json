@@ -101,7 +101,7 @@
     "downloadIosHint": "Mevcut olduğunda tek bir MP4 indirir. Yalnızca kaydetme izniniz olan videoları indirin.",
     "exportDownload": "Dışa aktar",
     "downloadFailed": "İndirme başarısız oldu",
-    "downloadErrorBlocked": "YouTube bu indirmeyi reddetti. Bu işlem, yt-dlp'nin henüz oluşturamadığı bir belirteç gerektiriyor; bu nedenle bu video şimdilik indirilemiyor — diğer videoların çoğu hala çalışıyor.",
+    "downloadErrorForbidden": "YouTube bu indirmeyi reddetti (HTTP 403). Nedeni bilinmiyor.",
     "downloadErrorSignIn": "YouTube, bu video için oturum açılmasını istiyor. \"Çerezlerimi kullan\" seçeneğini etkinleştirin ve tekrar deneyin.",
     "downloadErrorSignInIos": "YouTube bu video için oturum açılmasını istiyor, bu iOS'ta desteklenmiyor.",
     "downloadErrorFormat": "Bu biçim artık kullanılabilir değil. Biçimleri yeniden yükleyin ve başka bir biçim seçin.",

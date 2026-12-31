@@ -101,7 +101,7 @@
     "downloadIosHint": "Elérhetőség esetén egyetlen MP4 fájlt tölt le. Csak olyan videókat tölts le, amelyek mentésére van jogosultságod.",
     "exportDownload": "Exportálás",
     "downloadFailed": "Letöltés sikertelen",
-    "downloadErrorBlocked": "A YouTube elutasította ezt a letöltést. Olyan tokent igényel, amelyet a yt-dlp még nem tud előállítani, így ez a videó egyelőre nem tölthető le — a legtöbb más videó továbbra is működik.",
+    "downloadErrorForbidden": "A YouTube elutasította a letöltést (HTTP 403). Az ok nem ismert.",
     "downloadErrorSignIn": "A YouTube bejelentkezett munkamenetet igényel ehhez a videóhoz. Kapcsold be a „Saját sütik használata” beállítást, majd próbáld újra.",
     "downloadErrorSignInIos": "A YouTube bejelentkezett munkamenetet igényel ehhez a videóhoz, ami iOS-en nem támogatott.",
     "downloadErrorFormat": "Ez a formátum már nem érhető el. Töltsd be újra a formátumokat, és válassz másikat.",

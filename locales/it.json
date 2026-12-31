@@ -95,7 +95,7 @@
     "starting": "Avvio in corso...",
     "downloadComplete": "Download completato",
     "downloadFailed": "Download non riuscito",
-    "downloadErrorBlocked": "YouTube ha rifiutato questo download. Richiede un token che yt-dlp non è ancora in grado di generare, quindi al momento questo video non può essere scaricato: la maggior parte degli altri video funziona comunque.",
+    "downloadErrorForbidden": "YouTube ha rifiutato questo download (HTTP 403). Il motivo è sconosciuto.",
     "downloadErrorSignIn": "YouTube richiede una sessione autenticata per questo video. Attiva \"Usa i miei cookie\" e riprova.",
     "downloadErrorFormat": "Quel formato non è più disponibile. Ricarica i formati e scegline un altro.",
     "downloadErrorUnavailable": "Questo video non è disponibile.",

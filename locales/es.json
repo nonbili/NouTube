@@ -101,7 +101,7 @@
     "downloadIosHint": "Descarga un único MP4 cuando esté disponible. Descarga únicamente videos que tengas permiso para guardar.",
     "exportDownload": "Exportar",
     "downloadFailed": "Descarga fallida",
-    "downloadErrorBlocked": "YouTube rechazó esta descarga. Requiere un token que yt-dlp aún no puede generar, por lo que este video no se puede descargar por ahora — la mayoría de los demás videos aún funcionan.",
+    "downloadErrorForbidden": "YouTube rechazó esta descarga (HTTP 403). Se desconoce el motivo.",
     "downloadErrorSignIn": "YouTube requiere una sesión iniciada para este vídeo. Activa «Usar mis cookies» e inténtalo de nuevo.",
     "downloadErrorSignInIos": "YouTube requiere una sesión iniciada para este video, lo cual no es compatible en iOS.",
     "downloadErrorFormat": "Ese formato ya no está disponible. Vuelve a cargar los formatos y elige otro.",

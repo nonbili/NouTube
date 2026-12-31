@@ -101,7 +101,7 @@
     "downloadIosHint": "Baixa um único MP4 quando disponível. Baixe apenas vídeos que você tem permissão para salvar.",
     "exportDownload": "Exportar",
     "downloadFailed": "Falha no download",
-    "downloadErrorBlocked": "O YouTube recusou esse download. Ele exige um token que o yt-dlp ainda não consegue gerar; portanto, esse vídeo não pode ser baixado por enquanto — a maioria dos outros vídeos ainda funciona.",
+    "downloadErrorForbidden": "O YouTube recusou este download (HTTP 403). O motivo é desconhecido.",
     "downloadErrorSignIn": "O YouTube exige que você esteja conectado para assistir a este vídeo. Ative a opção “Usar meus cookies” e tente novamente.",
     "downloadErrorSignInIos": "O YouTube requer uma sessão iniciada para este vídeo, o que não é suportado no iOS.",
     "downloadErrorFormat": "Esse formato não está mais disponível. Carregue os formatos novamente e escolha outro.",

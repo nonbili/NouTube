@@ -101,7 +101,7 @@
     "downloadIosHint": "Lejupielādē atsevišķu MP4 failu, kad tas ir pieejams. Lejupielādējiet tikai tos video, kurus jums ir atļauts saglabāt.",
     "exportDownload": "Eksportēt",
     "downloadFailed": "Lejupielāde neizdevās",
-    "downloadErrorBlocked": "YouTube noraidīja šo lejupielādi. Tam nepieciešams marķieris, ko yt-dlp vēl nevar ģenerēt, tāpēc šo video pagaidām nevar lejupielādēt — lielākā daļa citu video joprojām darbojas.",
+    "downloadErrorForbidden": "YouTube noraidīja šo lejupielādi (HTTP 403). Iemesls nav zināms.",
     "downloadErrorSignIn": "YouTube šim video pieprasa pieteiktu sesiju. Ieslēdziet \"Izmantot manus sīkfailus\" un mēģiniet vēlreiz.",
     "downloadErrorSignInIos": "YouTube šim video pieprasa pieteiktu sesiju, kas operētājsistēmā iOS netiek atbalstīta.",
     "downloadErrorFormat": "Šis formāts vairs nav pieejams. Ielādējiet formātus vēlreiz un izvēlieties citu.",

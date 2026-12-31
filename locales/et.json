@@ -101,7 +101,7 @@
     "downloadIosHint": "Laadib võimaluse korral alla üksiku MP4-faili. Laadi alla ainult videoid, mille salvestamiseks sul on luba.",
     "exportDownload": "Ekspordi",
     "downloadFailed": "Allalaadimine ebaõnnestus",
-    "downloadErrorBlocked": "YouTube keeldus sellest allalaadimisest. See nõuab tokenit, mida yt-dlp ei suuda veel luua, seega ei saa seda videot praegu alla laadida — enamik muid videoid töötab endiselt.",
+    "downloadErrorForbidden": "YouTube keeldus allalaadimisest (HTTP 403). Põhjus pole teada.",
     "downloadErrorSignIn": "YouTube nõuab selle video jaoks sisselogitud seanssi. Lülita sisse \"Kasuta minu küpsiseid\" ja proovi uuesti.",
     "downloadErrorSignInIos": "YouTube nõuab selle video jaoks sisselogitud seanssi, mida iOS-is ei toetata.",
     "downloadErrorFormat": "See vorming pole enam saadaval. Laadi vormingud uuesti ja vali mõni teine.",

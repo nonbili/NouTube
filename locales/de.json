@@ -102,7 +102,7 @@
     "downloadIosHint": "Lädt, soweit verfügbar, eine ein einzelne MP4 herunter. Lade nur Videos herunter, für die du die Erlaubnis zum Speichern hast.",
     "exportDownload": "Exportieren",
     "downloadFailed": "Herunterladen fehlgeschlagen",
-    "downloadErrorBlocked": "YouTube hat diesen Download abgelehnt. Es wird ein Token benötigt, das yt-dlp derzeit noch nicht generieren kann, daher kann dieses Video vorerst nicht heruntergeladen werden – die meisten anderen Videos funktionieren weiterhin.",
+    "downloadErrorForbidden": "YouTube hat diesen Download abgelehnt (HTTP 403). Der Grund ist nicht bekannt.",
     "downloadErrorSignIn": "YouTube verlangt für dieses Video, dass du angemeldet bist. Aktiviere die Option „Meine Cookies verwenden“ und versuche es erneut.",
     "downloadErrorSignInIos": "YouTube erfordert für dieses Video eine angemeldete Sitzung, was unter iOS nicht unterstützt wird.",
     "downloadErrorFormat": "Dieses Format ist nicht mehr verfügbar. Lade die Formate erneut und wähle ein anderes aus.",
