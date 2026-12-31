@@ -153,8 +153,8 @@ internal class NouYtDlp(private val context: Context) {
       it.optString("vcodec") == "none" && it.optString("acodec") != "none"
     }
     if (audioFormats.isNotEmpty()) {
-      val best = audioFormats.maxByOrNull { it.optDouble("abr", it.optDouble("tbr", 0.0)) }
-      val ext = best?.optString("ext").orEmpty()
+      // yt-dlp lists formats from worst to best, so the last one is what `bestaudio` downloads.
+      val ext = audioFormats.last().optString("ext")
       val label = if (ext.isNotBlank()) {
         nouController.t("format_audio").replace("{{ext}}", ext)
       } else {

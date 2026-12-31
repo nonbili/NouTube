@@ -14,6 +14,8 @@ export type PlayerFormat = {
   bitrate?: number
   averageBitrate?: number
   contentLength?: string
+  audioQuality?: string
+  audioChannels?: number
 }
 
 export type PlayerFormatsPayload = {
@@ -32,6 +34,8 @@ type RawFormat = {
   fps: number
   tbr: number
   abr: number
+  audioQuality: number
+  audioChannels: number
   filesize: number
 }
 
@@ -65,6 +69,8 @@ const EXTS: Record<string, string> = {
   'audio/webm': 'webm',
 }
 
+const AUDIO_QUALITIES = ['AUDIO_QUALITY_ULTRALOW', 'AUDIO_QUALITY_LOW', 'AUDIO_QUALITY_MEDIUM', 'AUDIO_QUALITY_HIGH']
+
 const toRawFormat = (format: PlayerFormat): RawFormat | undefined => {
   const mimeType = format.mimeType ?? ''
   const mime = mimeType.split(';')[0].trim()
@@ -86,6 +92,8 @@ const toRawFormat = (format: PlayerFormat): RawFormat | undefined => {
     fps: isAudio ? 0 : Math.round(format.fps ?? 0),
     tbr: Math.round(bitrate / 1000),
     abr: isAudio ? Math.round(bitrate / 1000) : 0,
+    audioQuality: AUDIO_QUALITIES.indexOf(format.audioQuality ?? ''),
+    audioChannels: format.audioChannels ?? 0,
     filesize: Number(format.contentLength ?? 0) || 0,
   }
 }
@@ -99,6 +107,14 @@ const videoFormatId = (f: RawFormat) => {
   const equivalent = f.height ? `bestvideo[height<=${f.height}]+bestaudio/best[height<=${f.height}]` : 'best'
   return isVideoOnly(f) ? `${f.formatId}+bestaudio/${equivalent}` : `${f.formatId}/${equivalent}`
 }
+
+// The stream yt-dlp's `bestaudio` settles on: quality tier first, then the channel count, then
+// Opus over AAC, and only then the bitrate. Going by bitrate alone labels the option m4a while a webm gets saved.
+const isBetterAudio = (a: RawFormat, b: RawFormat) =>
+  (a.audioQuality - b.audioQuality ||
+    a.audioChannels - b.audioChannels ||
+    Number(codecLabel(a.acodec) === 'Opus') - Number(codecLabel(b.acodec) === 'Opus') ||
+    a.abr - b.abr) > 0
 
 const buildCuratedOptions = (videoFormats: RawFormat[], audioFormats: RawFormat[]): FormatOption[] => {
   const options: FormatOption[] = []
@@ -131,7 +147,7 @@ const buildCuratedOptions = (videoFormats: RawFormat[], audioFormats: RawFormat[
   }
 
   if (audioFormats.length) {
-    const best = audioFormats.reduce((a, b) => (b.abr > a.abr ? b : a))
+    const best = audioFormats.reduce((a, b) => (isBetterAudio(b, a) ? b : a))
     options.push({
       formatId: 'bestaudio/best',
       label: best.ext ? t('native.format_audio', { ext: best.ext }) : t('native.format_audioOnly'),

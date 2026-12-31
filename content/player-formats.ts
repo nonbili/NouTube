@@ -16,6 +16,8 @@ const trimFormat = (format: any): PlayerFormat => ({
   bitrate: format?.bitrate,
   averageBitrate: format?.averageBitrate,
   contentLength: format?.contentLength,
+  audioQuality: format?.audioQuality,
+  audioChannels: format?.audioChannels,
 })
 
 // Only the fields the format list needs travel over the bridge — a full player response is

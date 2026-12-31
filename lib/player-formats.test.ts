@@ -18,12 +18,18 @@ const video = (
   contentLength,
 })
 
-const audio = (itag: number, codecs: string, { ext = 'mp4', bitrate = 128_000 } = {}): PlayerFormat => ({
+const audio = (
+  itag: number,
+  codecs: string,
+  { ext = 'mp4', bitrate = 128_000, audioQuality = 'AUDIO_QUALITY_MEDIUM', audioChannels = 2 } = {},
+): PlayerFormat => ({
   itag,
   mimeType: `audio/${ext}; codecs="${codecs}"`,
   bitrate,
   averageBitrate: bitrate,
   contentLength: '3145728',
+  audioQuality,
+  audioChannels,
 })
 
 const payload = (formats: PlayerFormat[]) => ({ videoId: 'abc12345678', title: 'A video', formats })
@@ -62,6 +68,17 @@ describe('buildFormatOptionsFromPlayer', () => {
       'Audio (mp3)',
     ])
     expect(result?.formats[0].description).toBe('Up to 2160p video + audio')
+  })
+
+  test('names the audio container yt-dlp would pick, not the highest bitrate', () => {
+    const label = (formats: PlayerFormat[]) =>
+      buildFormatOptionsFromPlayer(payload(formats))?.formats.find((opt) => opt.formatId === 'bestaudio/best')?.label
+    const opus = audio(251, 'opus', { ext: 'webm', bitrate: 110_000 })
+    expect(label([audio(140, 'mp4a.40.2', { bitrate: 129_000 }), opus])).toBe('Audio (webm)')
+    expect(
+      label([opus, audio(141, 'mp4a.40.2', { bitrate: 256_000, audioQuality: 'AUDIO_QUALITY_HIGH' })]),
+    ).toBe('Audio (m4a)')
+    expect(label([audio(380, 'ac-3', { audioChannels: 6 }), opus])).toBe('Audio (m4a)')
   })
 
   test('pairs a video-only format with the best audio and keeps a fallback selector', () => {
