@@ -3,6 +3,7 @@ import MaterialIcons from '@react-native-vector-icons/material-icons'
 import { updateUrl, ui$ } from '@/states/ui'
 import { NouText } from '../NouText'
 import { clsx, isWeb, isIos, nIf } from '@/lib/utils'
+import { canDownload } from '@/lib/download-support'
 import { getThumbnail } from '@/lib/page'
 import { History, history$ } from '@/states/history'
 import { NouMenu } from '../menu/NouMenu'
@@ -92,7 +93,7 @@ export const HistoryItem: React.FC<{ bookmark: History }> = ({ bookmark }) => {
                   }),
                 ),
             },
-            ...(isIos
+            ...(!canDownload
               ? []
               : [
                   {

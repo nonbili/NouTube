@@ -12,6 +12,7 @@ import { getDocumentAsync } from 'expo-document-picker'
 import { importCsv, importList, importZip } from '@/lib/import'
 import { onClearData$, ui$ } from '@/states/ui'
 import NouTubeViewModule from '@/modules/nou-tube-view'
+import { canDownload } from '@/lib/download-support'
 import { showToast } from '@/lib/toast'
 import { showConfirm } from '@/lib/confirm'
 import JSZip from 'jszip'
@@ -890,7 +891,7 @@ export const SettingsAppearanceContent = () => {
               onPress={() => settings$.showStarButtonInHeader.set(!settings.showStarButtonInHeader)}
             />
             {nIf(
-              !isIos || 'downloadVideo' in NouTubeViewModule,
+              canDownload,
               <SettingsToggleRow
                 label={t('settings.showDownloadButtonInHeader')}
                 icon="download"

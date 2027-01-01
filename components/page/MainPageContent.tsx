@@ -16,6 +16,7 @@ import { getLastPlaying } from '@/lib/last-playing'
 import { normalizeUrl } from '@/lib/url'
 import { showToast } from '@/lib/toast'
 import { clsx, isAndroid, isIos, isWeb, nIf } from '@/lib/utils'
+import { canDownload } from '@/lib/download-support'
 import type { WebviewTag } from 'electron'
 import { NouHeader } from '../header/NouHeader'
 import { WebviewContainer } from './webview-container'
@@ -533,7 +534,7 @@ export const MainPageContent: React.FC<{ contentJs: string }> = ({ contentJs }) 
     `window.NouTubeClickbaitThumbnail = ${JSON.stringify(settings$.clickbaitThumbnail.get())};` +
     `window.NouTubeUserStyles = ${JSON.stringify(getUserStylesSnapshot())};` +
     `window.NouTubeBlocklist = ${JSON.stringify(getBlocklistSnapshot())};` +
-    `window.NouTubeDownloads = ${isIos ? 'false' : 'true'};` +
+    `window.NouTubeDownloads = ${canDownload};` +
     menuLabelsScript()
   // Subscribed so the next document starts with the current preference: the
   // prelude decides what the in-page interceptor strips before the page renders,
@@ -551,7 +552,7 @@ export const MainPageContent: React.FC<{ contentJs: string }> = ({ contentJs }) 
     `window.NouTubeClickbaitThumbnail = ${JSON.stringify(clickbaitThumbnail)};` +
     `window.NouTubeUserStyles = ${JSON.stringify(getUserStylesSnapshot())};` +
     `window.NouTubeBlocklist = ${JSON.stringify(getBlocklistSnapshot(blocklistState))};` +
-    `window.NouTubeDownloads = ${isIos ? 'false' : 'true'};` +
+    `window.NouTubeDownloads = ${canDownload};` +
     menuLabelsScript()
   const { userId, me } = useMe()
   useAccountChoicePrompt()

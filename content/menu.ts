@@ -45,6 +45,8 @@ const makePaperItem = ({ icon, label }: { icon: string; label: string }) =>
 
 const updateClonedItem = (menuItem: HTMLElement, { icon, label }: { icon: string; label: string }) => {
   menuItem.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'))
+  // Signed out, the native item is a link to the login page.
+  menuItem.querySelectorAll('a').forEach((el) => el.removeAttribute('href'))
 
   const nativeIcon = menuItem.querySelector<HTMLElement>(
     '.ytListItemViewModelImage, .yt-list-item-view-model__image, c3-icon, yt-icon',

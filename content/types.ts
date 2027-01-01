@@ -22,7 +22,7 @@ declare global {
     NouTubeIOS?: boolean
     NouTubeInitialSettings?: Record<string, unknown>
     NouTubeHideShorts?: boolean
-    // False on shells without yt-dlp (iOS); undefined means downloads are fine.
+    // False on iOS builds without the downloader; undefined means downloads are fine.
     NouTubeDownloads?: boolean
     // Translated by the app; undefined in the extension, which keeps English.
     NouTubeMenuLabels?: import('../lib/menu-labels').MenuLabels

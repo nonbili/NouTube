@@ -5,7 +5,7 @@ import { colors } from '@/lib/colors'
 import { NouMenu } from '../menu/NouMenu'
 import { TabContextMenu } from '../menu/TabContextMenu'
 import { clsx, isAndroid, isIos, isWeb, nIf } from '@/lib/utils'
-import NouTubeViewModule from '@/modules/nou-tube-view'
+import { canDownload } from '@/lib/download-support'
 import { ui$, updateUrl } from '@/states/ui'
 import { bookmarks$ } from '@/states/bookmarks'
 import { getPageType, getVideoId } from '@/lib/page'
@@ -252,7 +252,7 @@ export const NouHeader: React.FC<{ getNoutube: () => any }> = ({ getNoutube }) =
   const showDownloadButton =
     showDownloadButtonInHeader &&
     !showMenuButton('tools') &&
-    (!isIos || 'downloadVideo' in NouTubeViewModule) &&
+    canDownload &&
     (pageType?.type === 'watch' || hasDownloads)
   const openDownload = () => {
     if (pageType?.type === 'watch') {
@@ -734,7 +734,7 @@ export const NouHeader: React.FC<{ getNoutube: () => any }> = ({ getNoutube }) =
               systemImage: 'square.and.arrow.up',
               handler: () => void onShare(),
             },
-            ...(isIos && !('downloadVideo' in NouTubeViewModule)
+            ...(!canDownload
               ? []
               : [
                   {

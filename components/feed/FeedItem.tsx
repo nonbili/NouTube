@@ -14,6 +14,7 @@ import { share } from '@/lib/share'
 import { MaterialButton } from '../button/IconButtons'
 import { NouMenu } from '../menu/NouMenu'
 import { isIos, isWeb, nIf } from '@/lib/utils'
+import { canDownload } from '@/lib/download-support'
 import { t } from 'i18next'
 import { RetryImage } from '../image/RetryImage'
 import MaterialIcons from '@react-native-vector-icons/material-icons'
@@ -90,7 +91,7 @@ export const FeedItem: React.FC<{
                   }),
                 ),
             }]),
-            ...(isIos || isPost
+            ...(!canDownload || isPost
               ? []
               : [
                   {
