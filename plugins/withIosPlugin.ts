@@ -21,6 +21,18 @@ const POD_TARGET_FIX = `
       end
     end`
 
+// Keeps the settings out of Documents, which is shared with the Files app.
+const MMKV_PATCH = "load File.join(__dir__, '../scripts/patch-ios-mmkv.rb')"
+
+const withPrivateSettings: ConfigPlugin = (config) =>
+  withPodfile(config, (config) => {
+    const podfile = config.modResults
+    if (!podfile.contents.includes(MMKV_PATCH)) {
+      podfile.contents = `${MMKV_PATCH}\n${podfile.contents}`
+    }
+    return config
+  })
+
 const withPodDeploymentTarget: ConfigPlugin = (config) =>
   withPodfile(config, (config) => {
     const podfile = config.modResults
@@ -63,6 +75,6 @@ const withYtDlpBuildPhase: ConfigPlugin = (config) =>
   })
 
 const withIosPlugin: ConfigPlugin = (config) =>
-  withYtDlpBuildPhase(withoutPushEntitlement(withPodDeploymentTarget(config)))
+  withYtDlpBuildPhase(withoutPushEntitlement(withPrivateSettings(withPodDeploymentTarget(config))))
 
 export default withIosPlugin

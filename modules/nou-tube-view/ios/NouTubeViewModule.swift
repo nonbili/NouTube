@@ -19,17 +19,83 @@ public final class NouTubeViewModule: Module {
   private var sleepTimerEndsAt: Date?
   private var localeStrings: [String: String] = [:]
   private let downloadQueue = DispatchQueue(label: "jp.nonbili.noutube.download")
+  // Concurrent, so that formats load while another video is downloading or still being looked up.
+  private let listFormatsQueue = DispatchQueue(label: "jp.nonbili.noutube.list-formats", attributes: .concurrent)
+  private let downloadJobs = NouDownloadJobs()
+  // Serial, so that a cancellation runs after the registration of a download started just before.
+  private let downloadJobsQueue = DispatchQueue(label: "jp.nonbili.noutube.download-jobs")
 
+  // Shown in the Files app as On My iPad/iPhone > NouTube. Everything in it is open to
+  // other apps and computers; scripts/patch-ios-mmkv.rb keeps the settings elsewhere.
   private func downloadsDirectory() throws -> URL {
-    let caches = try FileManager.default.url(for: .cachesDirectory, in: .userDomainMask,
-                                             appropriateFor: nil, create: true)
-    return caches.appendingPathComponent("Downloads", isDirectory: true)
+    try FileManager.default.url(for: .documentDirectory, in: .userDomainMask,
+                                appropriateFor: nil, create: true)
   }
 
-  private func pruneStagedDownloads() {
+  // Temporary files of downloads the app was closed in the middle of.
+  private func removePartialDownloads() {
     guard let directory = try? downloadsDirectory(),
+          let names = try? FileManager.default.contentsOfDirectory(atPath: directory.path)
+    else { return }
+    for name in names where name.range(of: "^\\.nou-[0-9a-f]{32}\\.", options: .regularExpression) != nil {
+      try? FileManager.default.removeItem(at: directory.appendingPathComponent(name))
+    }
+  }
+
+  private func runDownload(_ job: NouDownloadJob, formatId: String, promise: Promise) {
+    let url = job.url
+    do {
+      let directory = try downloadsDirectory()
+      let proxy = try NouProxy.shared.snapshot().ytDlpProxyURL()
+      let file = try NouPythonDownload.download(
+        url: url, formatId: formatId, directory: directory.path, proxy: proxy,
+        progress: { progress, line in
+          if job.isCancelled { return false }
+          self.sendEvent("downloadProgress", ["url": url, "line": line, "progress": progress, "done": false])
+          return true
+        },
+        remux: { source, destination in
+          do {
+            try NouTsRemuxer.remux(from: URL(fileURLWithPath: source), to: URL(fileURLWithPath: destination)) {
+              job.isCancelled
+            }
+            return nil
+          } catch {
+            return error.localizedDescription
+          }
+        }
+      )
+      // Cancelled too late for the downloader to notice.
+      if job.isCancelled {
+        try? FileManager.default.removeItem(atPath: file)
+        promise.resolve(nil)
+        return
+      }
+      // Videos can be downloaded again, so they shouldn't fill up iCloud backups.
+      var saved = URL(fileURLWithPath: file)
+      var values = URLResourceValues()
+      values.isExcludedFromBackup = true
+      try? saved.setResourceValues(values)
+      sendEvent("downloadProgress", ["url": url, "line": "", "done": true, "filePath": file])
+      promise.resolve(nil)
+    } catch {
+      // The entry is gone already, and a new download of the same video may have taken its place.
+      if job.isCancelled {
+        promise.resolve(nil)
+        return
+      }
+      let message = error.localizedDescription
+      sendEvent("downloadProgress", ["url": url, "line": message, "done": true, "error": true])
+      promise.reject("ERR_YTDLP", message)
+    }
+  }
+
+  // Up to 0.7.6 (14) downloads were staged in Caches for a day.
+  private func pruneStagedDownloads() {
+    guard let caches = try? FileManager.default.url(for: .cachesDirectory, in: .userDomainMask,
+                                                    appropriateFor: nil, create: false),
           let entries = try? FileManager.default.contentsOfDirectory(
-            at: directory, includingPropertiesForKeys: [.contentModificationDateKey]
+            at: caches.appendingPathComponent("Downloads"), includingPropertiesForKeys: [.contentModificationDateKey]
           )
     else { return }
     let cutoff = Date().addingTimeInterval(-24 * 60 * 60)
@@ -51,6 +117,7 @@ public final class NouTubeViewModule: Module {
 
     OnCreate {
       NouNowPlaying.shared.activateAudioSession()
+      self.removePartialDownloads()
       self.pruneStagedDownloads()
       // The probe reads this on the main thread, so it is only touched there.
       // JS subscribes before asking for the current value, so a change that
@@ -121,29 +188,30 @@ public final class NouTubeViewModule: Module {
       (try? self.downloadsDirectory().path) ?? ""
     }
 
-    AsyncFunction("downloadVideo") { (url: String, _: String, _: String, _: Bool, promise: Promise) in
+    // Cookies are not supported on iOS, and yt-dlp can't update itself there.
+    AsyncFunction("listFormats") { (url: String, _: Bool, promise: Promise) in
       do {
-        let directory = try self.downloadsDirectory()
-        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         let proxy = try NouProxy.shared.snapshot().ytDlpProxyURL()
-        let file = try NouPythonDownload.download(url: url, directory: directory.path, proxy: proxy) { progress, line in
-          self.sendEvent("downloadProgress", [
-            "url": url,
-            "line": line,
-            "progress": progress,
-            "done": false,
-          ])
-        }
-        self.sendEvent("downloadProgress", ["url": url, "line": "", "done": true, "filePath": file])
-        promise.resolve(nil)
+        let json = try NouPythonDownload.listFormats(url: url, proxy: proxy)
+        promise.resolve(try JSONSerialization.jsonObject(with: Data(json.utf8)))
       } catch {
-        let message = error.localizedDescription
-        self.sendEvent("downloadProgress", ["url": url, "line": message, "done": true, "error": true])
-        promise.reject("ERR_YTDLP", message)
+        // A thrown error would reach the user wrapped in "Calling the 'listFormats' function has failed".
+        promise.reject("ERR_YTDLP", error.localizedDescription)
       }
-    }.runOnQueue(downloadQueue)
+    }.runOnQueue(listFormatsQueue)
 
-    // Format selection and yt-dlp self-updates are not supported on iOS.
+    AsyncFunction("downloadVideo") { (url: String, formatId: String, _: String, _: Bool, promise: Promise) in
+      // Registered before it's queued, so that a waiting download can be cancelled too.
+      let job = self.downloadJobs.add(url)
+      self.downloadQueue.async {
+        defer { self.downloadJobs.remove(job) }
+        self.runDownload(job, formatId: formatId, promise: promise)
+      }
+    }.runOnQueue(downloadJobsQueue)
+
+    AsyncFunction("cancelDownload") { (url: String) in
+      self.downloadJobs.cancel(url)
+    }.runOnQueue(downloadJobsQueue)
 
     AsyncFunction("translateText") { (_: String, _: String) throws -> [String: Any] in
       throw iosUnsupported("translation")

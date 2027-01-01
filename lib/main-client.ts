@@ -19,7 +19,10 @@ type Asyncify<T> = {
   [K in keyof T]: T[K] extends (...args: infer Args) => infer Result ? (...args: Args) => Promise<Awaited<Result>> : never
 }
 
-export type MainClient = Asyncify<MainInterface>
+export type MainClient = Asyncify<MainInterface> & {
+  // iOS only.
+  cancelDownload?: (url: string) => void
+}
 
 export const mainClient = new Proxy({} as MainClient, {
   get(_target, name) {

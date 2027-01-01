@@ -38,6 +38,8 @@ declare class NouTubeViewModule extends NativeModule {
     useCookies: boolean,
   ): Promise<{ title: string; formats: Array<{ formatId: string; label: string; description: string }> }>
   downloadVideo(url: string, formatId: string, outputDir: string, useCookies: boolean): Promise<void>
+  /* iOS only. Also cancels a download that is still waiting for another one. */
+  cancelDownload?(url: string): void
   getDownloadsPath(): Promise<string>
   updateYtDlp(): Promise<void>
   setLocaleStrings(strings: Record<string, string>): void

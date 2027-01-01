@@ -1,6 +1,7 @@
 import { delay } from 'es-toolkit'
 import { ui$ } from '@/states/ui'
 import { mainClient, type FormatOption } from './main-client'
+import { isIos } from './utils'
 import { buildFormatOptionsFromPlayer, type PlayerFormatsPayload } from './player-formats'
 
 const VIDEO_ID = /^[\w-]{6,20}$/
@@ -61,14 +62,31 @@ const listFormatsFromWebview = async (url: string) => {
 // hold up the format list any longer than asking yt-dlp in the first place would have.
 const WEBVIEW_TIMEOUT_MS = 5000
 
+const askWebview = (url: string) =>
+  Promise.race([
+    listFormatsFromWebview(url).catch(() => undefined),
+    delay(WEBVIEW_TIMEOUT_MS).then(() => undefined),
+  ])
+
+const fetchOembedTitle = async (url: string): Promise<string> => {
+  const videoId = parseVideoId(url)
+  if (!videoId) return ''
+  const target = encodeURIComponent(`https://youtu.be/${videoId}`)
+  const res = await mainClient.fetchFeed(`https://www.youtube.com/oembed?format=json&url=${target}`)
+  return res.ok ? (JSON.parse(res.body).title ?? '') : ''
+}
+
+// For iOS, where listing the formats takes a few seconds. The page knows the title of the video it is playing,
+// oEmbed the others. Empty when neither can tell.
+export const getVideoTitle = async (url: string): Promise<string> =>
+  (await askWebview(url))?.title || fetchOembedTitle(url).catch(() => '')
+
 export const listFormats = async (
   url: string,
   useCookies: boolean,
 ): Promise<{ title: string; formats: FormatOption[] }> => {
-  const fromWebview = await Promise.race([
-    listFormatsFromWebview(url).catch(() => undefined),
-    delay(WEBVIEW_TIMEOUT_MS).then(() => undefined),
-  ])
+  // The page lists VP9 and video-only streams, which iOS can't download.
+  const fromWebview = isIos ? undefined : await askWebview(url)
   if (fromWebview) return fromWebview
   return mainClient.listFormats(url, useCookies)
 }

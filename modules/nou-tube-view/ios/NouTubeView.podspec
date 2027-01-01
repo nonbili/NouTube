@@ -18,5 +18,6 @@ Pod::Spec.new do |s|
     prepare_script = File.expand_path('../../../scripts/prepare-ios-ytdlp.sh', __dir__)
     system('bash', prepare_script) || raise('Failed to prepare iOS yt-dlp runtime')
   end
+  s.frameworks = 'JavaScriptCore'
   s.vendored_frameworks = 'vendor/Python.xcframework'
 end

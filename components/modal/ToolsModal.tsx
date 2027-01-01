@@ -13,10 +13,9 @@ import { t } from 'i18next'
 import type { FormatOption } from '@/lib/main-client'
 import { findPinnedFormats, togglePinnedFormat } from '@/lib/download-format'
 import { extractUrl, getPastedVideoUrl } from '@/lib/download-url'
-import { listFormats } from '@/lib/list-formats'
+import { getVideoTitle, listFormats, parseVideoId } from '@/lib/list-formats'
 import { describeDownloadError } from '@/lib/download-error'
 import { isAndroid, isIos, isWeb, nIf } from '@/lib/utils'
-import { File } from 'expo-file-system'
 import * as Clipboard from 'expo-clipboard'
 import * as Sharing from 'expo-sharing'
 import MaterialIcons from '@react-native-vector-icons/material-icons'
@@ -92,8 +91,9 @@ export const ToolsModal = () => {
       .catch((err: any) => {
         if (requestIdRef.current !== requestId) return
         const message = err?.message || ''
-        const needsSignIn = describeDownloadError(message).messageKey === 'modals.downloadErrorSignIn'
-        setErrorMsg(needsSignIn ? t('modals.downloadErrorSignIn') : message || t('modals.failedToLoadFormats'))
+        const { messageKey } = describeDownloadError(message, isIos)
+        const isKnown = !!messageKey && (isIos || messageKey === 'modals.downloadErrorSignIn')
+        setErrorMsg(isKnown ? t(messageKey) : message || t('modals.failedToLoadFormats'))
         setPhase('error')
       })
   }, [])
@@ -110,14 +110,31 @@ export const ToolsModal = () => {
     setErrorMsg('')
   }, [])
 
-  // iOS has no format list, there the download button takes the URL as is.
+  const loadTitle = useCallback((targetUrl: string) => {
+    const requestId = requestIdRef.current
+    getVideoTitle(targetUrl).then((title) => {
+      if (!title) return
+      // The download may have been started before the title arrived.
+      const entry = downloads$[targetUrl]
+      if (entry.peek()?.title === targetUrl) entry.title.set(title)
+      if (requestIdRef.current === requestId) setParsedTitle(title)
+    })
+  }, [])
+
   const submitUrl = useCallback(
     (nextUrl: string) => {
       scrollRef.current?.scrollTo({ y: 0, animated: false })
-      if (isIos) resetUrl(nextUrl)
-      else loadFormats(nextUrl)
+      if (isIos) {
+        // Page URLs carry tracking parameters that push the video id out of the input.
+        const videoId = parseVideoId(nextUrl)
+        const shortUrl = videoId ? `https://youtu.be/${videoId}` : nextUrl
+        loadFormats(shortUrl)
+        loadTitle(shortUrl)
+      } else {
+        loadFormats(nextUrl)
+      }
     },
-    [loadFormats, resetUrl],
+    [loadFormats, loadTitle],
   )
 
   useEffect(() => {
@@ -162,24 +179,13 @@ export const ToolsModal = () => {
     submitUrl(pastedUrl)
   }
 
-  const deleteStagedFile = (savedPath: string) => {
-    if (!isIos || !savedPath) return
-    try {
-      new File(savedPath).delete()
-    } catch {
-      // Ignore missing or already-removed staged files.
-    }
-  }
-
   const clearDownloadEntry = (dUrl: string) => {
-    const entry = downloads$[dUrl].peek()
-    if (entry?.savedPath) deleteStagedFile(entry.savedPath)
     downloads$[dUrl].delete()
   }
 
   const openSavedFile = (savedPath: string) => {
     const open = isIos
-      ? Sharing.shareAsync(`file://${encodeURI(savedPath)}`, { UTI: 'public.mpeg-4' })
+      ? Sharing.shareAsync(`file://${savedPath.split('/').map(encodeURIComponent).join('/')}`, { UTI: 'public.mpeg-4' })
       : mainClient.openFile(savedPath)
     Promise.resolve(open).catch((err: any) => {
       console.error('failed to open file', err)
@@ -189,9 +195,7 @@ export const ToolsModal = () => {
   // The format list stays up after a download starts, so another format of the same video can
   // be grabbed without resolving the URL again.
   const handleDownload = (formatId: string) => {
-    const targetUrl = isIos ? url.trim() : loadedUrl || url.trim()
-    const prevPath = downloads$[targetUrl].savedPath.peek()
-    if (prevPath) deleteStagedFile(prevPath)
+    const targetUrl = loadedUrl || url.trim()
     downloads$[targetUrl].set({
       url: targetUrl,
       title: parsedTitle || targetUrl,
@@ -312,6 +316,21 @@ export const ToolsModal = () => {
             {d.progressLine || t('modals.starting')}
           </NouText>
         )}
+        {nIf(
+          d.phase === 'downloading' && isIos,
+          <View className="flex-row justify-end">
+            <Pressable
+              onPress={() => {
+                mainClient.cancelDownload?.(dUrl)
+                clearDownloadEntry(dUrl)
+              }}
+              accessibilityRole="button"
+              className="bg-zinc-200 dark:bg-zinc-800 px-3 py-1.5 rounded-lg active:bg-zinc-300 dark:active:bg-zinc-700"
+            >
+              <NouText className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">{t('buttons.cancel')}</NouText>
+            </Pressable>
+          </View>,
+        )}
         {d.phase === 'done' && (
           <View className="gap-2">
             <View className="mt-1 flex-row items-center gap-2">
@@ -320,7 +339,9 @@ export const ToolsModal = () => {
                 <NouText className="flex-1 text-xs text-zinc-500 dark:text-zinc-400" numberOfLines={2}>
                   {isAndroid
                     ? t('modals.savedToFolder', { folder: d.folderLabel || t('modals.downloadsFolder') })
-                    : t('modals.downloadComplete')}
+                    : isIos
+                      ? t('modals.savedToFilesApp')
+                      : t('modals.downloadComplete')}
                 </NouText>
               </View>
               {!!d.savedPath && (
@@ -329,7 +350,7 @@ export const ToolsModal = () => {
                   className="bg-zinc-200 dark:bg-zinc-800 px-3 py-1.5 rounded-lg active:bg-zinc-300 dark:active:bg-zinc-700"
                 >
                   <NouText className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
-                    {isIos ? t('modals.exportDownload') : t('buttons.open')}
+                    {isIos ? t('menus.share') : t('buttons.open')}
                   </NouText>
                 </Pressable>
               )}
@@ -398,6 +419,8 @@ export const ToolsModal = () => {
               autoCapitalize="none"
               autoCorrect={false}
               inputMode="url"
+              // By default iOS wraps after the "?" and hides the video id.
+              lineBreakModeIOS="middle"
               selectTextOnFocus
               returnKeyType="go"
               placeholder="https://www.youtube.com/watch?v=..."
@@ -527,22 +550,21 @@ export const ToolsModal = () => {
           )}
 
           {nIf(
-            isIos,
-            <View className="gap-2">
-              <NouText className="text-xs text-zinc-500 dark:text-zinc-400">
-                {t('modals.downloadIosHint')}
-              </NouText>
-              <NouButton
-                disabled={!url.trim() || activeDownloads[url.trim()]?.phase === 'downloading'}
-                onPress={() => handleDownload('mp4')}
-              >
-                {t('modals.downloadVideo')}
-              </NouButton>
+            isIos && !!currentUrl,
+            <View className="gap-1">
+              {/* The card of a started download has the title already. */}
+              {nIf(
+                !!parsedTitle && !currentDownload,
+                <NouText className="text-base font-semibold" numberOfLines={3}>
+                  {parsedTitle}
+                </NouText>,
+              )}
+              <NouText className="text-xs text-zinc-500 dark:text-zinc-400">{t('modals.downloadIosHint')}</NouText>
             </View>,
           )}
 
           {nIf(
-            !isIos && (phase === 'idle' || phase === 'error'),
+            phase === 'idle' || phase === 'error',
             <View className="flex-row justify-end">
               <NouButton disabled={!url.trim()} onPress={() => submitUrl(currentUrl)}>
                 {phase === 'error' ? t('buttons.retry') : t('buttons.next')}
@@ -554,7 +576,7 @@ export const ToolsModal = () => {
 
           {phase === 'choosing' && (
             <View className="gap-3">
-              {!!parsedTitle && (
+              {!!parsedTitle && !isIos && (
                 <NouText className="text-sm font-medium text-zinc-600 dark:text-zinc-400 italic px-1">
                   {parsedTitle}
                 </NouText>
