@@ -1,0 +1,11 @@
+- Add an option to ask before skipping sponsors
+- Redesign the download modal to make pasting another URL easier
+- Support cancelling downloads on Android
+- Support pinch-to-zoom in fullscreen on Android
+- Fix last video replaying after reopening the app on Android
+- Fix SponsorBlock stopping when YouTube replaces the player
+- Fix YouTube Music podcast sort menu closing right after opening
+- Fix feeds failing on truncated responses and wrong audio format names in downloads
+- Pick download quality up to 1080p, save to the Files app, and download from video menus on iOS
+- Extend pages to the bottom screen edge on iOS
+- Update translations
