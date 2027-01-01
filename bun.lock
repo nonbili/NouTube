@@ -75,7 +75,7 @@
     },
     "desktop": {
       "name": "noutube-desktop",
-      "version": "0.3.6",
+      "version": "0.3.7",
       "dependencies": {
         "@electron-toolkit/preload": "^3.0.2",
         "@electron-toolkit/utils": "^4.0.0",

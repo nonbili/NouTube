@@ -59,6 +59,25 @@
   <content_rating type="oars-1.1" />
 
   <releases>
+    <release version="0.3.7" date="2027-01-01">
+      <description>
+        <ul>
+          <li>Add Download to the right-click menu of video links</li>
+          <li>Fix missing items in video menus and items acting on the wrong video</li>
+          <li>Support cancelling downloads</li>
+          <li>Redesign the download modal to make pasting another URL easier</li>
+          <li>Add an option to ask before skipping sponsors</li>
+          <li>Add a pinnable Loop toolbar button and an option to hide the Download button</li>
+          <li>Add a refresh button to Feeds and retry failed feeds sooner</li>
+          <li>Fix slow video start caused by YouTube's ad wait</li>
+          <li>Fix Google sign-in</li>
+          <li>Fix SponsorBlock stopping when YouTube replaces the player</li>
+          <li>Fix YouTube Music podcast sort menu closing right after opening</li>
+          <li>Fix feeds failing on truncated responses and wrong audio format names in downloads</li>
+          <li>Update translations</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.3.6" date="2026-12-06">
       <description>
         <ul>

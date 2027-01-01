@@ -1,0 +1,13 @@
+- add Download to the right-click menu of video links
+- fix missing items in video menus and items acting on the wrong video
+- support cancelling downloads
+- redesign the download modal to make pasting another URL easier
+- add an option to ask before skipping sponsors
+- add a pinnable Loop toolbar button and an option to hide the Download button
+- add a refresh button to Feeds and retry failed feeds sooner
+- fix slow video start caused by YouTube's ad wait
+- fix Google sign-in
+- fix SponsorBlock stopping when YouTube replaces the player
+- fix YouTube Music podcast sort menu closing right after opening
+- fix feeds failing on truncated responses and wrong audio format names in downloads
+- update translations
