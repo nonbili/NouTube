@@ -22,11 +22,19 @@ import java.io.File
 import java.io.FileInputStream
 import java.io.FileOutputStream
 import java.io.InputStream
+import java.util.concurrent.Executors
 import java.util.zip.ZipInputStream
+import kotlinx.coroutines.asCoroutineDispatcher
+import kotlinx.coroutines.withContext
 
 class NouTubeViewModule : Module() {
   private val orientationHandler = Handler(Looper.getMainLooper())
   private var lastProxyKey: String? = null
+  private val downloadJobs = NouDownloadJobs()
+
+  // One at a time, so that an update never replaces yt-dlp while it runs. Off the module queue,
+  // which a download would block for all other functions.
+  private val ytDlpDispatcher = Executors.newSingleThreadExecutor().asCoroutineDispatcher()
 
   private fun ytDlp(): NouYtDlp {
     val context = appContext.reactContext?.applicationContext ?: throw Exception("Application context is unavailable")
@@ -279,43 +287,56 @@ class NouTubeViewModule : Module() {
     }
 
     AsyncFunction("listFormats") Coroutine { url: String, useCookies: Boolean ->
-      return@Coroutine ytDlp().listFormats(url, useCookies)
+      return@Coroutine withContext(ytDlpDispatcher) { ytDlp().listFormats(url, useCookies) }
     }
 
     AsyncFunction("downloadVideo") Coroutine { url: String, formatId: String, outputDir: String, useCookies: Boolean ->
-      try {
-        val result = ytDlp().downloadVideo(url, formatId, outputDir, useCookies) { progress, etaInSeconds, line ->
+      // Registered before it's queued, so that a waiting download can be cancelled too.
+      val job = downloadJobs.add(url)
+      withContext(ytDlpDispatcher) {
+        try {
+          val result = ytDlp().downloadVideo(url, formatId, outputDir, useCookies, job) { progress, etaInSeconds, line ->
+            sendEvent("downloadProgress", mapOf(
+              "url" to url,
+              "progress" to progress,
+              "eta" to etaInSeconds,
+              "line" to line,
+              "done" to false,
+              "error" to false
+            ))
+          }
+
           sendEvent("downloadProgress", mapOf(
             "url" to url,
-            "progress" to progress,
-            "eta" to etaInSeconds,
-            "line" to line,
-            "done" to false,
-            "error" to false
+            "progress" to 100f,
+            "eta" to 0L,
+            "line" to if (result.lastLine.isNotBlank()) result.lastLine else nouController.t("download_complete"),
+            "done" to true,
+            "error" to false,
+            "filePath" to result.savedPath
           ))
+        } catch (e: Throwable) {
+          // The entry is gone already, and a new download of the same video may have taken its place.
+          if (job.isCancelled) return@withContext
+          // Errors too: without this terminal event the download stays on "Starting..." forever.
+          sendEvent("downloadProgress", mapOf(
+            "url" to url,
+            "progress" to 0f,
+            "eta" to 0L,
+            "line" to (e.message ?: nouController.t("download_failed")),
+            "done" to true,
+            "error" to true
+          ))
+          throw e
+        } finally {
+          downloadJobs.remove(job)
         }
-
-        sendEvent("downloadProgress", mapOf(
-          "url" to url,
-          "progress" to 100f,
-          "eta" to 0L,
-          "line" to if (result.lastLine.isNotBlank()) result.lastLine else nouController.t("download_complete"),
-          "done" to true,
-          "error" to false,
-          "filePath" to result.savedPath
-        ))
-      } catch (e: Throwable) {
-        // Errors too: without this terminal event the download stays on "Starting..." forever.
-        sendEvent("downloadProgress", mapOf(
-          "url" to url,
-          "progress" to 0f,
-          "eta" to 0L,
-          "line" to (e.message ?: nouController.t("download_failed")),
-          "done" to true,
-          "error" to true
-        ))
-        throw e
       }
+    }
+
+    // Async, so that it runs after the registration of a download started just before.
+    AsyncFunction("cancelDownload") { url: String ->
+      downloadJobs.cancel(url)
     }
 
     AsyncFunction("openFile") { path: String ->
@@ -337,8 +358,8 @@ class NouTubeViewModule : Module() {
       android.os.Environment.DIRECTORY_DOWNLOADS
     }
 
-    AsyncFunction("updateYtDlp") {
-      ytDlp().update()
+    AsyncFunction("updateYtDlp") Coroutine { ->
+      withContext(ytDlpDispatcher) { ytDlp().update() }
     }
 
     AsyncFunction("translateText") Coroutine { text: String, targetLanguage: String ->

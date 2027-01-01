@@ -23,8 +23,7 @@ export interface MainClient {
   clearData(): Promise<void> | void
   listFormats(url: string, useCookies: boolean): Promise<{ title: string; formats: FormatOption[] }>
   downloadVideo(url: string, formatId: string, outputDir: string, useCookies: boolean): Promise<void>
-  // iOS only.
-  cancelDownload?(url: string): void
+  cancelDownload(url: string): Promise<void> | void
   getDownloadsPath(): Promise<string>
   selectFolder(): Promise<string | null>
   openFolder(filePath: string): Promise<void> | void
@@ -72,7 +71,7 @@ export const mainClient: MainClient = {
     return nativeModule.downloadVideo(url, formatId, outputDir, useCookies)
   },
   cancelDownload(url) {
-    nativeModule.cancelDownload?.(url)
+    return nativeModule.cancelDownload?.(url)
   },
   async getDownloadsPath() {
     if (typeof nativeModule.getDownloadsPath !== 'function') {

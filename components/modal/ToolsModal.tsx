@@ -92,7 +92,8 @@ export const ToolsModal = () => {
         if (requestIdRef.current !== requestId) return
         const message = err?.message || ''
         const { messageKey } = describeDownloadError(message, isIos)
-        const isKnown = !!messageKey && (isIos || messageKey === 'modals.downloadErrorSignIn')
+        // That one tells to pick another format, and there is no list to pick from.
+        const isKnown = !!messageKey && messageKey !== 'modals.downloadErrorFormat'
         setErrorMsg(isKnown ? t(messageKey) : message || t('modals.failedToLoadFormats'))
         setPhase('error')
       })
@@ -317,11 +318,11 @@ export const ToolsModal = () => {
           </NouText>
         )}
         {nIf(
-          d.phase === 'downloading' && isIos,
+          d.phase === 'downloading',
           <View className="flex-row justify-end">
             <Pressable
               onPress={() => {
-                mainClient.cancelDownload?.(dUrl)
+                mainClient.cancelDownload(dUrl)
                 clearDownloadEntry(dUrl)
               }}
               accessibilityRole="button"
@@ -576,10 +577,11 @@ export const ToolsModal = () => {
 
           {phase === 'choosing' && (
             <View className="gap-3">
-              {!!parsedTitle && !isIos && (
+              {nIf(
+                !!parsedTitle && !isIos,
                 <NouText className="text-sm font-medium text-zinc-600 dark:text-zinc-400 italic px-1">
                   {parsedTitle}
-                </NouText>
+                </NouText>,
               )}
               {visibleFormats.map((opt) => {
                 const isPinned = pinnedByFormatId.has(opt.formatId)

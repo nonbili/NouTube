@@ -1,5 +1,6 @@
 import { setInterceptionBlockAds, setInterceptionBlocklist } from 'main/lib/intercept.js'
 import { openLoginWindow } from 'main/lib/login-window.js'
+import { cancelJobs, finishJob, getOutputStem, removeOutputs, startJob, type DownloadJob } from 'main/lib/download-jobs.js'
 import { canEmbedOpusThumbnail, ensureYtDlp, updateYtDlp } from 'main/lib/ytdlp.js'
 import { checkForUpdate, isUpdateSupported, quitAndInstall } from 'main/lib/auto-update.js'
 import { consumePendingDeeplinks } from 'main/lib/deeplink.js'
@@ -68,7 +69,9 @@ const interfaces = {
             const stdout = Buffer.concat(stdoutChunks).toString('utf8')
             const stderr = Buffer.concat(stderrChunks).toString('utf8')
             if (code !== 0) {
-              reject(new Error(stderr.slice(0, 300) || `yt-dlp exited with code ${code}`))
+              // Warnings come first and can be long enough to crowd out the error.
+              const errors = stderr.split(/\r?\n/).filter((line) => line.startsWith('ERROR:')).join('\n')
+              reject(new Error((errors || stderr).slice(0, 300) || `yt-dlp exited with code ${code}`))
               return
             }
             let info: any
@@ -108,108 +111,16 @@ const interfaces = {
     return result.canceled ? null : result.filePaths[0]
   },
   downloadVideo: async (url: string, formatId: string, outputDir: string, useCookies = false): Promise<void> => {
-    const binary = await ensureYtDlp()
-    // The format id is part of the name because the modal stays open for further formats of the
-    // same video: with a plain title, a second format that lands on the same extension makes
-    // yt-dlp skip the download as already-downloaded and nothing new is saved.
-    const outputTemplate = `${outputDir}/%(title)s [%(format_id)s].%(ext)s`
-    const isMp3 = formatId === 'bestaudio-mp3'
-    const isOpus = formatId.startsWith('opus:')
-    // Exact-format-id picks can be VP9/AV1, which do not always
-    // fit in mp4 — let yt-dlp choose the container for those.
-    const isCuratedFormat = formatId.startsWith('bestvideo') || formatId.startsWith('bestaudio')
-    return withCookiesArgs(useCookies, (cookiesArgs) => {
-      const args = [
-        ...ytDlpProxyArgs(),
-        ...cookiesArgs,
-        url,
-        '-f',
-        isMp3 ? 'bestaudio/best' : isOpus ? formatId.slice('opus:'.length) : formatId,
-        '-o',
-        outputTemplate,
-        '--no-playlist',
-        ...(isMp3
-          ? ['--extract-audio', '--audio-format', 'mp3', '--add-metadata', '--embed-thumbnail']
-          : isOpus
-            ? [
-                '--extract-audio',
-                '--audio-format',
-                'opus',
-                '--add-metadata',
-                ...(canEmbedOpusThumbnail(binary) ? ['--embed-thumbnail'] : []),
-              ]
-            : isCuratedFormat
-              ? ['--merge-output-format', 'mp4']
-              : []),
-      ]
-      return new Promise<void>((resolve, reject) => {
-        const proc = spawn(binary, args)
-        let filePath = ''
-        let buffer = ''
-        let lastLine = ''
-        let lastUpdate = 0
-        const THROTTLE_MS = 200
-        // Progress lines are throttled and the trailing buffer is usually empty by the time
-        // yt-dlp exits, so the lines explaining a failure are kept aside for the final update.
-        const errorLines: string[] = []
-        const MAX_ERROR_LINES = 5
-
-        const onData = (d: Buffer) => {
-          buffer += d.toString()
-          const lines = buffer.split(/\r?\n/)
-          buffer = lines.pop() || ''
-
-          for (const line of lines) {
-            if (!line.trim()) continue
-            lastLine = line.trim()
-            if (/^(ERROR|WARNING):/.test(lastLine)) {
-              errorLines.push(lastLine)
-              if (errorLines.length > MAX_ERROR_LINES) errorLines.shift()
-            }
-
-            // Parse final output path from yt-dlp progress lines
-            const mergerMatch = line.match(/\[Merger\] Merging formats into "(.+)"/)
-            const destMatch = line.match(/\[(?:download|ExtractAudio)\] Destination: (.+)/)
-            // Re-downloading a format already on disk produces neither of the above
-            const skippedMatch = line.match(/\[download\] (.+) has already been downloaded/)
-            if (mergerMatch) filePath = mergerMatch[1].trim()
-            else if (destMatch) filePath = destMatch[1].trim()
-            else if (skippedMatch) filePath = skippedMatch[1].trim()
-
-            const now = Date.now()
-            if (now - lastUpdate > THROTTLE_MS) {
-              uiClient.downloadProgress({ url, line: line.trim(), done: false })
-              lastUpdate = now
-            }
-          }
-        }
-        proc.stdout.on('data', onData)
-        proc.stderr.on('data', onData)
-        proc.once('error', (error) => {
-          lastLine = `Failed to run yt-dlp: ${error.message}`
-          reject(new Error(lastLine))
-        })
-        proc.on('close', (code) => {
-          const tail = buffer.trim()
-          // Final update with the last line if any, and done=true. A failure reports everything
-          // yt-dlp complained about, so the message shown to the user can be classified.
-          uiClient.downloadProgress({
-            url,
-            line: code === 0 ? tail : [...errorLines, tail].filter(Boolean).join('\n') || lastLine,
-            done: true,
-            filePath,
-            error: code !== 0,
-          })
-
-          if (code === 0) {
-            resolve()
-          } else {
-            reject(new Error(`yt-dlp exited with code ${code}`))
-          }
-        })
-      })
-    })
+    const job = await startJob(url)
+    try {
+      if (!job.cancelled) await runDownload(job, url, formatId, outputDir, useCookies)
+    } catch (e) {
+      if (!job.cancelled) throw e
+    } finally {
+      finishJob(url, job)
+    }
   },
+  cancelDownload: (url: string): void => cancelJobs(url),
   openFolder: (filePath: string): void => {
     shell.showItemInFolder(filePath)
   },
@@ -258,6 +169,130 @@ const interfaces = {
       }
     }
   },
+}
+
+async function runDownload(
+  job: DownloadJob,
+  url: string,
+  formatId: string,
+  outputDir: string,
+  useCookies: boolean,
+): Promise<void> {
+  const binary = await ensureYtDlp()
+  // The format id is part of the name because the modal stays open for further formats of the
+  // same video: with a plain title, a second format that lands on the same extension makes
+  // yt-dlp skip the download as already-downloaded and nothing new is saved.
+  const outputTemplate = `${outputDir}/%(title)s [%(format_id)s].%(ext)s`
+  const isMp3 = formatId === 'bestaudio-mp3'
+  const isOpus = formatId.startsWith('opus:')
+  // Exact-format-id picks can be VP9/AV1, which do not always
+  // fit in mp4 — let yt-dlp choose the container for those.
+  const isCuratedFormat = formatId.startsWith('bestvideo') || formatId.startsWith('bestaudio')
+  // Undefined when the folder can't be read, then nothing in it is safe to remove.
+  const existing = await fs.readdir(outputDir).then(
+    (names) => new Set(names),
+    (e) => (e.code === 'ENOENT' ? new Set<string>() : undefined),
+  )
+  return withCookiesArgs(useCookies, async (cookiesArgs) => {
+    if (job.cancelled) return
+    const args = [
+      ...ytDlpProxyArgs(),
+      ...cookiesArgs,
+      url,
+      '-f',
+      isMp3 ? 'bestaudio/best' : isOpus ? formatId.slice('opus:'.length) : formatId,
+      '-o',
+      outputTemplate,
+      '--no-playlist',
+      ...(isMp3
+        ? ['--extract-audio', '--audio-format', 'mp3', '--add-metadata', '--embed-thumbnail']
+        : isOpus
+          ? [
+              '--extract-audio',
+              '--audio-format',
+              'opus',
+              '--add-metadata',
+              ...(canEmbedOpusThumbnail(binary) ? ['--embed-thumbnail'] : []),
+            ]
+          : isCuratedFormat
+            ? ['--merge-output-format', 'mp4']
+            : []),
+    ]
+    return new Promise<void>((resolve, reject) => {
+      const proc = spawn(binary, args, { detached: process.platform !== 'win32' })
+      job.proc = proc
+      let filePath = ''
+      let buffer = ''
+      let lastLine = ''
+      let lastUpdate = 0
+      const THROTTLE_MS = 200
+      // Progress lines are throttled and the trailing buffer is usually empty by the time
+      // yt-dlp exits, so the lines explaining a failure are kept aside for the final update.
+      const errorLines: string[] = []
+      const MAX_ERROR_LINES = 5
+
+      const onData = (d: Buffer) => {
+        buffer += d.toString()
+        const lines = buffer.split(/\r?\n/)
+        buffer = lines.pop() || ''
+
+        for (const line of lines) {
+          if (!line.trim()) continue
+          lastLine = line.trim()
+          if (/^(ERROR|WARNING):/.test(lastLine)) {
+            errorLines.push(lastLine)
+            if (errorLines.length > MAX_ERROR_LINES) errorLines.shift()
+          }
+
+          const outputMatch = line.match(/(?: to|Destination): (.+)/)
+          if (outputMatch) job.stems.add(getOutputStem(outputMatch[1].trim()))
+
+          // Parse final output path from yt-dlp progress lines
+          const mergerMatch = line.match(/\[Merger\] Merging formats into "(.+)"/)
+          const destMatch = line.match(/\[(?:download|ExtractAudio)\] Destination: (.+)/)
+          // Re-downloading a format already on disk produces neither of the above
+          const skippedMatch = line.match(/\[download\] (.+) has already been downloaded/)
+          if (mergerMatch) filePath = mergerMatch[1].trim()
+          else if (destMatch) filePath = destMatch[1].trim()
+          else if (skippedMatch) filePath = skippedMatch[1].trim()
+
+          const now = Date.now()
+          if (!job.cancelled && now - lastUpdate > THROTTLE_MS) {
+            uiClient.downloadProgress({ url, line: line.trim(), done: false })
+            lastUpdate = now
+          }
+        }
+      }
+      proc.stdout.on('data', onData)
+      proc.stderr.on('data', onData)
+      proc.once('error', (error) => {
+        lastLine = `Failed to run yt-dlp: ${error.message}`
+        reject(new Error(lastLine))
+      })
+      proc.on('close', (code) => {
+        if (job.cancelled) {
+          removeOutputs(outputDir, job, existing).then(resolve)
+          return
+        }
+        const tail = buffer.trim()
+        // Final update with the last line if any, and done=true. A failure reports everything
+        // yt-dlp complained about, so the message shown to the user can be classified.
+        uiClient.downloadProgress({
+          url,
+          line: code === 0 ? tail : [...errorLines, tail].filter(Boolean).join('\n') || lastLine,
+          done: true,
+          filePath,
+          error: code !== 0,
+        })
+
+        if (code === 0) {
+          resolve()
+        } else {
+          reject(new Error(`yt-dlp exited with code ${code}`))
+        }
+      })
+    })
+  })
 }
 
 function ytDlpProxyArgs(): string[] {

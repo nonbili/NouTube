@@ -297,6 +297,7 @@ internal class NouYtDlp(private val context: Context) {
     formatId: String,
     outputDir: String,
     useCookies: Boolean,
+    job: NouDownloadJob,
     onProgress: (progress: Float, etaInSeconds: Long, line: String?) -> Unit,
   ): DownloadResult {
     val destination = if (outputDir.startsWith("content://")) Uri.parse(outputDir) else null
@@ -348,17 +349,27 @@ internal class NouYtDlp(private val context: Context) {
     var lastLine = ""
 
     try {
-      YoutubeDL.getInstance().execute(request) { progress, etaInSeconds, line ->
-        lastLine = line ?: lastLine
-        onProgress(progress, etaInSeconds, line)
+      job.runInterruptibly {
+        YoutubeDL.getInstance().execute(request) { progress, etaInSeconds, line ->
+          lastLine = line ?: lastLine
+          if (!job.isCancelled) onProgress(progress, etaInSeconds, line)
+        }
       }
+      job.throwIfCancelled()
 
       val outputFile = tempDir
         .listFiles()
         ?.filter { it.isFile }
         ?.maxByOrNull { it.lastModified() }
         ?: throw Exception("Download completed but no output file was produced")
-      val savedUri = if (destination != null) publishToFolder(outputFile, destination) else publishToDownloads(outputFile)
+      val savedUri = if (destination != null) publishToFolder(outputFile, destination, job) else publishToDownloads(outputFile, job)
+      if (job.isCancelled) {
+        runCatching {
+          if (destination != null) DocumentsContract.deleteDocument(context.contentResolver, savedUri)
+          else context.contentResolver.delete(savedUri, null, null)
+        }
+        job.throwIfCancelled()
+      }
 
       return DownloadResult(
         lastLine = lastLine,
@@ -366,6 +377,8 @@ internal class NouYtDlp(private val context: Context) {
       )
     } finally {
       cookiesFile?.delete()
+      // The destroyed process may still be writing for a moment.
+      if (job.isCancelled) Thread.sleep(300)
       tempDir.deleteRecursively()
     }
   }
@@ -479,7 +492,7 @@ internal class NouYtDlp(private val context: Context) {
     }
   }
 
-  private fun publishToFolder(sourceFile: File, treeUri: Uri): Uri {
+  private fun publishToFolder(sourceFile: File, treeUri: Uri, job: NouDownloadJob): Uri {
     val resolver = context.contentResolver
     val parentUri = DocumentsContract.buildDocumentUriUsingTree(treeUri, DocumentsContract.getTreeDocumentId(treeUri))
     val mimeType = MimeTypeMap.getSingleton().getMimeTypeFromExtension(sourceFile.extension.lowercase())
@@ -488,7 +501,7 @@ internal class NouYtDlp(private val context: Context) {
       ?: throw Exception("Failed to create file in download folder. Select the folder again or use Downloads.")
     try {
       resolver.openOutputStream(uri, "w")?.use { output ->
-        sourceFile.inputStream().use { input -> input.copyTo(output) }
+        sourceFile.inputStream().use { input -> job.copy(input, output) }
       } ?: throw Exception("Failed to open download folder output stream")
       return uri
     } catch (e: Exception) {
@@ -497,7 +510,7 @@ internal class NouYtDlp(private val context: Context) {
     }
   }
 
-  private fun publishToDownloads(sourceFile: File): Uri {
+  private fun publishToDownloads(sourceFile: File, job: NouDownloadJob): Uri {
     val extension = sourceFile.extension.lowercase()
     val mimeType = MimeTypeMap.getSingleton().getMimeTypeFromExtension(extension).orEmpty()
     val values = ContentValues().apply {
@@ -516,7 +529,7 @@ internal class NouYtDlp(private val context: Context) {
     try {
       resolver.openOutputStream(uri)?.use { output ->
         sourceFile.inputStream().use { input ->
-          input.copyTo(output)
+          job.copy(input, output)
         }
       } ?: throw Exception("Failed to open MediaStore output stream")
 

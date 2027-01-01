@@ -1,10 +1,13 @@
 import { describe, expect, it } from 'bun:test'
+import { mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-function run(mode: string) {
+function run(mode: string, outputDir = '/tmp') {
   const result = Bun.spawnSync([
     process.execPath, '--tsconfig-override', fileURLToPath(new URL('../tsconfig.json', import.meta.url)),
-    fileURLToPath(new URL('../test/desktop-download.ts', import.meta.url)), mode,
+    fileURLToPath(new URL('../test/desktop-download.ts', import.meta.url)), mode, outputDir,
   ])
   if (result.exitCode !== 0) throw new Error(result.stderr.toString())
   return JSON.parse(result.stdout.toString().trim().split('\n').at(-1)!) as {
@@ -29,6 +32,20 @@ describe('desktop download lifecycle', () => {
     const result = run('success')
     expect(result.error).toBe('')
     expect(result.progress.at(-1)).toMatchObject({ done: true, error: false, filePath: '/tmp/example.mp4' })
+  })
+
+  it('cancels the whole process tree and removes only its own files', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'noutube-download-'))
+    try {
+      const kept = ['Other.mp4', 'Title [137+140].mp3', 'Title [18].mp4']
+      for (const name of kept) writeFileSync(join(dir, name), '')
+      const result = run('cancel', dir)
+      expect(result.error).toBe('')
+      expect(result.progress.filter((event) => event.done)).toHaveLength(0)
+      expect(readdirSync(dir).sort()).toEqual(kept)
+    } finally {
+      rmSync(dir, { recursive: true, force: true })
+    }
   })
 
   it('keeps the yt-dlp failure details in the final progress event', () => {
