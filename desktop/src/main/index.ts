@@ -10,6 +10,7 @@ import { checkForUpdateOnStart } from './lib/auto-update'
 import { initMainChannel } from './ipc/main'
 import contextMenu from 'electron-context-menu'
 import { isSupportedUrl, normalizeSupportedUrl } from '@/lib/supported-url'
+import { parseVideoId } from '@/lib/video-id'
 import { uiClient } from './ipc/ui'
 import { resolveVideoLinkTitle } from './lib/link-title'
 import { watchShortcuts } from './lib/shortcuts'
@@ -115,6 +116,13 @@ function createWindow(): void {
           click: async () => {
             const title = await resolveVideoLinkTitle(wc, url, params.linkText)
             void uiClient.star(normalizeSupportedUrl(url), title)
+          },
+        },
+        {
+          label: 'Download',
+          visible: Boolean(parseVideoId(normalizeSupportedUrl(url))),
+          click: () => {
+            void uiClient.download(normalizeSupportedUrl(url))
           },
         },
         {

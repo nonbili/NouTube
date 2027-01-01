@@ -40,6 +40,10 @@ const interfaces = {
     bookmarks$.addBookmark(newBookmark({ url, title }))
     showToast(`Saved to bookmarks`)
   },
+  download: (url: string) => {
+    ui$.toolsModalUrl.set(url)
+    ui$.toolsModalOpen.set(true)
+  },
   updateDownloaded: (version: string) => {
     showConfirm(t('update.downloadedTitle'), t('update.downloadedHint', { version }), () => {
       void mainClient.quitAndInstall()

@@ -81,10 +81,12 @@ const updateClonedItem = (menuItem: HTMLElement, { icon, label }: { icon: string
   return menuItem
 }
 
+// Read the attribute: YouTube's view-model elements shadow className with an
+// undefined property of their own.
+const isInjected = (el: Element) => !!el.getAttribute('class')?.includes('_nou_')
+
 const getNativeListItem = (menu: HTMLElement) =>
-  Array.from(menu.children).find(
-    (el) => el.tagName.toLowerCase() === 'yt-list-item-view-model' && !el.className.includes('_nou_'),
-  )
+  Array.from(menu.children).find((el) => el.tagName.toLowerCase() === 'yt-list-item-view-model' && !isInjected(el))
 
 const createMenuItem = (
   menu: HTMLElement,
@@ -109,7 +111,7 @@ const createMenuItem = (
       break
     default: {
       const nativeItem = Array.from(menu.children).find(
-        (el) => el.tagName.toLowerCase() === 'ytm-menu-item' && !el.className.includes('_nou_'),
+        (el) => el.tagName.toLowerCase() === 'ytm-menu-item' && !isInjected(el),
       )
       menuItem = nativeItem
         ? updateClonedItem(nativeItem.cloneNode(true) as HTMLElement, item)
@@ -125,7 +127,11 @@ const createMenuItem = (
 }
 
 export function handleMenu() {
+  let lastClick: Event | undefined
   document.addEventListener('click', async (e) => {
+    // A click that opens no menu, e.g. one that plays the video, keeps waiting
+    // for one. It must not claim the menu a later click opens.
+    lastClick = e
     const el = e.target as HTMLElement
     const videoItem = el.closest(
       'ytm-media-item,ytm-compact-video-renderer,ytm-video-card-renderer,ytm-playlist-video-renderer,yt-lockup-metadata-view-model,ytd-video-renderer,ytd-grid-video-renderer',
@@ -133,6 +139,7 @@ export function handleMenu() {
     if (videoItem) {
       const menuResult = await retry(
         async () => {
+          if (lastClick !== e) return null
           const menus = document.querySelectorAll<HTMLElement>(
             'ytm-menu-service-item-renderer,ytm-menu-navigation-item-renderer,yt-list-view-model,tp-yt-paper-listbox',
           )
@@ -153,7 +160,8 @@ export function handleMenu() {
           throw 'menu not ready'
         },
         { retries: 50, delay: 100 },
-      )
+      ).catch(() => null)
+      if (!menuResult) return
       const { menu, listItemTemplate } = menuResult
       const title =
         videoItem.querySelector('h3')?.textContent?.trim() || videoItem.querySelector('h4')?.textContent?.trim()
