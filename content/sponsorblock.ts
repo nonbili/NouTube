@@ -1,4 +1,5 @@
-import { nouStorage } from './utils'
+import { isolateEvents } from './fullscreen-controls'
+import { nouStorage, parseJson } from './utils'
 
 export interface Segment {
   // https://wiki.sponsor.ajay.app/w/Types#Category
@@ -20,6 +21,10 @@ export function isSponsorBlockEnabled() {
   }
 }
 
+export function isManualSkip() {
+  return parseJson(nouStorage.getItem('nou:settings'), {}).sponsorBlockMode === 'manual'
+}
+
 // https://wiki.sponsor.ajay.app/w/Types#Category
 const categoryColors: Record<string, string> = {
   sponsor: '#00d400',
@@ -35,6 +40,7 @@ const categoryColors: Record<string, string> = {
 
 const overlayClass = '_nou_sb_segments'
 const segmentClass = '_nou_sb_segment'
+const skipButtonId = '_nou_sb_skip'
 
 // The bar that spans the whole duration: new mobile layout, then desktop, then the older mobile one.
 const progressBarSelectors = ['.ytChapteredProgressBarHost', '.ytp-progress-list', '.progress-bar-line', '.progress-bar-background']
@@ -168,6 +174,55 @@ function buildOverlay(segments: Segment[], duration: number, chapters: Chapter[]
   }
 
   return overlay
+}
+
+let skip: (() => void) | undefined
+
+// Caught on the window because YouTube Music drops, from the document, any
+// click that shortly follows a tap elsewhere, such as the one showing controls.
+function handleSkipClick(event: Event) {
+  if ((event.target as Element | null)?.id !== skipButtonId) return
+  event.stopImmediatePropagation()
+  const onSkip = skip
+  hideSkipButton()
+  onSkip?.()
+}
+
+export function hideSkipButton() {
+  document.getElementById(skipButtonId)?.remove()
+  skip = undefined
+}
+
+// The mobile and YouTube Music controls are laid over #movie_player and would
+// take the tap, so the button goes next to them. Each host is also part of what
+// goes fullscreen, so the button stays visible there.
+function getSkipButtonHost(player: HTMLElement) {
+  // In fullscreen, mobile YouTube Music stacks its controls above the whole
+  // ytmusic-player, and only their common panel is high enough.
+  const musicPanel = player
+    .closest("ytmusic-player[is-mweb-modernization-enabled][player-ui-state='FULLSCREEN']")
+    ?.closest<HTMLElement>('#main-panel')
+  return musicPanel || player.closest<HTMLElement>('#player-container-id, ytmusic-player') || player
+}
+
+export function showSkipButton(player: HTMLElement, onSkip: () => void) {
+  const host = getSkipButtonHost(player)
+  let button = document.getElementById(skipButtonId) as HTMLButtonElement | null
+  if (button?.parentElement !== host) {
+    button?.remove()
+    button = document.createElement('button')
+    button.id = skipButtonId
+    button.type = 'button'
+    button.textContent = window.NouTubeMenuLabels?.skipSponsor || 'Skip sponsor'
+    isolateEvents(button)
+    if (getComputedStyle(host).position == 'static') {
+      host.style.position = 'relative'
+    }
+    host.append(button)
+  }
+  skip = onSkip
+  // Adding the same listener again is a no-op.
+  window.addEventListener('click', handleSkipClick, true)
 }
 
 export async function getSkipSegments(videoId: string) {

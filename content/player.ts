@@ -2,7 +2,16 @@ import { retry, throttle } from 'es-toolkit'
 import { emit, log, isEmbedFrame, isYTMusic, nouPolicy, nouStorage, parseJson } from './utils'
 import { hideLiveChat, showLiveChatButton, showLiveChatReplayButton } from './livechat'
 import { originalLabels } from './audio'
-import { clearSkipSegments, getSkipSegments, isSponsorBlockEnabled, renderSkipSegments, Segment } from './sponsorblock'
+import {
+  clearSkipSegments,
+  getSkipSegments,
+  hideSkipButton,
+  isManualSkip,
+  isSponsorBlockEnabled,
+  renderSkipSegments,
+  Segment,
+  showSkipButton,
+} from './sponsorblock'
 import { playbackRates } from '../lib/playback-rate'
 import { applyCaptionFontScale } from './captions'
 import { applyAutoplayPolicy } from './autoplay'
@@ -295,6 +304,23 @@ export function handleVideoPlayer(el: any) {
     window.NouTubeI?.notifyProgress(reportedPlaying, currentTime)
     return true
   }
+  const getSponsorSegment = (currentTime: number) => {
+    if (!isSponsorBlockEnabled() || curVideoId != skipSegments.videoId) return
+    return skipSegments.segments.find(({ segment: [start, end] }) => currentTime > start && currentTime < end)
+  }
+  // Also runs outside playback ticks, which a paused or ended video lacks.
+  const syncSkipButton = () => {
+    if (!isCurrent()) return
+    const segment =
+      isManualSkip() && el.getPlayerState?.() !== 0 && !isPreview()
+        ? getSponsorSegment(el.getCurrentTime?.() ?? 0)
+        : undefined
+    if (segment) {
+      showSkipButton(el, () => el.seekTo(segment.segment[1]))
+    } else {
+      hideSkipButton()
+    }
+  }
   const notifyProgress = throttle(() => {
     if (!isCurrent()) return
     if (!el.getCurrentTime) {
@@ -302,7 +328,10 @@ export function handleVideoPlayer(el: any) {
       return
     }
     const currentTime = el.getCurrentTime()
-    if (!reportPlayState(currentTime)) return
+    if (!reportPlayState(currentTime)) {
+      hideSkipButton()
+      return
+    }
     // YouTube can turn a playing preview into the watch page without another
     // state change, so the per-video setup it skipped runs from here instead.
     const videoId = el.getPlayerResponse?.()?.videoDetails?.videoId
@@ -310,7 +339,10 @@ export function handleVideoPlayer(el: any) {
       const state = el.getPlayerState?.()
       // A final timeupdate can precede or follow the ended event. It must
       // neither advance the queue nor restore the cleared resume point.
-      if (state === 0) return
+      if (state === 0) {
+        hideSkipButton()
+        return
+      }
       if (setupVideoId !== videoId) void onStateChange(state)
     }
     emitPlayback()
@@ -320,16 +352,12 @@ export function handleVideoPlayer(el: any) {
     }
     if (isSponsorBlockEnabled() && curVideoId == skipSegments.videoId && skipSegments.segments.length) {
       renderSkipSegments(curVideoId, skipSegments.segments, duration || el.getDuration?.() || 0)
-      for (const segment of skipSegments.segments) {
-        const [start, end] = segment.segment
-        if (currentTime > start && currentTime < end) {
-          el.seekTo(end)
-          return
-        }
-      }
+      const segment = getSponsorSegment(currentTime)
+      if (segment && !isManualSkip()) el.seekTo(segment.segment[1])
     } else {
       clearSkipSegments()
     }
+    syncSkipButton()
   }, 1000)
   // The throttle above keeps the per-second progress work in check, but the
   // media controls read the play state off the same call: a button press that
@@ -348,6 +376,8 @@ export function handleVideoPlayer(el: any) {
   // drawn at the old width.
   const redrawSegments = () => {
     if (!isCurrent()) return
+    // Fullscreen can also change which element has to hold the button.
+    syncSkipButton()
     if (isSponsorBlockEnabled() && curVideoId == skipSegments.videoId && skipSegments.segments.length) {
       renderSkipSegments(curVideoId, skipSegments.segments, duration || el.getDuration?.() || 0)
     }
@@ -362,6 +392,8 @@ export function handleVideoPlayer(el: any) {
     window.addEventListener('resize', redrawSegments)
     document.addEventListener('fullscreenchange', onFullscreenChange)
   }
+
+  window.addEventListener('noutube:settings', syncSkipButton)
 
   const media = bindPlayerMedia({
     getMedia: () => getVideoElement(el),
@@ -414,7 +446,11 @@ export function handleVideoPlayer(el: any) {
       curVideoId = ''
       setupVideoId = ''
       clearSkipSegments()
+      hideSkipButton()
       return
+    }
+    if (state == 0) {
+      hideSkipButton()
     }
     if (state == 0 && !isYTMusic) {
       saveProgress.cancel()
@@ -461,6 +497,7 @@ export function handleVideoPlayer(el: any) {
         return
       }
       clearSkipSegments()
+      hideSkipButton()
       skipSegments = { videoId: '', segments: [] }
       if (enabled) {
         try {
@@ -482,6 +519,8 @@ export function handleVideoPlayer(el: any) {
   el.__nouPlayerCleanup = () => {
     active = false
     media.dispose()
+    window.removeEventListener('noutube:settings', syncSkipButton)
+    hideSkipButton()
     // YouTube can remove its player API before we observe the replacement.
     // The inactive guard above already makes any remaining callbacks inert.
     el.removeEventListener?.('onStateChange', onStateChange)

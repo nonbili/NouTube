@@ -18,8 +18,8 @@ class SettingsSyncer extends DocumentSyncer<SettingsSnapshot> {
   }
 
   setValue(value: SettingsSnapshot, replace = false) {
-    // A document written by a version of the app that predates the toolbar settings lacks them:
-    // keep this device's rather than resetting them, unless another account's settings replace these.
+    // A document written by a version of the app that predates a setting below lacks it:
+    // keep this device's rather than resetting it, unless another account's settings replace these.
     const local = replace ? undefined : settings$.peek()
     settings$.assign(
       normalizeSettings({
@@ -28,6 +28,7 @@ class SettingsSyncer extends DocumentSyncer<SettingsSnapshot> {
           ? mergeToolbarButtonOrder(value.toolbarButtonOrder ?? local.toolbarButtonOrder, local.toolbarButtonOrder)
           : value.toolbarButtonOrder,
         toolbarMenuButtons: value.toolbarMenuButtons ?? local?.toolbarMenuButtons,
+        sponsorBlockMode: value.sponsorBlockMode ?? local?.sponsorBlockMode,
         showQueueButtonInHeader: value.showQueueButtonInHeader ?? local?.showQueueButtonInHeader,
         showScriptsButtonInHeader: value.showScriptsButtonInHeader ?? local?.showScriptsButtonInHeader,
         showLoopButtonInHeader: value.showLoopButtonInHeader ?? local?.showLoopButtonInHeader,

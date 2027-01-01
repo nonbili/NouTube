@@ -141,7 +141,7 @@ function blockEvent(event: Event) {
 // handlers. Cut them off at our own element: listeners inside it have already
 // run by then, and stopPropagation leaves default behaviour (slider drags,
 // button activation) alone.
-function isolateEvents(element: HTMLElement) {
+export function isolateEvents(element: HTMLElement) {
   for (const type of swallowedEvents) {
     element.addEventListener(type, (event) => event.stopPropagation())
   }

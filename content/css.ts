@@ -80,6 +80,17 @@ const cssContentMobile = css`
     display: none;
   }
 
+  /* In the row of the time and the fullscreen button, left of the latter. */
+  #player-container-id > #_nou_sb_skip {
+    right: 72px;
+    bottom: 36px;
+  }
+
+  #player-container-id:fullscreen > #_nou_sb_skip {
+    right: calc(84px + var(--_nou_cutout_right, 0px));
+    bottom: 100px;
+  }
+
   #player-container-id:fullscreen #_nou_fullscreen_title {
     display: block;
     position: absolute;
@@ -694,6 +705,33 @@ const cssContent = css`
     top: 0;
     height: 100%;
     opacity: 0.85;
+  }
+
+  /* Above the progress bar and the bottom row of controls. */
+  #_nou_sb_skip {
+    position: absolute;
+    right: 12px;
+    bottom: 64px;
+    z-index: 2147483645;
+    height: 32px;
+    padding: 0 14px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 16px;
+    background: rgba(0, 0, 0, 0.75);
+    color: white;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 30px;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  :fullscreen #_nou_sb_skip,
+  #main-panel > #_nou_sb_skip {
+    bottom: 96px;
+  }
+  /* Collapsed to the bottom bar, the YouTube Music player is a thumbnail. */
+  ytmusic-player:is([player-ui-state='PLAYER_BAR_ONLY'], [player-ui-state='MINIPLAYER']) > #_nou_sb_skip {
+    display: none;
   }
 `
 

@@ -5,6 +5,7 @@ describe('content settings', () => {
   it('falls back to the app defaults when nothing is stored', () => {
     const settings = getContentSettings(undefined)
     expect(settings.sponsorBlock).toBe(true)
+    expect(settings.sponsorBlockMode).toBe('auto')
     expect(settings.blockAds).toBe(true)
     expect(settings.playbackRate).toBe(1)
     expect(settings.playbackQuality).toBe('auto')
@@ -17,12 +18,14 @@ describe('content settings', () => {
   it('passes the stored preferences through', () => {
     const settings = getContentSettings({
       sponsorBlock: false,
+      sponsorBlockMode: 'manual',
       blockAds: false,
       playbackRate: 1.5,
       disableAutoplay: true,
       showDislikes: true,
     } as never)
     expect(settings.sponsorBlock).toBe(false)
+    expect(settings.sponsorBlockMode).toBe('manual')
     expect(settings.blockAds).toBe(false)
     expect(settings.playbackRate).toBe(1.5)
     expect(settings.disableAutoplay).toBe(true)

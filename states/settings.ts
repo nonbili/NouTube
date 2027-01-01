@@ -48,6 +48,7 @@ export interface SettingsSnapshot {
   openQueueOnLaunch: boolean
   pullToRefreshEnabled: boolean
   sponsorBlock: boolean
+  sponsorBlockMode: 'auto' | 'manual'
   blockAds: boolean
   discordPresence: boolean
   showDislikes: boolean
@@ -196,6 +197,9 @@ export const normalizeSettings = <T extends Partial<SettingsSnapshot> | undefine
   if (typeof data.showMediaNotificationCloseButton !== 'boolean') {
     data.showMediaNotificationCloseButton = false
   }
+  if (data.sponsorBlockMode !== 'manual') {
+    data.sponsorBlockMode = 'auto'
+  }
   if (typeof data.blockAds !== 'boolean') {
     data.blockAds = true
   }
@@ -294,6 +298,7 @@ export const getSettingsSnapshot = (value: Partial<Store> | undefined = settings
   openQueueOnLaunch: typeof value?.openQueueOnLaunch === 'boolean' ? value.openQueueOnLaunch : false,
   pullToRefreshEnabled: typeof value?.pullToRefreshEnabled === 'boolean' ? value.pullToRefreshEnabled : true,
   sponsorBlock: typeof value?.sponsorBlock === 'boolean' ? value.sponsorBlock : true,
+  sponsorBlockMode: value?.sponsorBlockMode === 'manual' ? 'manual' : 'auto',
   blockAds: typeof value?.blockAds === 'boolean' ? value.blockAds : true,
   discordPresence: Boolean(value?.discordPresence),
   showDislikes: Boolean(value?.showDislikes),
@@ -377,6 +382,7 @@ export const settings$ = observable<Store>({
   openQueueOnLaunch: false,
   pullToRefreshEnabled: true,
   sponsorBlock: true,
+  sponsorBlockMode: 'auto',
   blockAds: true,
   discordPresence: false,
   showDislikes: false,

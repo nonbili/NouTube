@@ -246,6 +246,7 @@ const miniCss = `
   html.${MINI_CLASS} #movie_player .ytp-chrome-bottom,
   html.${MINI_CLASS} #movie_player #player-control-overlay,
   html.${MINI_CLASS} #movie_player .ytp-gradient-top,
+  html.${MINI_CLASS} #_nou_sb_skip,
   html.${MINI_CLASS} #movie_player .ytp-gradient-bottom {
     display: none !important;
   }

@@ -144,6 +144,7 @@ const splitRolePrelude = (enabled: boolean, role: 'browse' | 'player', mini = fa
 const getContentSettingsSnapshot = () => {
   const {
     sponsorBlock,
+    sponsorBlockMode,
     blockAds,
     playbackRate,
     playbackQuality,
@@ -165,6 +166,7 @@ const getContentSettingsSnapshot = () => {
   } = settings$.get()
   return {
     sponsorBlock,
+    sponsorBlockMode,
     blockAds,
     playbackRate,
     playbackQuality,
@@ -418,6 +420,7 @@ const DesktopTabView: React.FC<{
 
   useObserveEffect(settings$.hideShorts, ({ value }) => toggleShorts(value))
   useObserveEffect(settings$.sponsorBlock, () => syncSettingsToWebview())
+  useObserveEffect(settings$.sponsorBlockMode, () => syncSettingsToWebview())
   useObserveEffect(settings$.blockAds, () => syncSettingsToWebview())
   useObserveEffect(settings$.playbackRate, () => syncSettingsToWebview())
   useObserveEffect(settings$.playbackQuality, () => syncSettingsToWebview())
@@ -1085,6 +1088,7 @@ export const MainPageContent: React.FC<{ contentJs: string }> = ({ contentJs }) 
 
   useObserveEffect(settings$.hideShorts, ({ value }) => toggleShorts(value))
   useObserveEffect(settings$.sponsorBlock, () => syncSettingsToWebview())
+  useObserveEffect(settings$.sponsorBlockMode, () => syncSettingsToWebview())
   useObserveEffect(settings$.blockAds, () => syncSettingsToWebview())
   useObserveEffect(settings$.playbackRate, () => syncSettingsToWebview())
   useObserveEffect(settings$.playbackQuality, () => syncSettingsToWebview())

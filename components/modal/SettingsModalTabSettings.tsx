@@ -590,6 +590,16 @@ export const SettingsYouTubeContent = () => {
               value={settings.sponsorBlock}
               onPress={() => settings$.sponsorBlock.set(!settings.sponsorBlock)}
             />
+            {nIf(
+              settings.sponsorBlock,
+              <SettingsToggleRow
+                label={t('settings.sponsorBlockManual.label')}
+                description={t('settings.sponsorBlockManual.hint')}
+                icon="skip-next"
+                value={settings.sponsorBlockMode === 'manual'}
+                onPress={() => settings$.sponsorBlockMode.set(settings.sponsorBlockMode === 'manual' ? 'auto' : 'manual')}
+              />,
+            )}
             <SettingsToggleRow
               label={t('settings.blockAds.label')}
               description={t('settings.blockAds.hint')}

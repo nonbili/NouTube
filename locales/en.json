@@ -59,6 +59,7 @@
     "unstar": "Unstar",
     "addToQueue": "Add to queue",
     "download": "Download",
+    "skipSponsor": "Skip sponsor",
     "remove": "Remove",
     "unsubscribe": "Unsubscribe",
     "reload": "Reload",
@@ -323,6 +324,10 @@
       "label": "Use system caption style",
       "hint": "Applies Android's caption color, background and text size to YouTube captions.",
       "openSystemSettings": "System caption settings"
+    },
+    "sponsorBlockManual": {
+      "label": "Ask before skipping sponsors",
+      "hint": "Show a Skip button instead of skipping automatically. Sponsors keep playing in the background and in Picture-in-Picture."
     },
     "blockAds": {
       "label": "Block ads",

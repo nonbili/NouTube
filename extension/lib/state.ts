@@ -5,6 +5,7 @@
  */
 export interface ContentSettings {
   sponsorBlock: boolean
+  sponsorBlockMode: 'auto' | 'manual'
   blockAds: boolean
   playbackRate: number
   playbackQuality: string
